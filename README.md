@@ -1,25 +1,44 @@
 # Detecting Ambiguity and Unanswerable Questions with LLMs
 
-A staged NLP programming assignment on uncertainty-aware abstention. Compare prompting, confidence-based abstention, and LoRA using SQuAD 2.0 and AbstentionBench. Evaluate answer quality, unsupported-answer rates, calibration, and risk-coverage trade-offs.
+A complete NLP programming assignment and reference implementation, with a literature-review PDF and LaTeX source. Compare prompting, confidence-based abstention, an adaptive correctness estimator, and LoRA using SQuAD 2.0 and the disambiguation scenario used by AbstentionBench.
 
-## current status
+## Deliverables
 
-Event 01 of 40: task definition, an executable notebook foundation, a 20-stage plan, and the dated schedule. No model inference, training, or benchmark evaluation has been performed. The LaTeX literature review and PDF are future deliverables.
+- `notebooks/abstention_assignment.ipynb`: 37 cells, 16 exercises, theory, decision rationales, hyperparameter alternatives, synthetic checks, real exploratory results, Plotly white-theme plots, and final validation. All 16 code cells were executed in Jupyter with the research switches off; real model runs are recorded separately.
+- `reports/literature_review.pdf`: six pages containing a title page, table of contents, literature review only, and nine numerical references.
+- `reports/literature_review/main.tex`: the complete LaTeX source. Author names have not been supplied and are left unspecified.
+- `PROOF_CHECK.md` and `planning/verification.json`: checks actually performed and their limits.
+- `results/engineering_pilot.json`: raw outputs and checks from local inference and a two-update LoRA smoke test.
+- `results/small_comparison.json`: a real exploratory comparison using 32 questions in each development role, 32 evaluation questions per dataset, and 64 LoRA training examples. It includes raw predictions, ids, correctness labels, confidence vectors, calibration settings, metrics, losses, and limitations.
 
-## start here
+## Run the assignment
 
-Open `notebooks/abstention_assignment.ipynb` in Jupyter and run all cells. This first increment uses only the Python standard library and requires Python 3.9 or later. Jupyter is the notebook frontend; additional model dependencies will be introduced and recorded when needed. The included outputs are from sequential execution of the code cells in a fresh namespace, and the notebook schema was validated with nbformat.
+Use Python 3.12 in an isolated environment. From the project directory, create `.venv` with `python3.12 -m venv .venv`, then run `.venv/bin/python -m pip install -r requirements.txt`. Run the checks with `.venv/bin/python -m unittest discover -s tests -v`.
 
-- `planning/stages.md`: 20 stages, with two substantive deliverables per stage.
-- `planning/schedule.csv`: 40 dated events in Europe/Istanbul.
-- `planning/progress.json`: completed and pending milestone records.
-- `planning/verification.json`: checks actually run for this event.
-- `reports/README.md`: final report requirements and verified source register.
+Open the notebook in a Jupyter-capable editor using this environment. If needed, register it with `.venv/bin/python -m ipykernel install --user --name nlp-abstention`. Downloads and model execution are off by default. Set `download_data = True` or point `NLP_DATA_DIR` to the existing dataset files. Install `requirements-models.txt` before enabling model cells. Versions are pinned for reproducibility, not because they are the newest releases.
 
-## schedule
+Full datasets and model weights are not redistributed. Source URLs, data checksums, and a fixed model revision are recorded. Inspect dataset-specific license and attribution requirements before reuse.
 
-The first event moved to Sunday, November 8, 2026. The next event is Thursday, November 12, 2026, at 16:15 Istanbul time. The remaining events preserve the original timetable; the final event is Friday, March 26, 2027, at 17:00. There is no additional Monday event in the first week. Scheduled times start the work; commits carry their actual completion time. The local computer and Codex app must be running for local scheduled work.
+## Run the real comparison
 
-## research integrity
+After obtaining the three data files referenced in the notebook, install the model dependencies and run:
 
-Keep benchmark evidence separate from synthetic teaching examples. Preserve dataset provenance and licenses, group overlapping contexts when splitting, and select thresholds and hyperparameters without using final evaluation labels. Record actual runs and blockers. Do not fabricate measurements or author names. Keep this repository private.
+    .venv/bin/python scripts/run_research.py --data-dir data --per-split 64 --training-examples 256 --lora
+
+The script downloads the pinned public Qwen2.5-0.5B-Instruct revision unless you pass a local snapshot with `--model-path`. It runs locally on CPU and requires no paid inference API. It writes `results/small_comparison.json`; preserve previous results before running a new experiment.
+
+The committed run used `--per-split 32 --training-examples 64 --input-tokens 1024 --lora`, seed 42, rank 8, and eight optimizer updates. The 10% empirical policy-risk criterion found no qualifying threshold with at least five returned answers, so the confidence policies had zero coverage. This is not proof of a useful reliable system. One small length-filtered sample cannot establish a general method ranking.
+
+## Build the report
+
+With TeX Live and latexmk installed, run `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex` from `reports/literature_review`. The checked distributed PDF is in the parent `reports` folder. The report contains published literature; methods and experimental results belong in the notebook.
+
+## Proof-checking and limits
+
+Twenty-one automated tests passed. Scoring matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. All supplied SQuAD answer offsets were checked, normalized contexts were disjoint across train/development and internal partitions, and all ordinary notebook cells executed in a fresh Jupyter kernel. All six PDF pages were rendered and inspected, and all nine citation keys resolved.
+
+Broader benchmark scenarios, larger samples, multiple seeds, hyperparameter comparisons, semantic error auditing, and context-group uncertainty intervals remain substantive research tasks. This repository provides a complete assignment and a checked small-scale implementation; it does not claim a full benchmark study or a deployment guarantee.
+
+## Scheduled work
+
+The first session is November 8, 2026. The next remains Thursday, November 12, at 16:15 Europe/Istanbul. The original timetable is in `planning/schedule.csv`; there is no extra Monday session in the first week. The user authorized finishing deliverables early while keeping twice-weekly sessions for verified improvements and meaningful commits. The stage plan is a flexible checklist, not a requirement to delay work. Scheduled times start the work; commits use actual completion times. Keep the computer awake and Codex running for local scheduled work.

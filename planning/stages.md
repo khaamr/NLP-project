@@ -1,5 +1,7 @@
 # project stages
 
+Update, November 8: the user authorized completing work early while preserving the original twice-weekly commits. This is a flexible checklist. The full assignment and literature review were produced during the first session; future sessions should address substantive research limits rather than recreate them.
+
 The first event moved to Sunday, November 8, 2026. The second stays Thursday, November 12, at 16:15 Europe/Istanbul. Weeks 2-20 retain the original timetable. These are two events per stage-week, not a fixed 48-hour interval. Only the first event falls outside its original Monday-Sunday week.
 
 Each event should produce a meaningful verified change. Model experiments require suitable dependencies and hardware. If a run cannot execute an experiment, record the blocker and improve the corresponding runnable assignment or audit; never report invented measurements. A scheduled time starts the work, and the resulting commit uses its actual completion time.
