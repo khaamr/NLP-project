@@ -6,11 +6,25 @@
       "event": "01",
       "date": "2026-11-08",
       "deliverable": "define the task and notebook contract",
-      "verification": "planning/verification.json"
+      "verification": "planning/verification.json",
+      "additional_work": [
+        "complete 37-cell assignment with 16 executed code cells",
+        "six-page literature review PDF and complete LaTeX source",
+        "real data adapters and official scoring comparisons",
+        "local inference and LoRA smoke test",
+        "small end-to-end comparison and 21 automated tests"
+      ]
     }
   ],
   "next_event": "02",
   "next_scheduled_at": "2026-11-12T16:15:00+03:00",
   "remaining_events": 39,
-  "note": "event 01 completion is published together with this ledger; use repository history for its commit sha"
+  "note": "event 01 completion is published together with this ledger; use repository history for its commit sha",
+  "remaining_research": [
+    "larger samples and more benchmark scenarios",
+    "multiple seeds and hyperparameter comparisons",
+    "semantic error audit",
+    "context-level bootstrap intervals"
+  ],
+  "schedule_policy": "keep original timetable; stages are flexible; commit substantive verified improvements"
 }

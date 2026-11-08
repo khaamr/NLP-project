@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\setstretch{1.13}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{24mm}
+{\large Natural Language Processing Project\par}
+\vspace{21mm}
+{\LARGE\bfseries Detecting Ambiguity and\\[4mm] Unanswerable Questions\\[4mm] with LLMs\par}
+\vspace{12mm}
+{\Large Literature Review\par}
+\vspace{22mm}
+{\large Authors:\par}
+\vspace{8mm}
+\rule{95mm}{0.4pt}\par
+\vspace{4mm}
+{\small Author names have not yet been supplied.\par}
+\vfill
+{\large 8 November 2026\par}
+\vspace{10mm}
+{\small A student project on uncertainty-aware abstention\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Literature Review}
+\subsection{Why answerability is a separate problem}
+A question-answering system needs to determine whether the available evidence supports an answer. SQuAD 2.0 made this requirement explicit by adding adversarially written unanswerable questions to a reading-comprehension dataset. These questions resemble answerable questions, so identifying a familiar topic or finding a related phrase is insufficient. The task requires a decision about support, as well as the extraction of an answer \cite{squad}.
+
+This distinction motivates a focused study of abstention. A plausible response can still lack support in the passage, even if the same response happens to be true elsewhere. The SQuAD setting therefore concerns answerability relative to a given context. It should not be interpreted as a complete test of everything a model knows about the world \cite{squad}.
+
+\subsection{Ambiguity and missing information}
+Ambiguity is related to unanswerability but is not identical to it. AmbigQA studies questions with several plausible interpretations and asks systems to supply distinct answers together with clarifying rewrites. Its formulation shows why forcing one definitive answer can hide unresolved references or competing interpretations. In such cases, clarification can preserve useful information that a single answer would omit \cite{ambig}.
+
+The implication for an abstention project is conceptual: a decision to withhold a definitive response should preserve the reason for doing so. An ambiguous referent and an unsupported factual detail are different problems, even when both lead to abstention. AmbigQA supports examining this distinction, while SQuAD supplies a narrower setting in which the paragraph determines whether an answer is supported \cite{ambig,squad}.
+
+\subsection{What broader abstention benchmarks contribute}
+AbstentionBench extends evaluation beyond missing answers in passages. It combines twenty datasets involving cases such as underspecification, false premises, subjective interpretations, and outdated information. This broader scope matters because a model may handle one reason for abstention while failing on another. A single aggregate score can therefore conceal differences between situations that require different judgments \cite{bench}.
+
+The benchmark study reports that abstention remains difficult for the frontier models it evaluates. It also finds that reasoning fine-tuning can reduce abstention, and that a carefully designed system prompt helps without fully resolving the problem. These findings support comparing prompting with adaptation, but they do not establish that the same ranking will hold for every model or dataset \cite{bench}.
+
+The survey of abstention distinguishes perspectives centered on the query, the model, and human values. This framework is useful because a factual question may be unsupported, outside a model's competence, or inappropriate to answer for another reason. Treating all these cases as one type of uncertainty would make both labels and evaluation harder to interpret \cite{survey}.
+
+\subsection{Abstention as selective prediction}
+Selective prediction gives a mathematical interpretation to the decision to answer. Coverage describes the proportion of examples on which the system makes a prediction. Selective risk measures error among those predictions. SelectiveNet learns prediction and rejection jointly, and demonstrates improved risk--coverage trade-offs on the classification and regression tasks studied in the paper \cite{selective}.
+
+For question answering, this perspective explains why a low error rate alone is insufficient. A system can reduce its observed errors by answering fewer questions. Conversely, answering every question maximizes coverage while retaining difficult cases. Comparing systems across a risk--coverage curve exposes this trade-off more clearly than reporting only the number of abstentions. Applying this framework to generated answers still requires an explicit correctness criterion \cite{selective}.
+
+\subsection{Confidence and calibration}
+A confidence value is useful only when its interpretation is clear. Calibration concerns agreement between predicted probabilities and observed correctness. Research on modern neural networks shows that strong classification accuracy does not necessarily imply well-calibrated confidence. Temperature scaling provides a simple post-processing approach, although the supporting experiments concern the settings investigated in that study rather than every language-generation task \cite{calibration}.
+
+Calibration and selective prediction answer different questions. Calibration asks whether a probability has an appropriate numerical meaning, whereas selective prediction concerns the errors retained at a given coverage. A monotonic rescaling can change probability values without changing the ordering of examples. Consequently, an improvement in calibration should not automatically be described as an improvement in the risk--coverage ranking \cite{calibration,selective}.
+
+\subsection{Can language models assess their own answers?}
+Work on model self-evaluation distinguishes confidence that a proposed answer is true from confidence that the model knows an answer before proposing one. The study finds encouraging self-evaluation behavior under suitable formats, while also reporting difficulties with calibration on new tasks. This distinction matters because knowing that an answer exists is different from knowing that a particular generated response is correct \cite{selfknowledge}.
+
+These findings support investigating model-derived confidence, but they do not justify interpreting every fluent confidence statement as a reliable probability. The task, response format, and transfer setting affect the evidence. A project defense should therefore explain what the confidence score predicts and which held-out examples were used to evaluate it, rather than assuming that self-assessment transfers unchanged \cite{selfknowledge}.
+
+\subsection{Why token uncertainty is incomplete}
+Natural language allows several expressions with the same meaning. Semantic uncertainty addresses this issue by grouping generations according to meaning rather than treating every wording as a different answer. The paper introduces semantic entropy and reports that it predicts answer accuracy more effectively than the compared uncertainty baselines in its experiments \cite{semantic}.
+
+This work identifies a limitation of using the probability of one token sequence as a confidence score. A response can have alternative paraphrases, so uncertainty over wordings need not equal uncertainty over the underlying answer. Token-based confidence remains a useful baseline, but it should be presented as a signal to validate. It is not, by itself, a verified probability of factual correctness \cite{semantic}.
+
+\subsection{Why compare LoRA with prompting?}
+LoRA freezes pretrained weights and learns low-rank updates, reducing the number of trainable parameters during adaptation. The original study evaluates this approach across several models and tasks and shows that parameter-efficient updates can provide competitive adaptation. This gives a practical motivation for including LoRA when full fine-tuning would be costly \cite{lora}.
+
+The literature does not establish that a particular adapter rank or learning rate is universally best for abstention. Nor does the efficiency of LoRA prove that it will improve refusal decisions. Its role in this project is to provide a trainable alternative to prompting. The broader benchmark evidence makes the direction of the effect an empirical question: adaptation can change the tendency to answer in undesirable as well as desirable ways \cite{lora,bench}.
+
+\subsection{Synthesis and the remaining research question}
+Taken together, the literature supports evaluating both answer quality and the decision to withhold an answer. SQuAD provides a context-grounded starting point; AmbigQA explains why some questions require clarification; and AbstentionBench tests a wider set of reasons to abstain. These sources motivate separate analyses rather than assuming that one dataset represents all forms of uncertainty \cite{squad,ambig,bench}.
+
+The remaining question is when an uncertainty-aware decision rule improves reliability while retaining useful coverage. Selective prediction supplies the trade-off, calibration research clarifies the meaning of confidence, and self-evaluation research warns against assuming unrestricted transfer. Comparing prompting, a confidence-based decision rule, and LoRA is therefore a justified research direction, rather than evidence that any one method has already solved abstention \cite{selective,calibration,selfknowledge,lora}.
+\clearpage
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{squad} P. Rajpurkar, R. Jia, and P. Liang.
+\textit{Know What You Don't Know: Unanswerable Questions for SQuAD}.
+Proceedings of ACL, Volume 2, pp.\ 784--789, 2018.
+\url{https://aclanthology.org/P18-2124/}.
+
+\bibitem{ambig} S. Min, J. Michael, H. Hajishirzi, and L. Zettlemoyer.
+\textit{AmbigQA: Answering Ambiguous Open-domain Questions}.
+Proceedings of EMNLP, pp.\ 5783--5797, 2020.
+\url{https://aclanthology.org/2020.emnlp-main.466/}.
+
+\bibitem{bench} P. Kirichenko, M. Ibrahim, K. Chaudhuri, and S. J. Bell.
+\textit{AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions}.
+arXiv:2506.09038, 2025.
+\url{https://arxiv.org/abs/2506.09038}.
+
+\bibitem{survey} B. Wen, J. Yao, S. Feng, C. Xu, Y. Tsvetkov, B. Howe, and L. L. Wang.
+\textit{Know Your Limits: A Survey of Abstention in Large Language Models}.
+arXiv:2407.18418, version 3, 2025.
+\url{https://arxiv.org/abs/2407.18418}.
+
+\bibitem{selective} Y. Geifman and R. El-Yaniv.
+\textit{SelectiveNet: A Deep Neural Network with an Integrated Reject Option}.
+Proceedings of ICML, PMLR 97, pp.\ 2151--2159, 2019.
+\url{https://proceedings.mlr.press/v97/geifman19a.html}.
+
+\bibitem{calibration} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger.
+\textit{On Calibration of Modern Neural Networks}.
+Proceedings of ICML, PMLR 70, pp.\ 1321--1330, 2017.
+\url{https://proceedings.mlr.press/v70/guo17a.html}.
+
+\bibitem{selfknowledge} S. Kadavath et al.
+\textit{Language Models (Mostly) Know What They Know}.
+arXiv:2207.05221, 2022.
+\url{https://arxiv.org/abs/2207.05221}.
+
+\bibitem{semantic} L. Kuhn, Y. Gal, and S. Farquhar.
+\textit{Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation}.
+ICLR, 2023.
+\url{https://arxiv.org/abs/2302.09664}.
+
+\bibitem{lora} E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen.
+\textit{LoRA: Low-Rank Adaptation of Large Language Models}.
+arXiv:2106.09685, 2021.
+\url{https://arxiv.org/abs/2106.09685}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+# Proof-check record
+
+This document records checks actually performed on November 8, 2026. It does not certify that a method is reliable for deployment.
+
+## Notebook and numerical checks
+
+- Executed every ordinary notebook code cell in a fresh Python 3.12 Jupyter kernel. The expensive research switches remain off in that execution; actual model runs are recorded separately.
+- Validated the notebook against the nbformat schema.
+- Executed the numerical test suite, including empty answers, repeated tokens, alternative references, tied scores, zero coverage, missing unanswerable classes, invalid outputs, calibration-bin boundaries, paired bootstrap fixtures, grouped splits, and the adaptive correctness estimator.
+- Compared exact match and token F1 with the official SQuAD evaluator on 1,000 generated string pairs: 2,000 matching scores.
+- Used a separate correctness target for a generated candidate; did not substitute the label that a question has an answer.
+- Checked that zero-coverage risk is undefined and that invalid outputs cannot receive credit as deliberate abstentions.
+
+## Real data
+
+- Parsed all 130,319 SQuAD training questions and 11,873 development questions; checked all supplied answer offsets against their original context text.
+- Confirmed no whitespace-normalized context overlap between the training and development files, and no context overlap among the four internal training partitions.
+- Parsed all 250 BBH disambiguation examples using the transformation documented by AbstentionBench: remove the ambiguous answer option and map its target to abstention.
+- Recorded file checksums and source URLs in `planning/data_provenance.json`.
+- Recorded a frozen model revision and benchmark source revisions. Data and weights remain outside the delivered repository bundle.
+
+## Real-model smoke test
+
+- Ran the frozen Qwen2.5-0.5B-Instruct model locally on four SQuAD and four ambiguity examples under forced-answer and abstention prompts.
+- Executed two LoRA optimizer updates on four training examples and ran subsequent inference.
+- Confirmed that the inspected base weight stayed byte-for-byte unchanged, adapter weights received nonzero updates, and prompt tokens were masked in the training loss.
+- Preserved raw predictions, ids, configurations, losses, and limitations in `results/engineering_pilot.json`.
+- The balanced, length-filtered convenience samples and two updates support an engineering check only. They cannot establish a method ranking.
+
+## Small end-to-end comparison
+
+- Executed both the base and LoRA-adapted models on the same 32 SQuAD and 32 ambiguity evaluation questions after removing engineering-pilot contexts.
+- Used distinct 32-question tuning, calibration, and policy-selection samples. The same fitted policy was transferred to ambiguity evaluation, without tuning it on ambiguity labels.
+- Trained rank-8 LoRA on 64 training examples for one epoch, using eight optimizer updates. Hyperparameters were starting choices, not optimized values.
+- Preserved raw predictions, sample ids, correctness labels, confidence vectors, calibration settings, thresholds, metrics, losses, and limitations in `results/small_comparison.json`.
+- Recomputed the recorded confidence-policy decisions and risk-coverage summaries from the saved vectors. Checked paired evaluation ids and identical policy parameters across the two datasets.
+- The strict 10% empirical policy-risk criterion yielded no qualifying threshold with at least five returned answers. Those policies had zero evaluation coverage and undefined selective risk. This does not establish useful reliability, and is explicitly discussed in the notebook.
+
+## Literature review and PDF
+
+- Verified nine real bibliographic sources against primary-source publication or arXiv pages.
+- Checked that every review paragraph has numerical citations and every cited key has a bibliography entry.
+- Compiled the complete LaTeX document, including its title page, table of contents, literature review only, and references.
+- Rendered all six PDF pages and inspected their layout. The final build has no unresolved citation or overfull-box warnings.
+- Left the author field unspecified because author names have not been supplied.
+
+## Limits and next scheduled checks
+
+The assignment includes a complete small-scale comparison workflow, but broad benchmark evaluation, multiple seeds, hyperparameter comparisons, semantic human review, and context-level uncertainty intervals remain research tasks. The recorded small comparison is exploratory. Future scheduled sessions should improve these substantive limitations and preserve the original timetable. Do not generate empty commits or claim unexecuted checks.
