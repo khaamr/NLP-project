@@ -2,6 +2,10 @@
 
 A complete NLP programming assignment and reference implementation, with a literature-review PDF and LaTeX source. Compare prompting, confidence-based abstention, an adaptive correctness estimator, and LoRA using SQuAD 2.0 and the disambiguation scenario used by AbstentionBench.
 
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, acceptance criteria, and upcoming scheduled sessions.
+
 ## Deliverables
 
 - `notebooks/abstention_assignment.ipynb`: 37 cells, 16 exercises, theory, decision rationales, hyperparameter alternatives, synthetic checks, real exploratory results, Plotly white-theme plots, and final validation. All 16 code cells were executed in Jupyter with the research switches off; real model runs are recorded separately.
@@ -25,7 +29,7 @@ After obtaining the three data files referenced in the notebook, install the mod
 
     .venv/bin/python scripts/run_research.py --data-dir data --per-split 64 --training-examples 256 --lora
 
-The script downloads the pinned public Qwen2.5-0.5B-Instruct revision unless you pass a local snapshot with `--model-path`. It runs locally on CPU and requires no paid inference API. It writes `results/small_comparison.json`; preserve previous results before running a new experiment.
+The script downloads the pinned public Qwen2.5-0.5B-Instruct revision unless you pass a local snapshot with `--model-path`. It runs locally on CPU and requires no paid inference API. It saves each new run under `results/runs/` with a UTC timestamp. You can select a new file with `--output`; existing files are rejected before model loading. The committed `results/small_comparison.json` is preserved as historical evidence.
 
 The committed run used `--per-split 32 --training-examples 64 --input-tokens 1024 --lora`, seed 42, rank 8, and eight optimizer updates. The 10% empirical policy-risk criterion found no qualifying threshold with at least five returned answers, so the confidence policies had zero coverage. This is not proof of a useful reliable system. One small length-filtered sample cannot establish a general method ranking.
 
@@ -35,10 +39,12 @@ With TeX Live and latexmk installed, run `latexmk -pdf -interaction=nonstopmode 
 
 ## Proof-checking and limits
 
-Twenty-one automated tests passed. Scoring matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. All supplied SQuAD answer offsets were checked, normalized contexts were disjoint across train/development and internal partitions, and all ordinary notebook cells executed in a fresh Jupyter kernel. All six PDF pages were rendered and inspected, and all nine citation keys resolved.
+The initial release passed 21 automated tests. The corrective audit added five regression tests for output preservation and token-budget selection; all 26 passed. Scoring matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. All supplied SQuAD answer offsets were checked, normalized contexts were disjoint across train/development and internal partitions, and all ordinary notebook cells executed in a fresh Jupyter kernel. All six PDF pages were rendered and inspected, and all nine citation keys resolved.
 
 Broader benchmark scenarios, larger samples, multiple seeds, hyperparameter comparisons, semantic error auditing, and context-group uncertainty intervals remain substantive research tasks. This repository provides a complete assignment and a checked small-scale implementation; it does not claim a full benchmark study or a deployment guarantee.
 
 ## Scheduled work
 
 The first session is November 8, 2026. The next remains Thursday, November 12, at 16:15 Europe/Istanbul. The original timetable is in `planning/schedule.csv`; there is no extra Monday session in the first week. The user authorized finishing deliverables early while keeping twice-weekly sessions for verified improvements and meaningful commits. The stage plan is a flexible checklist, not a requirement to delay work. Scheduled times start the work; commits use actual completion times. Keep the computer awake and Codex running for local scheduled work.
+
+Run `.venv/bin/python scripts/verify_project.py` to reproduce the numerical, notebook-schema, syntax, comment, and artifact-hash checks. Add `--data-dir data` to recheck the original data hashes, answer spans, sizes, and context splits. The detailed corrective audit is in [planning/commit_audit.md](planning/commit_audit.md).
