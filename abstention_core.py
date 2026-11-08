@@ -1,4 +1,4 @@
-"""Reference functions for the uncertainty-aware abstention assignment."""
+#Reference functions for the uncertainty-aware abstention assignment.
 
 import hashlib
 import json
