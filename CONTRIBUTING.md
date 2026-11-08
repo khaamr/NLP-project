@@ -25,11 +25,3 @@ For experiment changes, record the command, seed, data split, model revision, an
 ## Open a pull request
 
 Describe the change, list the checks actually performed, and state any remaining limitations. Documentation-only changes should be checked for consistency with the existing instructions.
-
-For jointly authored work, add a trailer to the commit message after a blank line:
-
-```text
-Co-authored-by: Name <email-associated-with-github-account>
-```
-
-Use each contributor's GitHub-associated email address or GitHub-provided noreply address. Include one trailer per co-author and preserve the trailers when merging or squashing commits.
