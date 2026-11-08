@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-08T01:30:21.819138+00:00",
-  "tests_passed": 21,
+  "checked_at_utc": "2026-11-08T15:23:32.002348+00:00",
+  "tests_passed": 26,
   "notebook_cells": 37,
   "notebook_code_cells_executed": 16,
   "notebook_schema": "passed",
@@ -16,5 +16,13 @@
   "resolved_bibliography_entries": 9,
   "pdf_layout_warnings": 0,
   "next_session": "2026-11-12T16:15:00+03:00",
-  "limits": "small exploratory samples; no general model ranking or deployment guarantee"
+  "limits": "small exploratory samples; no general model ranking or deployment guarantee",
+  "corrective_audit": {
+    "date": "2026-11-08",
+    "new_regression_tests": 5,
+    "notebook_reexecuted": true,
+    "existing_output_rejection": "passed",
+    "model_results_and_pdf": "unchanged historical evidence",
+    "verification_command": "python scripts/verify_project.py --data-dir data"
+  }
 }

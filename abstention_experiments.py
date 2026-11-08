@@ -12,24 +12,38 @@ from abstention_core import (
 from abstention_models import predict_rows
 
 
-def eligible_sample(rows,tokenizer,limit=64,seed=42,max_input_tokens=2048):
-    from abstention_models import build_messages
+def eligible_sample(rows,tokenizer,limit=64,seed=42,max_input_tokens=2048,training=False):
+    from abstention_models import build_messages, encode_training_example
+    if not isinstance(limit,int) or limit < 1 or max_input_tokens < 1:
+        raise ValueError('use a positive sample limit and token budget')
     order=list(rows)
     random.Random(seed).shuffle(order)
     selected=[]
     excluded=0
     for row in order:
-        text=tokenizer.apply_chat_template(build_messages(row,True),tokenize=False,add_generation_prompt=True)
-        if len(tokenizer(text,add_special_tokens=False)['input_ids']) > max_input_tokens:
-            excluded+=1
-            continue
+        if training:
+            try:
+                encode_training_example(tokenizer,row,max_length=max_input_tokens)
+            except ValueError:
+                excluded+=1
+                continue
+        else:
+            lengths=[]
+            for allow_abstention in [False,True]:
+                text=tokenizer.apply_chat_template(build_messages(row,allow_abstention),tokenize=False,add_generation_prompt=True)
+                lengths.append(len(tokenizer(text,add_special_tokens=False)['input_ids']))
+            if max(lengths) > max_input_tokens:
+                excluded+=1
+                continue
         selected.append(row)
         if len(selected) >= limit:
             break
-    if len(selected) < 2:
+    if not selected:
         raise ValueError('not enough eligible examples')
     return selected, {'selected_ids':[r['id'] for r in selected],
-                      'overlength_before_sample_complete':excluded,'limit':limit,'seed':seed}
+                      'overlength_before_sample_complete':excluded,'limit':limit,'seed':seed,
+                      'max_input_tokens':max_input_tokens,
+                      'length_scope':'prompt plus target and end token' if training else 'both inference prompts'}
 
 
 def run_comparison(model,tokenizer,development,evaluation,max_input_tokens=2048,max_new_tokens=32):

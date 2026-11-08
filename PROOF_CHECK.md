@@ -44,6 +44,10 @@ This document records checks actually performed on November 8, 2026. It does not
 - Rendered all six PDF pages and inspected their layout. The final build has no unresolved citation or overfull-box warnings.
 - Left the author field unspecified because author names have not been supplied.
 
-## Limits and next scheduled checks
+## Corrective audit on November 8
+
+The follow-up review added five regression tests; all 26 tests now pass. Research outputs use new files, training selection accounts for prompt plus target plus end token, and inference selection checks both prompts. All 16 ordinary notebook cells were re-executed after those edits. The historical model results and report remain unchanged. See `planning/commit_audit.md` for the findings, `scripts/verify_project.py` to repeat the checks, and `ROADMAP.md` for the current work checklist.
+
+## Remaining research
 
 The assignment includes a complete small-scale comparison workflow, but broad benchmark evaluation, multiple seeds, hyperparameter comparisons, semantic human review, and context-level uncertainty intervals remain research tasks. The recorded small comparison is exploratory. Future scheduled sessions should improve these substantive limitations and preserve the original timetable. Do not generate empty commits or claim unexecuted checks.

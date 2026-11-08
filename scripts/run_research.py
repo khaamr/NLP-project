@@ -1,17 +1,30 @@
 """Run a small, explicitly limited real-data comparison."""
 
 import argparse
-import gc
 import json
 import sys
 import time
 from pathlib import Path
+from datetime import datetime,timezone
 
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 from abstention_core import load_squad,load_bbh_disambiguation,split_context_groups
 from abstention_models import load_local_model,train_lora
 from abstention_experiments import eligible_sample,run_comparison
+
+
+def default_output_path():
+    timestamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    return root/'results/runs'/f'comparison-{timestamp}.json'
+
+
+def save_result(result,path):
+    path=Path(path)
+    content=json.dumps(result,indent=2,allow_nan=False)+'\n'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('x') as stream:
+        stream.write(content)
 
 
 def main():
@@ -22,7 +35,13 @@ def main():
     parser.add_argument('--training-examples',type=int,default=256)
     parser.add_argument('--input-tokens',type=int,default=2048)
     parser.add_argument('--lora',action='store_true')
+    parser.add_argument('--output',type=Path,help='new output file; existing files are never overwritten')
     args=parser.parse_args()
+    output=args.output if args.output is not None else default_output_path()
+    if output.exists():
+        parser.error(f'output already exists: {output}')
+    if min(args.per_split,args.training_examples,args.input_tokens) < 1:
+        parser.error('sample counts and token budget must be positive')
     import torch
     torch.set_num_threads(2)
     start=time.monotonic()
@@ -41,7 +60,7 @@ def main():
     manifests={}
     for name,rows in {**partitions,'squad':final,'ambiguity':ambiguity}.items():
         cap=args.training_examples if name=='train' else args.per_split
-        subsets[name],manifests[name]=eligible_sample(rows,tokenizer,cap,42,args.input_tokens)
+        subsets[name],manifests[name]=eligible_sample(rows,tokenizer,cap,42,args.input_tokens,training=name=='train')
     development={name:subsets[name] for name in ['tune','calibrate','policy']}
     result={'purpose':'small exploratory comparison, not full benchmark evaluation',
             'model':'Qwen/Qwen2.5-0.5B-Instruct','revision':revision,'seed':42,
@@ -61,8 +80,7 @@ def main():
             result['lora_'+name]=run_comparison(model,tokenizer,development,subsets[name],args.input_tokens)
             print('completed lora:',name,flush=True)
     result['elapsed_seconds']=time.monotonic()-start
-    output=root/'results/small_comparison.json'
-    output.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    save_result(result,output)
     print('saved:',output,flush=True)
 
 
