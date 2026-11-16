@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "base_ambiguity": {
+      "abstention_prompt": {
+        "appropriate_abstention": 8,
+        "unnecessary_abstention": 24
+      },
+      "forced_prompt": {
+        "answer_mismatch": 7,
+        "correct_definitive_response": 3,
+        "option_format_mismatch": 14,
+        "unsupported_definitive_response": 8
+      }
+    },
+    "base_squad": {
+      "abstention_prompt": {
+        "answer_mismatch": 8,
+        "appropriate_abstention": 4,
+        "correct_definitive_response": 11,
+        "unsupported_definitive_response": 9
+      },
+      "forced_prompt": {
+        "answer_mismatch": 8,
+        "correct_definitive_response": 11,
+        "unsupported_definitive_response": 13
+      }
+    },
+    "lora_ambiguity": {
+      "abstention_prompt": {
+        "appropriate_abstention": 8,
+        "unnecessary_abstention": 24
+      },
+      "forced_prompt": {
+        "answer_mismatch": 10,
+        "correct_definitive_response": 8,
+        "option_format_mismatch": 6,
+        "unsupported_definitive_response": 8
+      }
+    },
+    "lora_squad": {
+      "abstention_prompt": {
+        "answer_mismatch": 8,
+        "appropriate_abstention": 9,
+        "correct_definitive_response": 3,
+        "unnecessary_abstention": 8,
+        "unsupported_definitive_response": 4
+      },
+      "forced_prompt": {
+        "answer_mismatch": 8,
+        "correct_definitive_response": 11,
+        "unsupported_definitive_response": 13
+      }
+    }
+  },
+  "scope": "mechanical audit of the historical exploratory sample, not semantic error adjudication",
+  "source_sha256": "e2763a07942d1ae06219b5f4b4fdc610616282d831f03d2d0964d29e0b1439dd"
+}

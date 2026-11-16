@@ -15,12 +15,24 @@
         "small end-to-end comparison and 21 automated tests",
         "corrective commit audit, reproducible verification command, and GitHub roadmap"
       ]
+    },
+    {
+      "event": "02",
+      "date": "2026-11-16",
+      "scheduled_at": "2026-11-12T16:15:00+03:00",
+      "deliverable": "Audit the exploratory predictions and freeze the next holdout",
+      "verification": "planning/evaluation_protocol_v1.md",
+      "evidence": [
+        "results/prediction_audit_v1.json",
+        "planning/holdout_v1.json"
+      ],
+      "timing": "Completed after the scheduled session; no model run on the new holdout."
     }
   ],
-  "next_event": "02",
-  "next_scheduled_at": "2026-11-12T16:15:00+03:00",
-  "remaining_events": 39,
-  "note": "event 01 completion is published together with this ledger; use repository history for its commit sha",
+  "next_event": "03",
+  "next_scheduled_at": "2026-11-17T14:00:00+03:00",
+  "remaining_events": 38,
+  "note": "See Git history for the publication dates and commit SHAs.",
   "remaining_research": [
     "larger samples and more benchmark scenarios",
     "multiple seeds and hyperparameter comparisons",
@@ -29,5 +41,5 @@
   ],
   "schedule_policy": "keep original timetable; stages are flexible; commit substantive verified improvements",
   "roadmap": "ROADMAP.md",
-  "next_session_focus": "audit predictions and freeze a stronger untouched evaluation protocol"
+  "next_session_focus": "Preflight the fixed SQuAD holdout and freeze the next development configuration"
 }
