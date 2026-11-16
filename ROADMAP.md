@@ -21,6 +21,8 @@ These checkboxes establish the existence and checks of the artifacts. They do no
 
 ## 1. Freeze a stronger evaluation protocol
 
+November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](planning/holdout_v1.json), and [historical prediction audit](results/prediction_audit_v1.json) are committed. The next session will preflight the frozen SQuAD sample. No model has been run on the new holdout.
+
 - [ ] Register hypotheses, operating points, primary metrics, and a fixed comparison budget before new final evaluation.
 - [ ] Treat previously inspected exploratory questions as development evidence; reserve untouched context groups for the next final evaluation.
 - [ ] Audit answerability proportions, overlap, input-length exclusions, and correctness labels.
