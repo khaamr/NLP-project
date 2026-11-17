@@ -32,6 +32,9 @@ November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](p
 
 ## 2. Broaden prompting and confidence evaluation
 
+- [x] Preflight the SQuAD holdout and freeze development selections: [checks and settings](planning/squad_preflight_v1.md). No holdout predictions yet.
+- [ ] Prepare a separate [AmbigQA pilot](planning/ambigqa_pilot_plan.md) using the authors' AmbigNQ light release. Score it separately from SQuAD and the existing AbstentionBench disambiguation scenario.
+
 - [ ] Increase SQuAD sample sizes under the declared compute budget.
 - [ ] Add another AbstentionBench scenario using its documented labeling and correctness rules.
 - [ ] Compare operating points and attainable matched coverage; diagnose why the current risk constraint collapses coverage.
@@ -75,7 +78,7 @@ All times use **Europe/Istanbul**. Dates and times follow the agreed schedule; t
 |---|---|---|---|
 | 02 | Thursday, November 12, 2026 | 16:15 | audit current predictions and freeze the next evaluation protocol |
 | 03 | Tuesday, November 17, 2026 | 14:00 | broaden the SQuAD evidence under that protocol |
-| 04 | Friday, November 20, 2026 | 09:45 | add a second abstention scenario |
+| 04 | Friday, November 20, 2026 | 09:45 | verify AmbigNQ data and scorer; freeze and prepare the AmbigQA pilot |
 | 05 | Wednesday, November 25, 2026 | 11:15 | compare confidence operating points and audit errors |
 | 06 | Saturday, November 28, 2026 | 17:30 | implement context-group uncertainty intervals |
 

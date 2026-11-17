@@ -27,11 +27,23 @@
         "planning/holdout_v1.json"
       ],
       "timing": "Completed after the scheduled session; no model run on the new holdout."
+    },
+    {
+      "event": "03",
+      "date": "2026-11-17",
+      "scheduled_at": "2026-11-17T14:00:00+03:00",
+      "deliverable": "Verify the fixed SQuAD holdout, freeze development inputs, and add the AmbigQA pilot plan",
+      "verification": "planning/squad_preflight_v1.md",
+      "evidence": [
+        "planning/squad_preflight_v1.json",
+        "planning/ambigqa_pilot_plan.md"
+      ],
+      "timing": "The scheduled automation started at 15:20 Istanbul time. No holdout predictions were generated."
     }
   ],
-  "next_event": "03",
-  "next_scheduled_at": "2026-11-17T14:00:00+03:00",
-  "remaining_events": 38,
+  "next_event": "04",
+  "next_scheduled_at": "2026-11-20T09:45:00+03:00",
+  "remaining_events": 37,
   "note": "See Git history for the publication dates and commit SHAs.",
   "remaining_research": [
     "larger samples and more benchmark scenarios",
@@ -41,5 +53,5 @@
   ],
   "schedule_policy": "keep original timetable; stages are flexible; commit substantive verified improvements",
   "roadmap": "ROADMAP.md",
-  "next_session_focus": "Preflight the fixed SQuAD holdout and freeze the next development configuration"
+  "next_session_focus": "Verify the authors’ AmbigNQ release and scorer; freeze and prepare the AmbigQA pilot"
 }
