@@ -8,7 +8,7 @@ See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, accepta
 
 ## Deliverables
 
-- `notebooks/abstention_assignment.ipynb`: 37 cells, 16 exercises, theory, decision rationales, hyperparameter alternatives, synthetic checks, real exploratory results, Plotly white-theme plots, and final validation. All 16 code cells were executed in Jupyter with the research switches off; real model runs are recorded separately.
+- `notebooks/abstention_assignment.ipynb`: 39 cells, 17 exercises, theory, decision rationales, hyperparameter alternatives, synthetic checks, real exploratory results, Plotly white-theme plots, and final validation. All 17 code cells were executed in Jupyter with the research switches off; real model runs are recorded separately.
 - `reports/literature_review.pdf`: six pages containing a title page, table of contents, literature review only, and nine numerical references.
 - `reports/literature_review/main.tex`: the complete LaTeX source. Author names have not been supplied and are left unspecified.
 - `PROOF_CHECK.md` and `planning/verification.json`: checks actually performed and their limits.
@@ -48,3 +48,10 @@ Broader benchmark scenarios, larger samples, multiple seeds, hyperparameter comp
 The first session is November 8, 2026. The next remains Thursday, November 12, at 16:15 Europe/Istanbul. The original timetable is in `planning/schedule.csv`; there is no extra Monday session in the first week. The user authorized finishing deliverables early while keeping twice-weekly sessions for verified improvements and meaningful commits. The stage plan is a flexible checklist, not a requirement to delay work. Scheduled times start the work; commits use actual completion times. Keep the computer awake and Codex running for local scheduled work.
 
 Run `.venv/bin/python scripts/verify_project.py` to reproduce the numerical, notebook-schema, syntax, comment, and artifact-hash checks. Add `--data-dir data` to recheck the original data hashes, answer spans, sizes, and context splits. The detailed corrective audit is in [planning/commit_audit.md](planning/commit_audit.md).
+
+
+## AmbigQA pilot
+
+The separate [AmbigQA pilot](planning/ambigqa_pilot_plan.md) now has a verified downloader, data loader, fixed 32-question sample, pinned authors' answer scorer, raw outputs, and a notebook section with Plotly summaries. Run `python scripts/prepare_ambigqa.py --cache-dir /tmp/ambigqa-data`, then follow the pilot plan. The updated suite has 35 passing tests; the official scorer also passed eight known-score fixtures. All 17 ordinary notebook code cells executed successfully.
+
+This pilot is a negative engineering finding: only 11 of 32 baseline responses met its JSON format, and no interpretation response met the declared list format. Invalid outputs score zero in the operational mean. These small, question-only results do not establish a method ranking. Edit-F1 and manual clarification quality remain untested. The original SQuAD and AbstentionBench evidence and reserved holdouts remain unchanged.

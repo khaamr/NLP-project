@@ -1,0 +1,196 @@
+{
+  "count": 32,
+  "data_sha256": {
+    "dev_light.json": "6e8b69a556843bac9836444ab247adceda5168e5118aec3afefe93936533a493",
+    "train_light.json": "c9c34bea8d41cc97bf66e9161fa5fcc771eff91bb7e031894ece3ea7964da1b0"
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_input_tokens": 512,
+    "max_new_tokens": 192
+  },
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "model_snapshot_sha256": {
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+  },
+  "prompt_token_counts": {
+    "-1231461419627626378": {
+      "interpretations": 63,
+      "single": 45
+    },
+    "-1525763973950026029": {
+      "interpretations": 68,
+      "single": 50
+    },
+    "-1603700488187923628": {
+      "interpretations": 67,
+      "single": 49
+    },
+    "-2411903149818890973": {
+      "interpretations": 64,
+      "single": 46
+    },
+    "-2829991545788111730": {
+      "interpretations": 65,
+      "single": 47
+    },
+    "-305145849380241734": {
+      "interpretations": 65,
+      "single": 47
+    },
+    "-3125267951932062499": {
+      "interpretations": 66,
+      "single": 48
+    },
+    "-427320724183601140": {
+      "interpretations": 67,
+      "single": 49
+    },
+    "-5919384865316526469": {
+      "interpretations": 66,
+      "single": 48
+    },
+    "-5937032331400710815": {
+      "interpretations": 63,
+      "single": 45
+    },
+    "-7105646900390589512": {
+      "interpretations": 66,
+      "single": 48
+    },
+    "-7856526841607636298": {
+      "interpretations": 64,
+      "single": 46
+    },
+    "-8118461154559033646": {
+      "interpretations": 70,
+      "single": 52
+    },
+    "-8503037420106361302": {
+      "interpretations": 69,
+      "single": 51
+    },
+    "-8900080097940527212": {
+      "interpretations": 66,
+      "single": 48
+    },
+    "-954327233237276892": {
+      "interpretations": 65,
+      "single": 47
+    },
+    "2098904482757944074": {
+      "interpretations": 64,
+      "single": 46
+    },
+    "2891715923096072983": {
+      "interpretations": 70,
+      "single": 52
+    },
+    "3063763233406735226": {
+      "interpretations": 63,
+      "single": 45
+    },
+    "3064545560516825710": {
+      "interpretations": 65,
+      "single": 47
+    },
+    "319754554314000014": {
+      "interpretations": 64,
+      "single": 46
+    },
+    "4618451289339278092": {
+      "interpretations": 63,
+      "single": 45
+    },
+    "5160019294216643683": {
+      "interpretations": 68,
+      "single": 50
+    },
+    "5439610698620690855": {
+      "interpretations": 66,
+      "single": 48
+    },
+    "5568550634362402282": {
+      "interpretations": 69,
+      "single": 51
+    },
+    "6256488397607722907": {
+      "interpretations": 70,
+      "single": 52
+    },
+    "6514531923811923780": {
+      "interpretations": 65,
+      "single": 47
+    },
+    "7031502876217560606": {
+      "interpretations": 64,
+      "single": 46
+    },
+    "7133553793803549181": {
+      "interpretations": 87,
+      "single": 69
+    },
+    "7556791920106701864": {
+      "interpretations": 64,
+      "single": 46
+    },
+    "8102017286616662565": {
+      "interpretations": 67,
+      "single": 49
+    },
+    "818135963501981077": {
+      "interpretations": 68,
+      "single": 50
+    }
+  },
+  "prompts": {
+    "interpretations": "identify plausible distinct interpretations of the question. return only a json list of up to four objects with \"question\" and \"answer\" string fields. each question must clarify its interpretation. do not add explanation.",
+    "single": "answer the question using one short answer. return only a json list containing one answer string. do not add explanation."
+  },
+  "question_ids": [
+    "-305145849380241734",
+    "4618451289339278092",
+    "2891715923096072983",
+    "6256488397607722907",
+    "-5919384865316526469",
+    "-2411903149818890973",
+    "-7105646900390589512",
+    "6514531923811923780",
+    "818135963501981077",
+    "-3125267951932062499",
+    "7556791920106701864",
+    "-427320724183601140",
+    "8102017286616662565",
+    "-1231461419627626378",
+    "5160019294216643683",
+    "2098904482757944074",
+    "-8503037420106361302",
+    "-954327233237276892",
+    "-8118461154559033646",
+    "-1525763973950026029",
+    "5568550634362402282",
+    "7133553793803549181",
+    "-5937032331400710815",
+    "-1603700488187923628",
+    "-7856526841607636298",
+    "319754554314000014",
+    "-2829991545788111730",
+    "3063763233406735226",
+    "-8900080097940527212",
+    "3064545560516825710",
+    "5439610698620690855",
+    "7031502876217560606"
+  ],
+  "selection": {
+    "development_questions": 2002,
+    "duplicate_eligible_questions_removed": 0,
+    "eligible_distinct_questions": 2002,
+    "excluded_training_overlap": 0,
+    "salt": "ambigqa-pilot-v1",
+    "training_questions": 10036
+  },
+  "selection_timing": "frozen before model generation; no annotation-stratified sampling",
+  "version": 1
+}

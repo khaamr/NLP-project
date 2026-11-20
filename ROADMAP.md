@@ -1,7 +1,7 @@
 # Project roadmap
 
 **Project:** Detecting Ambiguity and Unanswerable Questions with LLMs  
-**Updated:** November 8, 2026  
+**Updated:** November 21, 2026  
 **Status:** assignment and literature review delivered; empirical research remains exploratory.
 
 This roadmap tracks verifiable outcomes. The original stage table is a flexible checklist. Work can finish early; the agreed twice-weekly timetable remains active for meaningful improvements and commits. A scheduled session is not a promise of a new result, and unsuccessful experiments must be reported honestly.
@@ -33,7 +33,7 @@ November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](p
 ## 2. Broaden prompting and confidence evaluation
 
 - [x] Preflight the SQuAD holdout and freeze development selections: [checks and settings](planning/squad_preflight_v1.md). No holdout predictions yet.
-- [ ] Prepare a separate [AmbigQA pilot](planning/ambigqa_pilot_plan.md) using the authors' AmbigNQ light release. Score it separately from SQuAD and the existing AbstentionBench disambiguation scenario.
+- [x] Prepare a separate [AmbigQA pilot](planning/ambigqa_pilot_plan.md) using the authors' AmbigNQ light release. Score it separately from SQuAD and the existing AbstentionBench disambiguation scenario.
 
 - [ ] Increase SQuAD sample sizes under the declared compute budget.
 - [ ] Add another AbstentionBench scenario using its documented labeling and correctness rules.
@@ -41,6 +41,10 @@ November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](p
 - [ ] Audit high-confidence errors and distinguish unsupported answers, paraphrase mismatches, ambiguity, and invalid outputs.
 
 **Completion evidence:** reproducible run records, scenario-level tables and curves, and an annotated error audit. Describe coverage loss explicitly.
+
+November 21: The separate 32-question AmbigQA pilot is complete, with source checks, eight scorer fixtures, 35 passing tests and 17 executed notebook cells. Format failures dominate; see the [raw outputs](results/ambigqa_pilot_v1.json). Edit-F1 and manual clarification quality are not evaluated.
+
+- [ ] Diagnose AmbigQA formatting on training-only examples; freeze a new evaluation sample for a changed parser or decoding variant.
 
 ## 3. Test LoRA choices and repeatability
 

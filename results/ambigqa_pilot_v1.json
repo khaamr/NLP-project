@@ -1,0 +1,832 @@
+{
+  "clarification_quality": "not manually adjudicated; generated rewrites are retained for later review",
+  "edit_f1": {
+    "reason": "question-generation scorer and Java tokenization not verified",
+    "status": "not run"
+  },
+  "limitations": [
+    "32 questions",
+    "one small instruction model",
+    "one seed",
+    "no retrieval evidence",
+    "strict JSON formatting errors score zero",
+    "no scientific ranking or causal claims"
+  ],
+  "manifest_sha256": "24b63f709654fa8b3abe7e5927f913982cb8f987b713be9881b4c4a52194ecb3",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "official_answer_fixture_checks": 8,
+  "provenance_sha256": "9d0f582a556203067cf25f4f11163ea3c953c29ea85879d1f64ce322c16b80b6",
+  "purpose": "small question-only ambiguity pilot, not a full benchmark study",
+  "results": {
+    "interpretations": {
+      "count": 32,
+      "invalid_output_rate": 1.0,
+      "mean_answer_f1": 0.0,
+      "records": [
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 25,
+          "hit_token_limit": false,
+          "id": "-305145849380241734",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"When did the US recognize Texas as an independent nation?\", \"answer\": \"1845\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 54,
+          "hit_token_limit": false,
+          "id": "4618451289339278092",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "{\"question\": \"Where does peanut butter jelly time come from?\", \"answer\": \"Peanut butter jelly time is a term used in the United States to refer to the practice of using peanut butter or jelly as a substitute for sugar during the winter months.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 36,
+          "hit_token_limit": false,
+          "id": "2891715923096072983",
+          "input_tokens": 70,
+          "pairs": [],
+          "raw": "{\"question\": \"What was Lucknow Congress Session 1916, presided over by?\", \"answer\": \"Maharaja Lala Lajpat Rai\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 36,
+          "hit_token_limit": false,
+          "id": "6256488397607722907",
+          "input_tokens": 70,
+          "pairs": [],
+          "raw": "{\"question\": \"What is the metaphor for self used in the K\u0101tyug\u0101?\", \"answer\": \"'Self' is like a river flowing into the ocean.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 32,
+          "hit_token_limit": false,
+          "id": "-5919384865316526469",
+          "input_tokens": 66,
+          "pairs": [],
+          "raw": "{\"question\": \"When did the TV show Vikings take place?\", \"answer\": \"Vikings was first broadcast in 1986.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 47,
+          "hit_token_limit": false,
+          "id": "-2411903149818890973",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "```json\n{\n  \"question\": \"When was the Apple Watch Series 2 released?\",\n  \"answer\": \"The Apple Watch Series 2 was released on October 15, 2023.\"\n}\n```",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 31,
+          "hit_token_limit": false,
+          "id": "-7105646900390589512",
+          "input_tokens": 66,
+          "pairs": [],
+          "raw": "{\"question\": \"Where is the planet Jupiter located in the solar system?\", \"answer\": \"Jupiter is located between Saturn and Uranus.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 32,
+          "hit_token_limit": false,
+          "id": "6514531923811923780",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"When does Disney's Food & Wine Festival end?\", \"answer\": \"The festival ends on Saturday, May 10th.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "818135963501981077",
+          "input_tokens": 68,
+          "pairs": [],
+          "raw": "{\"question\": \"Who was inducted into the national inventors hall of fame first?\", \"answer\": \"Thomas Edison\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 24,
+          "hit_token_limit": false,
+          "id": "-3125267951932062499",
+          "input_tokens": 66,
+          "pairs": [],
+          "raw": "{\"question\": \"The DNA-directed synthesis of an RNA molecule is called\", \"answer\": \"RNA polymerase\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 40,
+          "hit_token_limit": false,
+          "id": "7556791920106701864",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "{\"question\": \"What is L's real name from Death Note?\", \"answer\": \"L is a character created by Masashi Kishimoto, so his real name is not known.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 44,
+          "hit_token_limit": false,
+          "id": "-427320724183601140",
+          "input_tokens": 67,
+          "pairs": [],
+          "raw": "{\"question\": \"When does season 4 of Orange Is the New Black start?\", \"answer\": \"Season 4 of Orange Is the New Black starts on October 1, 2018.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 44,
+          "hit_token_limit": false,
+          "id": "8102017286616662565",
+          "input_tokens": 67,
+          "pairs": [],
+          "raw": "{\"question\": \"Who sang Silver Bells with Blake Shelton on the voice?\", \"answer\": \"'Silver Bells' was written by John Lennon, produced by Paul McCartney, and performed by The Beatles.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 48,
+          "hit_token_limit": false,
+          "id": "-1231461419627626378",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "{\"question\": \"When did the first rocket go into space?\", \"answer\": \"The first human-made satellite, Sputnik 1, was launched by the Soviet Union on October 4, 1957.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 32,
+          "hit_token_limit": false,
+          "id": "5160019294216643683",
+          "input_tokens": 68,
+          "pairs": [],
+          "raw": "{\"question\": \"Who was the voice of Erica in Hotel Transylvania 3?\", \"answer\": \"Erica is voiced by Jennifer Jason Leigh.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "2098904482757944074",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "{\"question\": \"Where was the movie 'Come and Find Me' filmed?\", \"answer\": \"Los Angeles, California\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 25,
+          "hit_token_limit": false,
+          "id": "-8503037420106361302",
+          "input_tokens": 69,
+          "pairs": [],
+          "raw": "{\"question\": \"How many times has the Patriots won the Super Bowl in a row?\", \"answer\": \"3\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 36,
+          "hit_token_limit": false,
+          "id": "-954327233237276892",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"When does Ex: The Beach Season 8 start?\", \"answer\": \"The show starts on October 10, 2023.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 27,
+          "hit_token_limit": false,
+          "id": "-8118461154559033646",
+          "input_tokens": 70,
+          "pairs": [],
+          "raw": "{\"question\": \"St. Peter's Basilica is the head of which religious institution?\", \"answer\": \"Catholic Church\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 37,
+          "hit_token_limit": false,
+          "id": "-1525763973950026029",
+          "input_tokens": 68,
+          "pairs": [],
+          "raw": "{\"question\": \"How many episodes are there in season 2 of 'Miracleous Ladybug'? \", \"answer\": \"Season 2 has 10 episodes.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 25,
+          "hit_token_limit": false,
+          "id": "5568550634362402282",
+          "input_tokens": 69,
+          "pairs": [],
+          "raw": "{\"question\": \"How many NBA players have scored 60 points in a game?\", \"answer\": \"1\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 51,
+          "hit_token_limit": false,
+          "id": "7133553793803549181",
+          "input_tokens": 87,
+          "pairs": [],
+          "raw": "{\"question\": \"In 1789, the 1st, 2nd, and 3rd estates of France met on a tennis court and swore an oath known as the?\", \"answer\": \"the Tennis Court Oath\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 52,
+          "hit_token_limit": false,
+          "id": "-5937032331400710815",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "```json\n{\n  \"question\": \"When was the Second Amendment put into place?\",\n  \"answer\": \"The Second Amendment, also known as the Bill of Rights, was ratified on December 15, 1791.\"\n}\n```",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "-1603700488187923628",
+          "input_tokens": 67,
+          "pairs": [],
+          "raw": "{\"question\": \"Who played Yondu in Guardians of the Galaxy 2?\", \"answer\": \"Mark Hamill\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 41,
+          "hit_token_limit": false,
+          "id": "-7856526841607636298",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "{\"question\": \"When does the new Family Guy season come out?\", \"answer\": \"The new Family Guy season is set for release on September 15, 2023.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 33,
+          "hit_token_limit": false,
+          "id": "319754554314000014",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "{\"question\": \"When did Leeds United win the FA Cup?\", \"answer\": \"Leeds United won the FA Cup in 1987.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 42,
+          "hit_token_limit": false,
+          "id": "-2829991545788111730",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"When did season 5 of Prison Break come out? \", \"answer\": \"Season 5 of Prison Break was released on September 18, 2019.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 37,
+          "hit_token_limit": false,
+          "id": "3063763233406735226",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "{\"question\": \"When did Can't Touch This come out?\", \"answer\": \"Can't Touch This was released on October 15, 2017.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 47,
+          "hit_token_limit": false,
+          "id": "-8900080097940527212",
+          "input_tokens": 66,
+          "pairs": [],
+          "raw": "{\"question\": \"What is the release date for the next Fifty Shades of Grey movie?\", \"answer\": \"The next Fifty Shades of Grey movie is scheduled for release on March 15, 2024.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 25,
+          "hit_token_limit": false,
+          "id": "3064545560516825710",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"When did Star Spangled Banner become our national anthem?\", \"answer\": \"1900\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 39,
+          "hit_token_limit": false,
+          "id": "5439610698620690855",
+          "input_tokens": 66,
+          "pairs": [],
+          "raw": "{\"question\": \"Who is the actress who plays the character with the dragon tattoo in the Swedish film 'Girl with Dragon Tattoo'? \", \"answer\": \"Kristina M\u00e4kel\u00e4\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 40,
+          "hit_token_limit": false,
+          "id": "7031502876217560606",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "{\"question\": \"What is the most number of steals in NBA games by one player?\", \"answer\": \"The most number of steals in NBA games by one player is 10.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        }
+      ],
+      "valid_count": 0,
+      "valid_only_answer_f1": null
+    },
+    "single": {
+      "count": 32,
+      "invalid_output_rate": 0.65625,
+      "mean_answer_f1": 0.020833333333333332,
+      "records": [
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "-305145849380241734",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "1845",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 41,
+          "hit_token_limit": false,
+          "id": "4618451289339278092",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "{\"question\": \"Where does peanut butter jelly time come from?\", \"answer\": \"Peanut butter jelly time is a term used to describe the practice of eating breakfast cereal in the morning.\"}",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 9,
+          "hit_token_limit": false,
+          "id": "2891715923096072983",
+          "input_tokens": 52,
+          "pairs": [],
+          "raw": "V. S. Ranganatha Rao",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 23,
+          "hit_token_limit": false,
+          "id": "6256488397607722907",
+          "input_tokens": 52,
+          "pairs": [],
+          "raw": "[\"Self\" is compared to a river, where it flows and empties into the ocean of Brahman.]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 17,
+          "hit_token_limit": false,
+          "id": "-5919384865316526469",
+          "input_tokens": 48,
+          "pairs": [],
+          "raw": "{\"answer\": \"1986\", \"answer_type\": \"fact\"}",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "-2411903149818890973",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "{\"answer\": \"September 15, 2023\", \"answer_type\": \"TEXTUALASONIC\"}",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "Jupiter is located between Saturn and Uranus."
+          ],
+          "generated_tokens": 13,
+          "hit_token_limit": false,
+          "id": "-7105646900390589512",
+          "input_tokens": 48,
+          "pairs": [],
+          "raw": "[\"Jupiter is located between Saturn and Uranus.\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 18,
+          "hit_token_limit": false,
+          "id": "6514531923811923780",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "{\"answer\": \"end on May 10, 2023\"}",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "818135963501981077",
+          "input_tokens": 50,
+          "pairs": [],
+          "raw": "[John von Neumann]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "RNA transcription"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "-3125267951932062499",
+          "input_tokens": 48,
+          "pairs": [],
+          "raw": "[\"RNA transcription\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "Lily"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "7556791920106701864",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "[\"Lily\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 27,
+          "hit_token_limit": false,
+          "id": "-427320724183601140",
+          "input_tokens": 49,
+          "pairs": [],
+          "raw": "{\"answer\": \"Season 4 of Orange Is the New Black starts on October 1, 2019.\"}",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "The Beatles"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "8102017286616662565",
+          "input_tokens": 49,
+          "pairs": [],
+          "raw": "[\"The Beatles\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "-1231461419627626378",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "1957",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "Jennifer Lawrence"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "5160019294216643683",
+          "input_tokens": 50,
+          "pairs": [],
+          "raw": "[\"Jennifer Lawrence\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "2098904482757944074",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "Los Angeles, California",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 4,
+          "hit_token_limit": false,
+          "id": "-8503037420106361302",
+          "input_tokens": 51,
+          "pairs": [],
+          "raw": "[1]",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "Ex on the Beach Season 8 starts on August 10, 2023."
+          ],
+          "generated_tokens": 23,
+          "hit_token_limit": false,
+          "id": "-954327233237276892",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "[\"Ex on the Beach Season 8 starts on August 10, 2023.\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 2,
+          "hit_token_limit": false,
+          "id": "-8118461154559033646",
+          "input_tokens": 52,
+          "pairs": [],
+          "raw": "Italy",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "-1525763973950026029",
+          "input_tokens": 50,
+          "pairs": [],
+          "raw": "[10]",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 25,
+          "hit_token_limit": false,
+          "id": "5568550634362402282",
+          "input_tokens": 51,
+          "pairs": [],
+          "raw": "[{\"question\":\"How many NBA players have scored 60 points in a game?\",\"answer\":\"1\"}]",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.6666666666666666,
+          "answers": [
+            "The Tennis Court Oath"
+          ],
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "id": "7133553793803549181",
+          "input_tokens": 69,
+          "pairs": [],
+          "raw": "[\"The Tennis Court Oath\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "-5937032331400710815",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "1791",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "Mark Hamill"
+          ],
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "id": "-1603700488187923628",
+          "input_tokens": 49,
+          "pairs": [],
+          "raw": "[\"Mark Hamill\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "The new Family Guy season will be released on September 15, 2023."
+          ],
+          "generated_tokens": 23,
+          "hit_token_limit": false,
+          "id": "-7856526841607636298",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "[\"The new Family Guy season will be released on September 15, 2023.\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "id": "319754554314000014",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "2018-19",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 192,
+          "hit_token_limit": true,
+          "id": "-2829991545788111730",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "{\"answer\": \"2018-04-09\", \"candidateList\": [{\"date\": \"2018-04-09\", \"year\": 2018, \"season\": 5}, {\"date\": \"2017-06-09\", \"year\": 2017, \"season\": 3}, {\"date\": \"2017-04-09\", \"year\": 2017, \"season\": 4}, {\"date\": \"2017-03-09\", \"year\": 2017, \"season\": 2}, {\"date\": \"2017-02-09\", \"year\": 2017, \"season\": 1}, {\"date\": \"2016-04-09\", \"year\": 2016",
+          "reason": "token_limit",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 16,
+          "hit_token_limit": false,
+          "id": "3063763233406735226",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "\"Can't Touch This\" was released in 2018.",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "The next fifty shades of grey movie is set for release on October 15, 2023."
+          ],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "-8900080097940527212",
+          "input_tokens": 48,
+          "pairs": [],
+          "raw": "[\"The next fifty shades of grey movie is set for release on October 15, 2023.\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 25,
+          "hit_token_limit": false,
+          "id": "3064545560516825710",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "\"Star-Spangled Banner\" became America's national anthem on September 17, 1931.",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [
+            "Karin Malmsten"
+          ],
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "id": "5439610698620690855",
+          "input_tokens": 48,
+          "pairs": [],
+          "raw": "[\"Karin Malmsten\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answer_f1": 0.0,
+          "answers": [],
+          "generated_tokens": 22,
+          "hit_token_limit": false,
+          "id": "7031502876217560606",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "[{\"question\":\"Most steals in NBA game by one player?\",\"answer\":\"Kobe Bryant\"}]",
+          "reason": "single_answer_schema",
+          "valid": false
+        }
+      ],
+      "valid_count": 11,
+      "valid_only_answer_f1": 0.0606060606060606
+    }
+  },
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 42
+}
