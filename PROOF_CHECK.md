@@ -51,3 +51,10 @@ The follow-up review added five regression tests; all 26 tests now pass. Researc
 ## Remaining research
 
 The assignment includes a complete small-scale comparison workflow, but broad benchmark evaluation, multiple seeds, hyperparameter comparisons, semantic human review, and context-level uncertainty intervals remain research tasks. The recorded small comparison is exploratory. Future scheduled sessions should improve these substantive limitations and preserve the original timetable. Do not generate empty commits or claim unexecuted checks.
+
+
+## AmbigQA milestone, November 21
+
+The separate pilot validates the authors' light release (10,036 training/2,002 development questions), excludes training overlap and normalized-question duplicates, and freezes 32 IDs before generation. All 35 project tests passed, including nine AmbigQA schema/selection tests. The unmodified pinned authors' answer scorer passed eight known-score fixtures; its source and dependencies are checksum-verified. The preparation command rechecked cached source bytes and license. The notebook now contains 39 cells; all 17 ordinary code cells executed in a fresh Jupyter kernel, with no errors and Plotly-only figures.
+
+The local Qwen run contains 64 raw completions on paired question IDs. Only 11 single-answer outputs and zero interpretation-list outputs met their schemas; failures remain in the denominator at score zero. This supports an engineering format-failure finding, not a scientific ranking. No edit-F1, manual semantic judgment, new LoRA training or fixed SQuAD holdout generation was performed. Historical results and the literature-review PDF are unchanged.
