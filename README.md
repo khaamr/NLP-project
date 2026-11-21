@@ -4,7 +4,7 @@ A complete NLP programming assignment and reference implementation, with a liter
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, acceptance criteria, and upcoming scheduled sessions.
+See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, and acceptance criteria.
 
 ## Deliverables
 
@@ -42,10 +42,6 @@ With TeX Live and latexmk installed, run `latexmk -pdf -interaction=nonstopmode 
 The initial release passed 21 automated tests. The corrective audit added five regression tests for output preservation and token-budget selection; all 26 passed. Scoring matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. All supplied SQuAD answer offsets were checked, normalized contexts were disjoint across train/development and internal partitions, and all ordinary notebook cells executed in a fresh Jupyter kernel. All six PDF pages were rendered and inspected, and all nine citation keys resolved.
 
 Broader benchmark scenarios, larger samples, multiple seeds, hyperparameter comparisons, semantic error auditing, and context-group uncertainty intervals remain substantive research tasks. This repository provides a complete assignment and a checked small-scale implementation; it does not claim a full benchmark study or a deployment guarantee.
-
-## Scheduled work
-
-The first session is November 8, 2026. The next remains Thursday, November 12, at 16:15 Europe/Istanbul. The original timetable is in `planning/schedule.csv`; there is no extra Monday session in the first week. The user authorized finishing deliverables early while keeping twice-weekly sessions for verified improvements and meaningful commits. The stage plan is a flexible checklist, not a requirement to delay work. Scheduled times start the work; commits use actual completion times. Keep the computer awake and Codex running for local scheduled work.
 
 Run `.venv/bin/python scripts/verify_project.py` to reproduce the numerical, notebook-schema, syntax, comment, and artifact-hash checks. Add `--data-dir data` to recheck the original data hashes, answer spans, sizes, and context splits. The detailed corrective audit is in [planning/commit_audit.md](planning/commit_audit.md).
 
