@@ -2,10 +2,6 @@
 
 A complete NLP programming assignment and reference implementation, with a literature-review PDF and LaTeX source. Compare prompting, confidence-based abstention, an adaptive correctness estimator, and LoRA using SQuAD 2.0 and the disambiguation scenario used by AbstentionBench.
 
-## Contributors
-
-- [Vlas (@avv524)](https://github.com/avv524) — project collaborator.
-
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, and acceptance criteria.
