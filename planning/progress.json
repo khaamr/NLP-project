@@ -54,9 +54,7 @@
       "timing": "Delayed session began on November 21, 2026, at 01:07 Istanbul time. Commits use actual completion time."
     }
   ],
-  "next_event": "05",
-  "next_scheduled_at": "2026-11-25T11:15:00+03:00",
-  "remaining_events": 36,
+  "next_scheduled_at": null,
   "note": "See Git history for the publication dates and commit SHAs.",
   "remaining_research": [
     "larger samples and more benchmark scenarios",
@@ -64,7 +62,25 @@
     "semantic error audit",
     "context-level bootstrap intervals"
   ],
-  "schedule_policy": "keep original timetable; stages are flexible; commit substantive verified improvements",
   "roadmap": "ROADMAP.md",
-  "next_session_focus": "Diagnose AmbigQA output formatting on training examples and prepare a fresh evaluation protocol for any changed variant"
+  "work_mode": "manual requests and collaborator pull-request review",
+  "automation_status": "deleted_by_user",
+  "next_work": "review the training-only format change with avv524 before evaluating a frozen new sample",
+  "collaborator": {
+    "login": "avv524",
+    "verified_access": "write",
+    "review_workflow": "pull request"
+  },
+  "manual_work": [
+    {
+      "date": "2026-11-21",
+      "deliverable": "training-only formatting comparison, disjoint evaluation reserve, and reviewable contribution",
+      "evidence": [
+        "planning/ambigqa_format_study.md",
+        "planning/ambigqa_format_v1.json",
+        "results/ambigqa_format_v1.json"
+      ],
+      "held_out_generation": false
+    }
+  ]
 }

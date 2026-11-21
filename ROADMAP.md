@@ -4,11 +4,11 @@
 **Updated:** November 21, 2026  
 **Status:** assignment and literature review delivered; empirical research remains exploratory.
 
-This roadmap tracks verifiable outcomes. The original stage table is a flexible checklist. Work can finish early; the agreed twice-weekly timetable remains active for meaningful improvements and commits. A scheduled session is not a promise of a new result, and unsuccessful experiments must be reported honestly.
+This roadmap tracks verifiable outcomes. Work now continues on explicit requests; the previous automation was removed by the user. Keep changes focused, validate them, and coordinate through contribution branches and pull-request review. Unsuccessful experiments must be reported honestly.
 
 ## Delivered and checked
 
-- [x] Jupyter assignment with theory, 16 exercises, model interfaces, and final validation: [notebook](notebooks/abstention_assignment.ipynb).
+- [x] Jupyter assignment with theory, 18 exercises, model interfaces, and final validation: [notebook](notebooks/abstention_assignment.ipynb).
 - [x] Literature-review-only report with a title page, contents, nine numerical references, and complete [LaTeX source](reports/literature_review/main.tex): [PDF](reports/literature_review.pdf).
 - [x] SQuAD 2.0 and AbstentionBench disambiguation adapters, answer-span checks, context-group splits, and dataset provenance: [data checks](results/data_checks.json).
 - [x] Exact-match and token-F1 implementations checked against the official SQuAD evaluator on 2,000 scores.
@@ -21,7 +21,7 @@ These checkboxes establish the existence and checks of the artifacts. They do no
 
 ## 1. Freeze a stronger evaluation protocol
 
-November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](planning/holdout_v1.json), and [historical prediction audit](results/prediction_audit_v1.json) are committed. The next session will preflight the frozen SQuAD sample. No model has been run on the new holdout.
+November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](planning/holdout_v1.json), and [historical prediction audit](results/prediction_audit_v1.json) are committed. The frozen SQuAD sample was subsequently preflighted without generation. No model has been run on the new holdout.
 
 - [ ] Register hypotheses, operating points, primary metrics, and a fixed comparison budget before new final evaluation.
 - [ ] Treat previously inspected exploratory questions as development evidence; reserve untouched context groups for the next final evaluation.
@@ -44,7 +44,8 @@ November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](p
 
 November 21: The separate 32-question AmbigQA pilot is complete, with source checks, eight scorer fixtures, 35 passing tests and 17 executed notebook cells. Format failures dominate; see the [raw outputs](results/ambigqa_pilot_v1.json). Edit-F1 and manual clarification quality are not evaluated.
 
-- [ ] Diagnose AmbigQA formatting on training-only examples; freeze a new evaluation sample for a changed parser or decoding variant.
+- [x] Diagnose AmbigQA formatting on 16 training questions and reserve 64 fresh evaluation questions: [format study](planning/ambigqa_format_study.md).
+- [ ] Review the format-study pull request with avv524 before generating answers on the new reserve.
 
 ## 3. Test LoRA choices and repeatability
 
@@ -74,23 +75,13 @@ November 21: The separate 32-question AmbigQA pilot is complete, with source che
 
 **Completion evidence:** every reported result traceable to a saved run, every important literature claim cited, and no unresolved correctness defect. Improvement is not a required result: a well-supported negative finding can complete the research question.
 
-## Upcoming sessions
+## Collaboration
 
-All times use **Europe/Istanbul**. Dates and times follow the agreed schedule; the focus can move as work completes.
-
-| event | date | time | proposed focus |
-|---|---|---|---|
-| 02 | Thursday, November 12, 2026 | 16:15 | audit current predictions and freeze the next evaluation protocol |
-| 03 | Tuesday, November 17, 2026 | 14:00 | broaden the SQuAD evidence under that protocol |
-| 04 | Friday, November 20, 2026 | 09:45 | verify AmbigNQ data and scorer; freeze and prepare the AmbigQA pilot |
-| 05 | Wednesday, November 25, 2026 | 11:15 | compare confidence operating points and audit errors |
-| 06 | Saturday, November 28, 2026 | 17:30 | implement context-group uncertainty intervals |
-
-The complete 40-event timetable is in [planning/schedule.csv](planning/schedule.csv). Its original deliverable labels are historical planning notes; this roadmap is the current work checklist. Event 01 took place on November 8. Additional corrections requested that day do not consume event 02. The final scheduled slot is March 26, 2027, at 17:00.
+GitHub collaborator `avv524` has write access. The current format change is proposed in a contribution branch for independent review. No review or approval is claimed until it appears in the pull-request record. Earlier timetable entries in `planning/schedule.csv` are historical planning records and no longer trigger work.
 
 ## Commit and evidence rules
 
-- Commit meaningful verified changes at scheduled sessions, and at other times when explicitly requested.
+- Commit meaningful verified changes when requested, and open focused pull requests for collaborator review.
 - Store new experiment records under `results/runs/`; preserve the committed exploratory evidence.
 - Update this checklist and the proof record when evidence supports completion, rather than checking off intended work.
 - Use actual commit times and report blockers or failed experiments. Do not manufacture results or empty commits.

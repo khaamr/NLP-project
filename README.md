@@ -8,7 +8,7 @@ See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, and acc
 
 ## Deliverables
 
-- `notebooks/abstention_assignment.ipynb`: 39 cells, 17 exercises, theory, decision rationales, hyperparameter alternatives, synthetic checks, real exploratory results, Plotly white-theme plots, and final validation. All 17 code cells were executed in Jupyter with the research switches off; real model runs are recorded separately.
+- `notebooks/abstention_assignment.ipynb`: 41 cells, 18 exercises, theory, decision rationales, hyperparameter alternatives, synthetic checks, real exploratory results, Plotly white-theme plots, and final validation. All 18 code cells were executed in Jupyter with the research switches off; real model runs are recorded separately.
 - `reports/literature_review.pdf`: six pages containing a title page, table of contents, literature review only, and nine numerical references.
 - `reports/literature_review/main.tex`: the complete LaTeX source. Author names have not been supplied and are left unspecified.
 - `PROOF_CHECK.md` and `planning/verification.json`: checks actually performed and their limits.
@@ -51,3 +51,7 @@ Run `.venv/bin/python scripts/verify_project.py` to reproduce the numerical, not
 The separate [AmbigQA pilot](planning/ambigqa_pilot_plan.md) now has a verified downloader, data loader, fixed 32-question sample, pinned authors' answer scorer, raw outputs, and a notebook section with Plotly summaries. Run `python scripts/prepare_ambigqa.py --cache-dir /tmp/ambigqa-data`, then follow the pilot plan. The updated suite has 35 passing tests; the official scorer also passed eight known-score fixtures. All 17 ordinary notebook code cells executed successfully.
 
 This pilot is a negative engineering finding: only 11 of 32 baseline responses met its JSON format, and no interpretation response met the declared list format. Invalid outputs score zero in the operational mean. These small, question-only results do not establish a method ranking. Edit-F1 and manual clarification quality remain untested. The original SQuAD and AbstentionBench evidence and reserved holdouts remain unchanged.
+
+## Format examples
+
+The [training-only format study](planning/ambigqa_format_study.md) adds two training demonstrations while keeping the original parser and historical results unchanged. On 16 other training questions, valid one-answer lists rose from 6 to 15 and valid interpretation lists from 0 to 11. These counts measure format validity, not answer quality. Sixty-four fresh evaluation questions are reserved and remain untested. The change is proposed for independent review by GitHub collaborator avv524.
