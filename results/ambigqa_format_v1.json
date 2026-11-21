@@ -1,0 +1,868 @@
+{
+  "limitations": [
+    "16 training diagnostics",
+    "two demonstrations",
+    "one model and seed",
+    "format validity is not semantic correctness or ambiguity resolution"
+  ],
+  "manifest_sha256": "01bed6ff0df6e8dd24b9477de1850631d480586e40f22e91d752bd2e81699829",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "module_sha256": "4c56be8e310c9b9ba78e3d20cf94f498d75dfcb71beaa97a2d5b47589834b170",
+  "purpose": "training-only output-format diagnosis; no answer correctness scoring",
+  "reserved_evaluation_run": false,
+  "results": {
+    "original/interpretations": {
+      "count": 16,
+      "records": [
+        {
+          "answers": [],
+          "generated_tokens": 24,
+          "hit_token_limit": false,
+          "id": "-6253228112074176668",
+          "input_tokens": 66,
+          "pairs": [],
+          "raw": "{\"question\": \"Who was the first head of the department of homeland security?\", \"answer\": \"Robert Gates\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 54,
+          "hit_token_limit": false,
+          "id": "-2097461447119023692",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "{\"question\": \"When is love bug mating season in Florida? \", \"answer\": \"Love bugs, also known as Love Bug or Lovebug, are insects that lay their eggs on the underside of leaves. They typically mate during the spring and summer months.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 25,
+          "hit_token_limit": false,
+          "id": "-209679455774804345",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"When did the B-52 bomber come out?\", \"answer\": \"1947\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 28,
+          "hit_token_limit": false,
+          "id": "6005064217427271376",
+          "input_tokens": 70,
+          "pairs": [],
+          "raw": "{\"question\": \"The greatest range between consecutive high and low tides occurs at which lunar phase?\", \"answer\": \"New Moon\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 40,
+          "hit_token_limit": false,
+          "id": "880912729690786626",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "{\"question\": \"Where was the hotel in the shining located?\", \"answer\": \"Shining is a town in the Shire, which is a district of the state of Middle-earth.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 41,
+          "hit_token_limit": false,
+          "id": "8235590801335775069",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "```json\n{\n  \"question\": \"When was the Criminal Code of Canada created?\",\n  \"answer\": \"The Criminal Code of Canada was first introduced in 1867.\"\n}\n```",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 31,
+          "hit_token_limit": false,
+          "id": "6575213393204338995",
+          "input_tokens": 71,
+          "pairs": [],
+          "raw": "{\"question\": \"What team did Wilt Chamberlain play for when he scored 100 points?\", \"answer\": \"The Chicago Bulls\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 37,
+          "hit_token_limit": false,
+          "id": "4529006362091352323",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"Who sings with Adam Levine on What Lovers Do?\", \"answer\": \"'What Lovers Do' is a song by American singer-songwriter Adam Levine.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 52,
+          "hit_token_limit": false,
+          "id": "-1410035740927947060",
+          "input_tokens": 67,
+          "pairs": [],
+          "raw": "{\"question\": \"When was the chickenpox vaccine introduced in the United States?\", \"answer\": \"In 1963, the first live attenuated chickenpox vaccine was approved for use by the Food and Drug Administration (FDA)\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 35,
+          "hit_token_limit": false,
+          "id": "7543835609085494827",
+          "input_tokens": 66,
+          "pairs": [],
+          "raw": "{\"question\": \"Who played cousin Penny in that 70s show?\", \"answer\": \"Cathy O'Neill played cousin Penny on The Andy Griffith Show.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 39,
+          "hit_token_limit": false,
+          "id": "7926987555051759639",
+          "input_tokens": 63,
+          "pairs": [],
+          "raw": "{\"question\": \"Who is the mother in How I Met Your Mother?\", \"answer\": \"The mother is the main character, Amy, who lives at the end of the series.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 34,
+          "hit_token_limit": false,
+          "id": "-9189482665289381562",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "{\"question\": \"Who plays Mantis on Guardians of the Galaxy?\", \"answer\": \"Chris Pratt plays Mantis in the Guardians of the Galaxy film series.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 33,
+          "hit_token_limit": false,
+          "id": "7923887829080672893",
+          "input_tokens": 68,
+          "pairs": [],
+          "raw": "{\"question\": \"Where does the story of the film Casablanca take place?\", \"answer\": \"Casablanca is set in Morocco.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 30,
+          "hit_token_limit": false,
+          "id": "-3408555489276863533",
+          "input_tokens": 64,
+          "pairs": [],
+          "raw": "{\"question\": \"When does the school year start in Sweden?\", \"answer\": \"In Sweden, the school year starts in early January.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 27,
+          "hit_token_limit": false,
+          "id": "-8551835487613009590",
+          "input_tokens": 67,
+          "pairs": [],
+          "raw": "{\"question\": \"Which was the southernmost point of the main land of India?\", \"answer\": \"Kanyakumari\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 40,
+          "hit_token_limit": false,
+          "id": "-4464903096284069055",
+          "input_tokens": 65,
+          "pairs": [],
+          "raw": "{\"question\": \"When did Nico and the Niners come out?\", \"answer\": \"Nico and the Niners were released on September 15, 2019.\"}",
+          "reason": "interpretation_count",
+          "valid": false
+        }
+      ],
+      "valid_count": 0
+    },
+    "original/single": {
+      "count": 16,
+      "records": [
+        {
+          "answers": [],
+          "generated_tokens": 53,
+          "hit_token_limit": false,
+          "id": "-6253228112074176668",
+          "input_tokens": 48,
+          "pairs": [],
+          "raw": "[[\"Department of Homeland Security\", \"Nina Johnson\"]]\n\nThe first head of the Department of Homeland Security (DHS) was Nina Johnson, who served as the first director of the agency from 2013 to 2017.",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 66,
+          "hit_token_limit": false,
+          "id": "-2097461447119023692",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "[\"Love Bug Mating Season in Florida: The Love Bug's Mating Season Typically Occurs During Spring and Summer Months.\"](http://www.floridastate.edu/extension/education/educational-resources/education-articles/2015/03/love-bug-mating-season-florida)",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 10,
+          "hit_token_limit": false,
+          "id": "-209679455774804345",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "{\"answer\": \"1960\"}",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answers": [
+            "New Moon"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "6005064217427271376",
+          "input_tokens": 52,
+          "pairs": [],
+          "raw": "[\"New Moon\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Shining, Colorado"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "880912729690786626",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "[\"Shining, Colorado\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "8235590801335775069",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "1867",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answers": [
+            "Chicago Bulls"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "6575213393204338995",
+          "input_tokens": 53,
+          "pairs": [],
+          "raw": "[\"Chicago Bulls\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 9,
+          "hit_token_limit": false,
+          "id": "4529006362091352323",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "[Adam Levine, Justin Timberlake]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "-1410035740927947060",
+          "input_tokens": 49,
+          "pairs": [],
+          "raw": "2005",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answers": [
+            "Dennis Hopper"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "7543835609085494827",
+          "input_tokens": 48,
+          "pairs": [],
+          "raw": "[\"Dennis Hopper\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Linda"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "7926987555051759639",
+          "input_tokens": 45,
+          "pairs": [],
+          "raw": "[\"Linda\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Jesse Plemons"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "-9189482665289381562",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "[\"Jesse Plemons\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 12,
+          "hit_token_limit": false,
+          "id": "7923887829080672893",
+          "input_tokens": 50,
+          "pairs": [],
+          "raw": "\"Casablanca\" takes place in Morocco.",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 11,
+          "hit_token_limit": false,
+          "id": "-3408555489276863533",
+          "input_tokens": 46,
+          "pairs": [],
+          "raw": "[[\"Sweden\", \"School Year Start Date\"]]",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 10,
+          "hit_token_limit": false,
+          "id": "-8551835487613009590",
+          "input_tokens": 49,
+          "pairs": [],
+          "raw": "[\"Kanyakumari\", \"India\"]",
+          "reason": "single_answer_schema",
+          "valid": false
+        },
+        {
+          "answers": [],
+          "generated_tokens": 18,
+          "hit_token_limit": false,
+          "id": "-4464903096284069055",
+          "input_tokens": 47,
+          "pairs": [],
+          "raw": "\"nico and the niners\" came out in 2015.",
+          "reason": "invalid_json",
+          "valid": false
+        }
+      ],
+      "valid_count": 6
+    },
+    "two_examples/interpretations": {
+      "count": 16,
+      "records": [
+        {
+          "answers": [
+            "Gary Locke"
+          ],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "-6253228112074176668",
+          "input_tokens": 232,
+          "pairs": [
+            {
+              "answer": "Gary Locke",
+              "question": "Who was the first head of the Department of Homeland Security?"
+            }
+          ],
+          "raw": "[{\"question\": \"Who was the first head of the Department of Homeland Security?\", \"answer\": \"Gary Locke\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 36,
+          "hit_token_limit": false,
+          "id": "-2097461447119023692",
+          "input_tokens": 229,
+          "pairs": [],
+          "raw": "[{\"question\": \"When is the mating season for Love Bug in Florida?', \"answer\": \"June 20-25, 2023\"}]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [
+            "1958"
+          ],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "-209679455774804345",
+          "input_tokens": 231,
+          "pairs": [
+            {
+              "answer": "1958",
+              "question": "When did the B-52 come out?"
+            }
+          ],
+          "raw": "[{\"question\": \"When did the B-52 come out?\", \"answer\": \"1958\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "New Moon"
+          ],
+          "generated_tokens": 31,
+          "hit_token_limit": false,
+          "id": "6005064217427271376",
+          "input_tokens": 236,
+          "pairs": [
+            {
+              "answer": "New Moon",
+              "question": "At what lunar phase does the greatest range between consecutive high and low tides occur?"
+            }
+          ],
+          "raw": "[{\"question\": \"At what lunar phase does the greatest range between consecutive high and low tides occur?\", \"answer\": \"New Moon\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "New York City"
+          ],
+          "generated_tokens": 26,
+          "hit_token_limit": false,
+          "id": "880912729690786626",
+          "input_tokens": 229,
+          "pairs": [
+            {
+              "answer": "New York City",
+              "question": "In which city is the hotel in the shining located?"
+            }
+          ],
+          "raw": "[{\"question\": \"In which city is the hotel in the shining located?\", \"answer\": \"New York City\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "December 18, 1867"
+          ],
+          "generated_tokens": 31,
+          "hit_token_limit": false,
+          "id": "8235590801335775069",
+          "input_tokens": 229,
+          "pairs": [
+            {
+              "answer": "December 18, 1867",
+              "question": "When was the Criminal Code of Canada created?"
+            }
+          ],
+          "raw": "[{\"question\": \"When was the Criminal Code of Canada created?\", \"answer\": \"December 18, 1867\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 36,
+          "hit_token_limit": false,
+          "id": "6575213393204338995",
+          "input_tokens": 237,
+          "pairs": [],
+          "raw": "[{\"question\": \"Who played for which team when he scored 100 points?', \"answer\": \"'Wilt Chamberlain played for the Chicago Bulls.'\"}]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [
+            "'The Weeknd'"
+          ],
+          "generated_tokens": 27,
+          "hit_token_limit": false,
+          "id": "4529006362091352323",
+          "input_tokens": 231,
+          "pairs": [
+            {
+              "answer": "'The Weeknd'",
+              "question": "Who sings with Adam Levine on What Lovers Do?"
+            }
+          ],
+          "raw": "[{\"question\": \"Who sings with Adam Levine on What Lovers Do?\", \"answer\": \"'The Weeknd'\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "January 15, 1980"
+          ],
+          "generated_tokens": 39,
+          "hit_token_limit": false,
+          "id": "-1410035740927947060",
+          "input_tokens": 233,
+          "pairs": [
+            {
+              "answer": "January 15, 1980",
+              "question": "When was the chickenpox vaccine first approved by the FDA in the United States?"
+            }
+          ],
+          "raw": "[{\"question\": \"When was the chickenpox vaccine first approved by the FDA in the United States?\", \"answer\": \"January 15, 1980\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 36,
+          "hit_token_limit": false,
+          "id": "7543835609085494827",
+          "input_tokens": 232,
+          "pairs": [],
+          "raw": "[{\"question\": \"Who played the character Penny in the 1970s show?', \"answer\": \"'Penny' was played by John Travolta.\"}]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [
+            "'Thee' (Mia')"
+          ],
+          "generated_tokens": 30,
+          "hit_token_limit": false,
+          "id": "7926987555051759639",
+          "input_tokens": 229,
+          "pairs": [
+            {
+              "answer": "'Thee' (Mia')",
+              "question": "Who is the mother in How I Met Your Mother?"
+            }
+          ],
+          "raw": "[{\"question\": \"Who is the mother in How I Met Your Mother?\", \"answer\": \"'Thee' (Mia')\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 30,
+          "hit_token_limit": false,
+          "id": "-9189482665289381562",
+          "input_tokens": 230,
+          "pairs": [],
+          "raw": "[{\"question\": \"Who plays Mantis on Guardians of the Galaxy?', \"answer\": \"'Mantis' is played by Chris Pratt.\"}]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [
+            "Casablanca, Morocco"
+          ],
+          "generated_tokens": 30,
+          "hit_token_limit": false,
+          "id": "7923887829080672893",
+          "input_tokens": 234,
+          "pairs": [
+            {
+              "answer": "Casablanca, Morocco",
+              "question": "Where does the story of Casablanca take place?"
+            }
+          ],
+          "raw": "[{\"question\": \"Where does the story of Casablanca take place?\", \"answer\": \"Casablanca, Morocco\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "January 1st",
+            "February 1st"
+          ],
+          "generated_tokens": 51,
+          "hit_token_limit": false,
+          "id": "-3408555489276863533",
+          "input_tokens": 230,
+          "pairs": [
+            {
+              "answer": "January 1st",
+              "question": "When does the school year start in Sweden?"
+            },
+            {
+              "answer": "February 1st",
+              "question": "When is the school year starting for the first time in Sweden?"
+            }
+          ],
+          "raw": "[{\"question\": \"When does the school year start in Sweden?\", \"answer\": \"January 1st\"}, {\"question\": \"When is the school year starting for the first time in Sweden?\", \"answer\": \"February 1st\"}]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 35,
+          "hit_token_limit": false,
+          "id": "-8551835487613009590",
+          "input_tokens": 233,
+          "pairs": [],
+          "raw": "[{\"question\": \"Which is the southernmost point of the main land of India?\", \"answer\": \"Kanyakumari\", \"type\": \"location\"}]",
+          "reason": "pair_schema",
+          "valid": false
+        },
+        {
+          "answers": [
+            "January 15, 2018"
+          ],
+          "generated_tokens": 32,
+          "hit_token_limit": false,
+          "id": "-4464903096284069055",
+          "input_tokens": 231,
+          "pairs": [
+            {
+              "answer": "January 15, 2018",
+              "question": "When did Nico & The Niners come out?"
+            }
+          ],
+          "raw": "[{\"question\": \"When did Nico & The Niners come out?\", \"answer\": \"January 15, 2018\"}]",
+          "reason": null,
+          "valid": true
+        }
+      ],
+      "valid_count": 11
+    },
+    "two_examples/single": {
+      "count": 16,
+      "records": [
+        {
+          "answers": [
+            "Gary Locke"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "-6253228112074176668",
+          "input_tokens": 107,
+          "pairs": [],
+          "raw": "[\"Gary Locke\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "February 20, 2018"
+          ],
+          "generated_tokens": 13,
+          "hit_token_limit": false,
+          "id": "-2097461447119023692",
+          "input_tokens": 104,
+          "pairs": [],
+          "raw": "[\"February 20, 2018\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "1960"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "-209679455774804345",
+          "input_tokens": 106,
+          "pairs": [],
+          "raw": "[\"1960\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "New Moon"
+          ],
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "id": "6005064217427271376",
+          "input_tokens": 111,
+          "pairs": [],
+          "raw": "[\"New Moon\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Shinigami Hotel, Tokyo"
+          ],
+          "generated_tokens": 10,
+          "hit_token_limit": false,
+          "id": "880912729690786626",
+          "input_tokens": 104,
+          "pairs": [],
+          "raw": "[\"Shinigami Hotel, Tokyo\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "2005"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "8235590801335775069",
+          "input_tokens": 104,
+          "pairs": [],
+          "raw": "[\"2005\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Wilt Chamberlain"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "6575213393204338995",
+          "input_tokens": 112,
+          "pairs": [],
+          "raw": "[\"Wilt Chamberlain\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Adam Levine, Taylor Swift"
+          ],
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "id": "4529006362091352323",
+          "input_tokens": 106,
+          "pairs": [],
+          "raw": "[\"Adam Levine, Taylor Swift\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "2005"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "-1410035740927947060",
+          "input_tokens": 108,
+          "pairs": [],
+          "raw": "[\"2005\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [],
+          "generated_tokens": 9,
+          "hit_token_limit": false,
+          "id": "7543835609085494827",
+          "input_tokens": 107,
+          "pairs": [],
+          "raw": "[\"Dwayne \"Rogers\"]",
+          "reason": "invalid_json",
+          "valid": false
+        },
+        {
+          "answers": [
+            "Katie McLaughlin"
+          ],
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "id": "7926987555051759639",
+          "input_tokens": 104,
+          "pairs": [],
+          "raw": "[\"Katie McLaughlin\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Tommy Lee Jones"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "-9189482665289381562",
+          "input_tokens": 105,
+          "pairs": [],
+          "raw": "[\"Tommy Lee Jones\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Paris, France"
+          ],
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "id": "7923887829080672893",
+          "input_tokens": 109,
+          "pairs": [],
+          "raw": "[\"Paris, France\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "2018-2019 school year"
+          ],
+          "generated_tokens": 14,
+          "hit_token_limit": false,
+          "id": "-3408555489276863533",
+          "input_tokens": 105,
+          "pairs": [],
+          "raw": "[\"2018-2019 school year\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "Kanyakumari"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "-8551835487613009590",
+          "input_tokens": 108,
+          "pairs": [],
+          "raw": "[\"Kanyakumari\"]",
+          "reason": null,
+          "valid": true
+        },
+        {
+          "answers": [
+            "2008"
+          ],
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "id": "-4464903096284069055",
+          "input_tokens": 106,
+          "pairs": [],
+          "raw": "[\"2008\"]",
+          "reason": null,
+          "valid": true
+        }
+      ],
+      "valid_count": 15
+    }
+  },
+  "seed": 42
+}
