@@ -50,7 +50,7 @@ The follow-up review added five regression tests; all 26 tests now pass. Researc
 
 ## Remaining research
 
-The assignment includes a complete small-scale comparison workflow, but broad benchmark evaluation, multiple seeds, hyperparameter comparisons, semantic human review, and context-level uncertainty intervals remain research tasks. The recorded small comparison is exploratory. Future scheduled sessions should improve these substantive limitations and preserve the original timetable. Do not generate empty commits or claim unexecuted checks.
+The assignment includes a complete small-scale comparison workflow, but broad benchmark evaluation, multiple seeds, hyperparameter comparisons, semantic human review, and context-level uncertainty intervals remain research tasks. The recorded small comparison is exploratory. Further requested work should improve these substantive limitations; automated scheduling was removed by the user. Do not generate empty commits or claim unexecuted checks.
 
 
 ## AmbigQA milestone, November 21
@@ -64,3 +64,9 @@ The local Qwen run contains 64 raw completions on paired question IDs. Only 11 s
 The proposed format change uses two training demonstrations and 16 separate training diagnostics, with no shared normalized question. A fresh 64-question reserve excludes training questions and the 32-question previous pilot; it has not been run. The original parser and historical results are unchanged. All 42 project tests passed, including seven new format-manifest and prompt-construction checks. The notebook now has 41 cells, with all 18 ordinary code cells executed in Jupyter and Plotly-only figures.
 
 The recorded counts, 6 to 15 valid single-answer lists and 0 to 11 valid interpretation lists out of 16, describe training formatting only. Raw responses, exact ids, code/manifest hashes, token counts and reproduction instructions are preserved. The review checklist asks avv524 to verify split separation and the unchanged parser before any fresh evaluation. No approval or semantic-quality improvement is claimed.
+
+## Paired uncertainty audit, November 21
+
+Added source-verified reconstruction and 5,000 paired whole-group resamples per historical dataset. Every point estimate matches the saved policies. Twelve new tests check whole unequal groups, repeated draws, exact enumeration of pooled scores, pairing, seed/order replay, undefined risks and differences, input rejection, source alignment, and report provenance. All 54 project tests passed. All 19 ordinary notebook code cells executed in a fresh Jupyter kernel, with Plotly-only figures. The full verifier also checked the original data hashes, answer offsets and context splits.
+
+The 32 observed questions per dataset have 32 distinct groups; unequal groups were tested with synthetic fixtures. All strict confidence policies have undefined risk in every resample, and some precision comparisons are conditional on defined draws. The audit performs no model generation or fitting and adds no semantic labels. The reserved SQuAD and AmbigQA holdouts, historical prediction files, and literature-review PDF are preserved. Independent review is requested from avv524; no approval is claimed.
