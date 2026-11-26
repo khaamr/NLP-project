@@ -58,7 +58,7 @@ November 21: The separate 32-question AmbigQA pilot is complete, with source che
 
 ## 4. Quantify uncertainty and assess transfer
 
-- [ ] Implement paired context-group bootstrap intervals, with explicit handling of zero-coverage replicates.
+- [x] Implement and test paired context-group bootstrap intervals, with explicit handling of zero-coverage replicates: [historical audit](planning/uncertainty_audit_v1.md). This does not complete fresh evaluation or training-variability analysis.
 - [ ] Report calibration, coverage, selective risk, unsupported-answer rate, abstention F1, and invalid-output rate separately.
 - [ ] Evaluate frozen policies on the added scenario; distinguish transfer from benchmark-specific tuning.
 - [ ] Run confidence-feature and prompting ablations while preserving the evaluation protocol.
@@ -77,7 +77,7 @@ November 21: The separate 32-question AmbigQA pilot is complete, with source che
 
 ## Collaboration
 
-GitHub collaborator `avv524` has write access. The current format change is proposed in a contribution branch for independent review. No review or approval is claimed until it appears in the pull-request record. Earlier timetable entries in `planning/schedule.csv` are historical planning records and no longer trigger work.
+GitHub collaborator `avv524` has write access. The format change was merged in PR #6. The next contribution adds uncertainty calculations for independent review; the AmbigQA protocol still needs review before fresh evaluation. No review or approval is claimed until it appears in the pull-request record. Earlier timetable entries in `planning/schedule.csv` are historical planning records and no longer trigger work.
 
 ## Commit and evidence rules
 
@@ -86,3 +86,8 @@ GitHub collaborator `avv524` has write access. The current format change is prop
 - Update this checklist and the proof record when evidence supports completion, rather than checking off intended work.
 - Use actual commit times and report blockers or failed experiments. Do not manufacture results or empty commits.
 - Keep the repository private and preserve user changes.
+
+## November 26: development operating points
+
+- [x] Diagnose the strict raw-confidence policy on saved policy-role predictions: [audit](planning/policy_diagnostics_v1.md). Preserve all historical thresholds and fresh holdouts.
+- [ ] Review the next operating points before any fresh evaluation. The adaptive ranking is not covered by this diagnostic.
