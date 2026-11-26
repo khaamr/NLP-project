@@ -18,6 +18,23 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 
 
+def validate_notebooks(paths):
+    """
+        Reject missing notebooks and saved execution errors before release.
+    """
+    if not paths:
+        raise ValueError('no notebooks found for verification')
+    notebooks = []
+    for path in paths:
+        notebook = nbformat.read(path, as_version=4)
+        nbformat.validate(notebook)
+        for cell in notebook.cells:
+            if cell.cell_type == 'code' and any(output.output_type == 'error' for output in cell.outputs):
+                raise ValueError(f'saved execution error in {path.name}, cell {cell.id}')
+        notebooks.append(notebook)
+    return notebooks
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--data-dir',type=Path,help='optionally recheck original dataset hashes and answer spans')
@@ -26,9 +43,7 @@ def main():
     result=unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful():
         raise SystemExit(1)
-    notebooks = [nbformat.read(path, as_version=4) for path in sorted((root / 'notebooks').glob('*.ipynb'))]
-    for notebook in notebooks:
-        nbformat.validate(notebook)
+    notebooks = validate_notebooks(sorted((root / 'notebooks').glob('*.ipynb')))
     sources=[p.read_text() for p in root.rglob('*.py') if '.venv' not in p.parts]
     sources += [cell.source for notebook in notebooks for cell in notebook.cells if cell.cell_type == 'code']
     for source in sources:
