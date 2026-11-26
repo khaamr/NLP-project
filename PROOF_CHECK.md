@@ -74,3 +74,7 @@ The 32 observed questions per dataset have 32 distinct groups; unequal groups we
 ## Development policy audit, November 26
 
 Verified the SQuAD training source hash, original context-separated role membership, and prediction IDs. Reconstructed raw-confidence frontiers and six risk-budget diagnostics without model generation or evaluation scoring. Ten new tests cover ties, invalid candidates, minimal counts, infeasible limits, maximal coverage, score transformation, input order, malformed inputs, saved result replay and provenance. All 64 tests pass. All four cells in the new standalone notebook executed in Jupyter; both graphs use plotly_white. The primary assignment and literature-review PDF remain unchanged.
+
+## Notebook release checks
+
+The verifier now rejects an empty notebook collection and saved execution-error outputs in either notebook. Three regression tests cover missing files, a traceback in the second notebook, and preservation of successful output. All 67 project tests pass; both notebook schemas and all artifact hashes were checked. This check detects recorded failures; it does not itself re-execute notebooks or certify their research conclusions.
