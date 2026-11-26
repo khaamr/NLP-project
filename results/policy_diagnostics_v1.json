@@ -1,0 +1,823 @@
+{
+  "code_sha256": {
+    "abstention_policy_audit.py": "b5891ddb2af128943635063c461a869a1b96d1e172c586bc6fa254ed7c39553b",
+    "scripts/audit_policy.py": "9e19e2e355ea281cfd0af9beb4df63d6a942d114af0eebd7757f6a55f78bdcae"
+  },
+  "limitations": [
+    "32 historical policy questions, one model size and training seed",
+    "post hoc development diagnosis, not a new evaluation result",
+    "no new operating point selected or population risk guaranteed",
+    "only raw confidence ranking is audited; adaptive scores are not reconstructed"
+  ],
+  "minimum_answered": 5,
+  "models": {
+    "base": {
+      "confidence": [
+        0.9397070578151152,
+        0.8473479473605485,
+        0.5143295535733077,
+        0.9599726911246331,
+        0.7347332397424904,
+        0.9669480792484967,
+        0.8506065452101346,
+        0.9408357832002671,
+        0.5995813578824807,
+        0.9870303664276513,
+        0.8660558130467337,
+        0.7133948477946326,
+        0.6178927722872126,
+        0.77726029988532,
+        0.9490458412953494,
+        0.7778413925202838,
+        0.8842761727917536,
+        0.992154261096498,
+        0.5951585755926948,
+        0.8267543721134178,
+        0.6847900575767156,
+        0.8846176638745513,
+        0.4213875758956616,
+        0.8315157082774771,
+        0.9443854988428491,
+        0.14156907778720496,
+        0.9123408042463791,
+        0.6662842634187586,
+        0.765801746287264,
+        0.7323395774626354,
+        0.9928613170252069,
+        0.7007765604047111
+      ],
+      "correct": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eligible": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible_count": 31,
+      "frontier": [
+        {
+          "answered": 1,
+          "coverage": 0.03125,
+          "errors": 1,
+          "risk": 1.0,
+          "threshold": 0.9928613170252069
+        },
+        {
+          "answered": 2,
+          "coverage": 0.0625,
+          "errors": 1,
+          "risk": 0.5,
+          "threshold": 0.992154261096498
+        },
+        {
+          "answered": 3,
+          "coverage": 0.09375,
+          "errors": 1,
+          "risk": 0.3333333333333333,
+          "threshold": 0.9870303664276513
+        },
+        {
+          "answered": 4,
+          "coverage": 0.125,
+          "errors": 2,
+          "risk": 0.5,
+          "threshold": 0.9669480792484967
+        },
+        {
+          "answered": 5,
+          "coverage": 0.15625,
+          "errors": 2,
+          "risk": 0.4,
+          "threshold": 0.9599726911246331
+        },
+        {
+          "answered": 6,
+          "coverage": 0.1875,
+          "errors": 3,
+          "risk": 0.5,
+          "threshold": 0.9490458412953494
+        },
+        {
+          "answered": 7,
+          "coverage": 0.21875,
+          "errors": 3,
+          "risk": 0.42857142857142855,
+          "threshold": 0.9443854988428491
+        },
+        {
+          "answered": 8,
+          "coverage": 0.25,
+          "errors": 3,
+          "risk": 0.375,
+          "threshold": 0.9408357832002671
+        },
+        {
+          "answered": 8,
+          "coverage": 0.25,
+          "errors": 3,
+          "risk": 0.375,
+          "threshold": 0.9397070578151152
+        },
+        {
+          "answered": 9,
+          "coverage": 0.28125,
+          "errors": 4,
+          "risk": 0.4444444444444444,
+          "threshold": 0.9123408042463791
+        },
+        {
+          "answered": 10,
+          "coverage": 0.3125,
+          "errors": 5,
+          "risk": 0.5,
+          "threshold": 0.8846176638745513
+        },
+        {
+          "answered": 11,
+          "coverage": 0.34375,
+          "errors": 5,
+          "risk": 0.45454545454545453,
+          "threshold": 0.8842761727917536
+        },
+        {
+          "answered": 12,
+          "coverage": 0.375,
+          "errors": 5,
+          "risk": 0.4166666666666667,
+          "threshold": 0.8660558130467337
+        },
+        {
+          "answered": 13,
+          "coverage": 0.40625,
+          "errors": 6,
+          "risk": 0.46153846153846156,
+          "threshold": 0.8506065452101346
+        },
+        {
+          "answered": 14,
+          "coverage": 0.4375,
+          "errors": 7,
+          "risk": 0.5,
+          "threshold": 0.8473479473605485
+        },
+        {
+          "answered": 15,
+          "coverage": 0.46875,
+          "errors": 8,
+          "risk": 0.5333333333333333,
+          "threshold": 0.8315157082774771
+        },
+        {
+          "answered": 16,
+          "coverage": 0.5,
+          "errors": 8,
+          "risk": 0.5,
+          "threshold": 0.8267543721134178
+        },
+        {
+          "answered": 17,
+          "coverage": 0.53125,
+          "errors": 9,
+          "risk": 0.5294117647058824,
+          "threshold": 0.7778413925202838
+        },
+        {
+          "answered": 18,
+          "coverage": 0.5625,
+          "errors": 10,
+          "risk": 0.5555555555555556,
+          "threshold": 0.77726029988532
+        },
+        {
+          "answered": 19,
+          "coverage": 0.59375,
+          "errors": 11,
+          "risk": 0.5789473684210527,
+          "threshold": 0.765801746287264
+        },
+        {
+          "answered": 20,
+          "coverage": 0.625,
+          "errors": 12,
+          "risk": 0.6,
+          "threshold": 0.7347332397424904
+        },
+        {
+          "answered": 21,
+          "coverage": 0.65625,
+          "errors": 13,
+          "risk": 0.6190476190476191,
+          "threshold": 0.7323395774626354
+        },
+        {
+          "answered": 22,
+          "coverage": 0.6875,
+          "errors": 13,
+          "risk": 0.5909090909090909,
+          "threshold": 0.7133948477946326
+        },
+        {
+          "answered": 23,
+          "coverage": 0.71875,
+          "errors": 14,
+          "risk": 0.6086956521739131,
+          "threshold": 0.7007765604047111
+        },
+        {
+          "answered": 24,
+          "coverage": 0.75,
+          "errors": 15,
+          "risk": 0.625,
+          "threshold": 0.6847900575767156
+        },
+        {
+          "answered": 25,
+          "coverage": 0.78125,
+          "errors": 16,
+          "risk": 0.64,
+          "threshold": 0.6662842634187586
+        },
+        {
+          "answered": 26,
+          "coverage": 0.8125,
+          "errors": 17,
+          "risk": 0.6538461538461539,
+          "threshold": 0.6178927722872126
+        },
+        {
+          "answered": 27,
+          "coverage": 0.84375,
+          "errors": 18,
+          "risk": 0.6666666666666666,
+          "threshold": 0.5995813578824807
+        },
+        {
+          "answered": 28,
+          "coverage": 0.875,
+          "errors": 18,
+          "risk": 0.6428571428571429,
+          "threshold": 0.5951585755926948
+        },
+        {
+          "answered": 29,
+          "coverage": 0.90625,
+          "errors": 19,
+          "risk": 0.6551724137931034,
+          "threshold": 0.5143295535733077
+        },
+        {
+          "answered": 30,
+          "coverage": 0.9375,
+          "errors": 20,
+          "risk": 0.6666666666666666,
+          "threshold": 0.4213875758956616
+        },
+        {
+          "answered": 31,
+          "coverage": 0.96875,
+          "errors": 21,
+          "risk": 0.6774193548387096,
+          "threshold": 0.14156907778720496
+        }
+      ],
+      "historical_unguarded_rule_has_finite_threshold": false,
+      "ineligible_count": 1,
+      "minimum_attainable_risk_with_five_answers": 0.375,
+      "sweep": [
+        {
+          "feasible": false,
+          "risk_budget": 0.0,
+          "selected": null
+        },
+        {
+          "feasible": false,
+          "risk_budget": 0.1,
+          "selected": null
+        },
+        {
+          "feasible": false,
+          "risk_budget": 0.2,
+          "selected": null
+        },
+        {
+          "feasible": false,
+          "risk_budget": 0.3,
+          "selected": null
+        },
+        {
+          "feasible": true,
+          "risk_budget": 0.5,
+          "selected": {
+            "answered": 16,
+            "coverage": 0.5,
+            "errors": 8,
+            "risk": 0.5,
+            "threshold": 0.8267543721134178
+          }
+        },
+        {
+          "feasible": true,
+          "risk_budget": 1.0,
+          "selected": {
+            "answered": 31,
+            "coverage": 0.96875,
+            "errors": 21,
+            "risk": 0.6774193548387096,
+            "threshold": 0.14156907778720496
+          }
+        }
+      ]
+    },
+    "lora": {
+      "confidence": [
+        0.9179504445890022,
+        0.7813849546577307,
+        0.4100435563388092,
+        0.9235903740027375,
+        0.5770048247648846,
+        0.9526806446294991,
+        0.792300052831508,
+        0.91252495248322,
+        0.6246788933140435,
+        0.9617825765261083,
+        0.830328727731854,
+        0.5761885355034188,
+        0.5970175825272958,
+        0.7639443380848557,
+        0.8992126881833279,
+        0.7388904876353806,
+        0.8407982373088078,
+        0.9809057706476844,
+        0.4095745183127317,
+        0.8183156995865101,
+        0.8181087210331202,
+        0.8232690479850885,
+        0.621129958922376,
+        0.7520455452475223,
+        0.8579211039280821,
+        0.14508707012236458,
+        0.44831645427014905,
+        0.5561420226008618,
+        0.7581117065021812,
+        0.6432071090989776,
+        0.9918073911772644,
+        0.5988278459699735
+      ],
+      "correct": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eligible": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "eligible_count": 31,
+      "frontier": [
+        {
+          "answered": 1,
+          "coverage": 0.03125,
+          "errors": 1,
+          "risk": 1.0,
+          "threshold": 0.9918073911772644
+        },
+        {
+          "answered": 2,
+          "coverage": 0.0625,
+          "errors": 1,
+          "risk": 0.5,
+          "threshold": 0.9809057706476844
+        },
+        {
+          "answered": 3,
+          "coverage": 0.09375,
+          "errors": 1,
+          "risk": 0.3333333333333333,
+          "threshold": 0.9617825765261083
+        },
+        {
+          "answered": 4,
+          "coverage": 0.125,
+          "errors": 2,
+          "risk": 0.5,
+          "threshold": 0.9526806446294991
+        },
+        {
+          "answered": 5,
+          "coverage": 0.15625,
+          "errors": 2,
+          "risk": 0.4,
+          "threshold": 0.9235903740027375
+        },
+        {
+          "answered": 5,
+          "coverage": 0.15625,
+          "errors": 2,
+          "risk": 0.4,
+          "threshold": 0.9179504445890022
+        },
+        {
+          "answered": 6,
+          "coverage": 0.1875,
+          "errors": 2,
+          "risk": 0.3333333333333333,
+          "threshold": 0.91252495248322
+        },
+        {
+          "answered": 7,
+          "coverage": 0.21875,
+          "errors": 3,
+          "risk": 0.42857142857142855,
+          "threshold": 0.8992126881833279
+        },
+        {
+          "answered": 8,
+          "coverage": 0.25,
+          "errors": 3,
+          "risk": 0.375,
+          "threshold": 0.8579211039280821
+        },
+        {
+          "answered": 9,
+          "coverage": 0.28125,
+          "errors": 3,
+          "risk": 0.3333333333333333,
+          "threshold": 0.8407982373088078
+        },
+        {
+          "answered": 10,
+          "coverage": 0.3125,
+          "errors": 3,
+          "risk": 0.3,
+          "threshold": 0.830328727731854
+        },
+        {
+          "answered": 11,
+          "coverage": 0.34375,
+          "errors": 4,
+          "risk": 0.36363636363636365,
+          "threshold": 0.8232690479850885
+        },
+        {
+          "answered": 12,
+          "coverage": 0.375,
+          "errors": 4,
+          "risk": 0.3333333333333333,
+          "threshold": 0.8183156995865101
+        },
+        {
+          "answered": 13,
+          "coverage": 0.40625,
+          "errors": 5,
+          "risk": 0.38461538461538464,
+          "threshold": 0.8181087210331202
+        },
+        {
+          "answered": 14,
+          "coverage": 0.4375,
+          "errors": 6,
+          "risk": 0.42857142857142855,
+          "threshold": 0.792300052831508
+        },
+        {
+          "answered": 15,
+          "coverage": 0.46875,
+          "errors": 7,
+          "risk": 0.4666666666666667,
+          "threshold": 0.7813849546577307
+        },
+        {
+          "answered": 16,
+          "coverage": 0.5,
+          "errors": 8,
+          "risk": 0.5,
+          "threshold": 0.7639443380848557
+        },
+        {
+          "answered": 17,
+          "coverage": 0.53125,
+          "errors": 9,
+          "risk": 0.5294117647058824,
+          "threshold": 0.7581117065021812
+        },
+        {
+          "answered": 18,
+          "coverage": 0.5625,
+          "errors": 10,
+          "risk": 0.5555555555555556,
+          "threshold": 0.7520455452475223
+        },
+        {
+          "answered": 19,
+          "coverage": 0.59375,
+          "errors": 11,
+          "risk": 0.5789473684210527,
+          "threshold": 0.7388904876353806
+        },
+        {
+          "answered": 20,
+          "coverage": 0.625,
+          "errors": 12,
+          "risk": 0.6,
+          "threshold": 0.6432071090989776
+        },
+        {
+          "answered": 21,
+          "coverage": 0.65625,
+          "errors": 13,
+          "risk": 0.6190476190476191,
+          "threshold": 0.6246788933140435
+        },
+        {
+          "answered": 22,
+          "coverage": 0.6875,
+          "errors": 14,
+          "risk": 0.6363636363636364,
+          "threshold": 0.621129958922376
+        },
+        {
+          "answered": 23,
+          "coverage": 0.71875,
+          "errors": 15,
+          "risk": 0.6521739130434783,
+          "threshold": 0.5988278459699735
+        },
+        {
+          "answered": 24,
+          "coverage": 0.75,
+          "errors": 16,
+          "risk": 0.6666666666666666,
+          "threshold": 0.5970175825272958
+        },
+        {
+          "answered": 25,
+          "coverage": 0.78125,
+          "errors": 17,
+          "risk": 0.68,
+          "threshold": 0.5770048247648846
+        },
+        {
+          "answered": 26,
+          "coverage": 0.8125,
+          "errors": 17,
+          "risk": 0.6538461538461539,
+          "threshold": 0.5761885355034188
+        },
+        {
+          "answered": 27,
+          "coverage": 0.84375,
+          "errors": 18,
+          "risk": 0.6666666666666666,
+          "threshold": 0.5561420226008618
+        },
+        {
+          "answered": 28,
+          "coverage": 0.875,
+          "errors": 19,
+          "risk": 0.6785714285714286,
+          "threshold": 0.44831645427014905
+        },
+        {
+          "answered": 29,
+          "coverage": 0.90625,
+          "errors": 20,
+          "risk": 0.6896551724137931,
+          "threshold": 0.4100435563388092
+        },
+        {
+          "answered": 30,
+          "coverage": 0.9375,
+          "errors": 20,
+          "risk": 0.6666666666666666,
+          "threshold": 0.4095745183127317
+        },
+        {
+          "answered": 31,
+          "coverage": 0.96875,
+          "errors": 21,
+          "risk": 0.6774193548387096,
+          "threshold": 0.14508707012236458
+        }
+      ],
+      "historical_unguarded_rule_has_finite_threshold": false,
+      "ineligible_count": 1,
+      "minimum_attainable_risk_with_five_answers": 0.3,
+      "sweep": [
+        {
+          "feasible": false,
+          "risk_budget": 0.0,
+          "selected": null
+        },
+        {
+          "feasible": false,
+          "risk_budget": 0.1,
+          "selected": null
+        },
+        {
+          "feasible": false,
+          "risk_budget": 0.2,
+          "selected": null
+        },
+        {
+          "feasible": true,
+          "risk_budget": 0.3,
+          "selected": {
+            "answered": 10,
+            "coverage": 0.3125,
+            "errors": 3,
+            "risk": 0.3,
+            "threshold": 0.830328727731854
+          }
+        },
+        {
+          "feasible": true,
+          "risk_budget": 0.5,
+          "selected": {
+            "answered": 16,
+            "coverage": 0.5,
+            "errors": 8,
+            "risk": 0.5,
+            "threshold": 0.7639443380848557
+          }
+        },
+        {
+          "feasible": true,
+          "risk_budget": 1.0,
+          "selected": {
+            "answered": 31,
+            "coverage": 0.96875,
+            "errors": 21,
+            "risk": 0.6774193548387096,
+            "threshold": 0.14508707012236458
+          }
+        }
+      ]
+    }
+  },
+  "policy_ids": [
+    "572ec078c246551400ce460b",
+    "56fc3e072603e7140040a040",
+    "56f8c1a59e9bad19000a0438",
+    "572929766aef051400154b00",
+    "5ad0d23a645df0001a2d051c",
+    "5ad3e833604f3c001a3ff633",
+    "5a4e9da7755ab9001a10f539",
+    "56f7dbddaef2371900625c38",
+    "5a80f0448f0597001ac0020f",
+    "57302879947a6a140053d1cb",
+    "572678a5708984140094c73c",
+    "5731af92e99e3014001e61cb",
+    "5729a3881d0469140077959e",
+    "5729141f6aef051400154a3a",
+    "5729e6923f37b319004785b7",
+    "572fc024a23a5019007fc956",
+    "56bfe66ea10cfb1400551381",
+    "572fd44fb2c2fd14005684d2",
+    "57313458497a881900248c49",
+    "572985b41d0469140077950b",
+    "57263cb938643c19005ad355",
+    "57263b9538643c19005ad345",
+    "5727af4f3acd2414000de99b",
+    "5acd186607355d001abf3482",
+    "572826daff5b5019007d9e16",
+    "59fc3ab7a9fb160018f10dd9",
+    "5ad159a0645df0001a2d1844",
+    "5a830244e60761001a2eb2f1",
+    "571a786110f8ca1400305074",
+    "572408e80a492a19004355f9",
+    "5a73790853a187001ae631fa",
+    "5ad280c1d7d075001a4297ce"
+  ],
+  "purpose": "retrospective development-only risk-budget diagnosis",
+  "risk_budgets": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "run_sha256": "e2763a07942d1ae06219b5f4b4fdc610616282d831f03d2d0964d29e0b1439dd",
+  "score": "saved raw generation confidence; no new fit or calibration",
+  "training_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+}
