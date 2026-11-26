@@ -1,4 +1,6 @@
-"""Run the repository's numerical and artifact checks without model downloads."""
+"""
+    Run numerical and artifact checks without model downloads.
+"""
 
 import argparse
 import ast
@@ -24,10 +26,11 @@ def main():
     result=unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful():
         raise SystemExit(1)
-    notebook=nbformat.read(root/'notebooks/abstention_assignment.ipynb',as_version=4)
-    nbformat.validate(notebook)
+    notebooks = [nbformat.read(path, as_version=4) for path in sorted((root / 'notebooks').glob('*.ipynb'))]
+    for notebook in notebooks:
+        nbformat.validate(notebook)
     sources=[p.read_text() for p in root.rglob('*.py') if '.venv' not in p.parts]
-    sources += [c.source for c in notebook.cells if c.cell_type=='code']
+    sources += [cell.source for notebook in notebooks for cell in notebook.cells if cell.cell_type == 'code']
     for source in sources:
         ast.parse(source)
         for token in tokenize.generate_tokens(io.StringIO(source).readline):
@@ -50,7 +53,7 @@ def main():
         split_context_groups(train)
         assert not ({r['group'] for r in train}&{r['group'] for r in evaluation})
         assert (len(train),len(evaluation),len(ambiguity))==(130319,11873,250)
-    print(f'verified: {result.testsRun} tests, notebook schema, syntax, comments, and {len(manifest)} artifact hashes')
+    print(f'verified: {result.testsRun} tests, {len(notebooks)} notebook schemas, syntax, comments, and {len(manifest)} artifact hashes')
 
 
 if __name__=='__main__':

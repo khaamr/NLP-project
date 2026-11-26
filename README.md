@@ -59,3 +59,7 @@ The [training-only format study](planning/ambigqa_format_study.md) adds two trai
 ## Uncertainty audit
 
 The [paired context-group audit](planning/uncertainty_audit_v1.md) adds exploratory intervals to the historical comparison without running a model or changing thresholds. Source-verified decisions reproduce every saved point estimate. The report uses 5,000 paired draws, counts undefined denominators explicitly, and includes Plotly notebook figures. All 54 tests pass and all 19 ordinary notebook code cells executed. Lower unsupported-answer rates must be considered alongside lost coverage and selective risk. The fresh holdouts remain untested; Vlad (`avv524`) is requested to review the calculations and the next evaluation protocol.
+
+## Development policy diagnosis
+
+The [policy notebook](notebooks/policy_diagnostics.ipynb) adds three exercises and two Plotly graphs explaining the strict policy’s zero coverage. On the 32 saved policy-selection questions, the lowest attainable risk with at least five answers is 37.5% for base and 30.0% for LoRA. Neither meets 10%. See [the audit](planning/policy_diagnostics_v1.md). These are retrospective development findings; no new policy or evaluation claim is adopted.
