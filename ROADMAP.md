@@ -86,3 +86,8 @@ GitHub collaborator `avv524` has write access. The format change was merged in P
 - Update this checklist and the proof record when evidence supports completion, rather than checking off intended work.
 - Use actual commit times and report blockers or failed experiments. Do not manufacture results or empty commits.
 - Keep the repository private and preserve user changes.
+
+## November 26: development operating points
+
+- [x] Diagnose the strict raw-confidence policy on saved policy-role predictions: [audit](planning/policy_diagnostics_v1.md). Preserve all historical thresholds and fresh holdouts.
+- [ ] Review the next operating points before any fresh evaluation. The adaptive ranking is not covered by this diagnostic.
