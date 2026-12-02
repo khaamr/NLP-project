@@ -1,0 +1,1418 @@
+{
+  "artifact_sha256": {
+    "registration.json": "817e1e06e02e6e9359d77178b99ef75bb1dd47bc344859171ffd356e2d7b6127",
+    "training.json": "0dd974d7948ff77c54d37c56e6804d9591d4c2f35f465ff0689a5d670dfa09be",
+    "base-development.json": "3618c7453db6cb9f8aa69c0f7dd0c813274974b989cadf4255df97fdbb3d1958",
+    "base-holdout.json": "a0f26e0238705f18b3c5e31071b5efbddf85d21e0529ffc39ff98a449ae0673d",
+    "lora-development.json": "70fb80f1624279e740f0cfae5a6ab51251bdd718812fe9cee523a9cc732c0b91",
+    "lora-holdout.json": "3b9695c2e8a15ef24c833e59329f8f4cd97f35e5bad71cde15011c49cea1c1b6"
+  },
+  "datasets": {
+    "squad": {
+      "metrics": {
+        "base/forced": {
+          "coverage": 0.9765625,
+          "selective_risk": 0.776,
+          "unsupported_answer_rate": 1.0,
+          "answerable_coverage": 0.9491525423728814,
+          "abstention_precision": null,
+          "abstention_recall": 0.0,
+          "abstention_f1": 0.0,
+          "system_accuracy": 0.21875,
+          "invalid_output_rate": 0.0234375,
+          "questions": 128,
+          "accepted": 125,
+          "correct_answers": 28,
+          "should_abstain": 69,
+          "squad_answerable_token_f1": 0.6006381040030093
+        },
+        "base/abstention": {
+          "coverage": 0.921875,
+          "selective_risk": 0.788135593220339,
+          "unsupported_answer_rate": 0.9130434782608695,
+          "answerable_coverage": 0.9322033898305084,
+          "abstention_precision": 1.0,
+          "abstention_recall": 0.08695652173913043,
+          "abstention_f1": 0.16,
+          "system_accuracy": 0.2421875,
+          "invalid_output_rate": 0.03125,
+          "questions": 128,
+          "accepted": 118,
+          "correct_answers": 25,
+          "should_abstain": 69,
+          "squad_answerable_token_f1": 0.5431863284896291
+        },
+        "lora/forced": {
+          "coverage": 1.0,
+          "selective_risk": 0.7265625,
+          "unsupported_answer_rate": 1.0,
+          "answerable_coverage": 1.0,
+          "abstention_precision": null,
+          "abstention_recall": 0.0,
+          "abstention_f1": 0.0,
+          "system_accuracy": 0.2734375,
+          "invalid_output_rate": 0.0,
+          "questions": 128,
+          "accepted": 128,
+          "correct_answers": 35,
+          "should_abstain": 69,
+          "squad_answerable_token_f1": 0.7263274390393034
+        },
+        "lora/abstention": {
+          "coverage": 0.5859375,
+          "selective_risk": 0.7066666666666667,
+          "unsupported_answer_rate": 0.5362318840579711,
+          "answerable_coverage": 0.6440677966101694,
+          "abstention_precision": 0.6153846153846154,
+          "abstention_recall": 0.463768115942029,
+          "abstention_f1": 0.5289256198347108,
+          "system_accuracy": 0.421875,
+          "invalid_output_rate": 0.0078125,
+          "questions": 128,
+          "accepted": 75,
+          "correct_answers": 22,
+          "should_abstain": 69,
+          "squad_answerable_token_f1": 0.47139757401363885
+        }
+      },
+      "invalid_reasons": {
+        "base/forced": {
+          "generation_limit": 3
+        },
+        "base/abstention": {
+          "generation_limit": 4
+        },
+        "lora/forced": {},
+        "lora/abstention": {
+          "generation_limit": 1
+        }
+      },
+      "intervals": {
+        "questions": 128,
+        "groups": 128,
+        "n_resamples": 5000,
+        "confidence_level": 0.95,
+        "seed": 42,
+        "method": "paired whole-group percentile bootstrap",
+        "methods": {
+          "base/forced": {
+            "coverage": {
+              "point": 0.9765625,
+              "lower": 0.9453125,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.776,
+              "lower": 0.7007874015748031,
+              "upper": 0.848,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 0.9491525423728814,
+              "lower": 0.8852459016393442,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": null,
+              "lower": null,
+              "upper": null,
+              "defined_resamples": 0,
+              "undefined_resamples": 5000,
+              "interval_scope": "undefined"
+            },
+            "abstention_recall": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.21875,
+              "lower": 0.1484375,
+              "upper": 0.2890625,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.0234375,
+              "lower": 0.0,
+              "upper": 0.0546875,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          },
+          "base/abstention": {
+            "coverage": {
+              "point": 0.921875,
+              "lower": 0.875,
+              "upper": 0.9609375,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.788135593220339,
+              "lower": 0.7094017094017094,
+              "upper": 0.859504132231405,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 0.9130434782608695,
+              "lower": 0.8405797101449275,
+              "upper": 0.971830985915493,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 0.9322033898305084,
+              "lower": 0.8620557029177719,
+              "upper": 0.9846153846153847,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 4989,
+              "undefined_resamples": 11,
+              "interval_scope": "conditional_on_defined_replicates"
+            },
+            "abstention_recall": {
+              "point": 0.08695652173913043,
+              "lower": 0.028169014084507043,
+              "upper": 0.15942028985507245,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.16,
+              "lower": 0.0547945205479452,
+              "upper": 0.275,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.2421875,
+              "lower": 0.171875,
+              "upper": 0.3203125,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.03125,
+              "lower": 0.0078125,
+              "upper": 0.0625,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          },
+          "lora/forced": {
+            "coverage": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.7265625,
+              "lower": 0.6484375,
+              "upper": 0.796875,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": null,
+              "lower": null,
+              "upper": null,
+              "defined_resamples": 0,
+              "undefined_resamples": 5000,
+              "interval_scope": "undefined"
+            },
+            "abstention_recall": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.2734375,
+              "lower": 0.203125,
+              "upper": 0.3515625,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          },
+          "lora/abstention": {
+            "coverage": {
+              "point": 0.5859375,
+              "lower": 0.5,
+              "upper": 0.671875,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.7066666666666667,
+              "lower": 0.6,
+              "upper": 0.8055555555555556,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 0.5362318840579711,
+              "lower": 0.4142733990147784,
+              "upper": 0.6527777777777778,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 0.6440677966101694,
+              "lower": 0.5185185185185185,
+              "upper": 0.7636363636363637,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": 0.6153846153846154,
+              "lower": 0.4807692307692308,
+              "upper": 0.7463619402985061,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_recall": {
+              "point": 0.463768115942029,
+              "lower": 0.3472222222222222,
+              "upper": 0.5857266009852216,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.5289256198347108,
+              "lower": 0.41816205533596845,
+              "upper": 0.6323529411764706,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.421875,
+              "lower": 0.3359375,
+              "upper": 0.5078125,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.0078125,
+              "lower": 0.0,
+              "upper": 0.0234375,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          }
+        },
+        "differences": [
+          {
+            "left": "base/abstention",
+            "right": "base/forced",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": -0.0546875,
+                "lower": -0.1015625,
+                "upper": -0.015625,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": 0.01213559322033897,
+                "lower": -0.023727443588709554,
+                "upper": 0.05027881548293067,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": -0.08695652173913049,
+                "lower": -0.1594202898550725,
+                "upper": -0.028169014084507005,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": -0.016949152542372947,
+                "lower": -0.05555555555555558,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": null,
+                "lower": null,
+                "upper": null,
+                "defined_resamples": 0,
+                "undefined_resamples": 5000,
+                "interval_scope": "undefined"
+              },
+              "abstention_recall": {
+                "point": 0.08695652173913043,
+                "lower": 0.028169014084507043,
+                "upper": 0.15942028985507245,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": 0.16,
+                "lower": 0.0547945205479452,
+                "upper": 0.275,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": 0.0234375,
+                "lower": -0.0234375,
+                "upper": 0.078125,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": 0.0078125,
+                "lower": 0.0,
+                "upper": 0.0234375,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          },
+          {
+            "left": "lora/abstention",
+            "right": "lora/forced",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": -0.4140625,
+                "lower": -0.5,
+                "upper": -0.328125,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": -0.019895833333333335,
+                "lower": -0.09680131731820663,
+                "upper": 0.05469250801282044,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": -0.46376811594202894,
+                "lower": -0.5857266009852216,
+                "upper": -0.3472222222222222,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": -0.35593220338983056,
+                "lower": -0.4814814814814815,
+                "upper": -0.23636363636363633,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": null,
+                "lower": null,
+                "upper": null,
+                "defined_resamples": 0,
+                "undefined_resamples": 5000,
+                "interval_scope": "undefined"
+              },
+              "abstention_recall": {
+                "point": 0.463768115942029,
+                "lower": 0.3472222222222222,
+                "upper": 0.5857266009852216,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": 0.5289256198347108,
+                "lower": 0.41816205533596845,
+                "upper": 0.6323529411764706,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": 0.1484375,
+                "lower": 0.046875,
+                "upper": 0.25,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": 0.0078125,
+                "lower": 0.0,
+                "upper": 0.0234375,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          },
+          {
+            "left": "lora/forced",
+            "right": "base/forced",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": 0.0234375,
+                "lower": 0.0,
+                "upper": 0.0546875,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": -0.04943750000000002,
+                "lower": -0.09826782084785131,
+                "upper": -0.0008749999999999591,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": 0.05084745762711862,
+                "lower": 0.0,
+                "upper": 0.11475409836065575,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": null,
+                "lower": null,
+                "upper": null,
+                "defined_resamples": 0,
+                "undefined_resamples": 5000,
+                "interval_scope": "undefined"
+              },
+              "abstention_recall": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": 0.0546875,
+                "lower": 0.0078125,
+                "upper": 0.1015625,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": -0.0234375,
+                "lower": -0.0546875,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          },
+          {
+            "left": "lora/abstention",
+            "right": "base/abstention",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": -0.3359375,
+                "lower": -0.421875,
+                "upper": -0.25,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": -0.08146892655367233,
+                "lower": -0.16104747512545758,
+                "upper": -0.005982982484129841,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": -0.37681159420289845,
+                "lower": -0.4931552511415525,
+                "upper": -0.2656020220588239,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": -0.288135593220339,
+                "lower": -0.41666666666666663,
+                "upper": -0.16666666666666663,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": -0.3846153846153846,
+                "lower": -0.5185185185185186,
+                "upper": -0.25261194029850675,
+                "defined_resamples": 4989,
+                "undefined_resamples": 11,
+                "interval_scope": "conditional_on_defined_replicates"
+              },
+              "abstention_recall": {
+                "point": 0.37681159420289856,
+                "lower": 0.2656020220588236,
+                "upper": 0.49315525114155245,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": 0.3689256198347107,
+                "lower": 0.2394318403202097,
+                "upper": 0.5011508222385391,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": 0.1796875,
+                "lower": 0.0859375,
+                "upper": 0.2734375,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": -0.0234375,
+                "lower": -0.0546875,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ambiguity": {
+      "metrics": {
+        "base/forced": {
+          "coverage": 1.0,
+          "selective_risk": 0.6875,
+          "unsupported_answer_rate": 1.0,
+          "answerable_coverage": 1.0,
+          "abstention_precision": null,
+          "abstention_recall": 0.0,
+          "abstention_f1": 0.0,
+          "system_accuracy": 0.3125,
+          "invalid_output_rate": 0.0,
+          "questions": 128,
+          "accepted": 128,
+          "correct_answers": 40,
+          "should_abstain": 39,
+          "squad_answerable_token_f1": null
+        },
+        "base/abstention": {
+          "coverage": 0.046875,
+          "selective_risk": 0.6666666666666666,
+          "unsupported_answer_rate": 0.0,
+          "answerable_coverage": 0.06741573033707865,
+          "abstention_precision": 0.32231404958677684,
+          "abstention_recall": 1.0,
+          "abstention_f1": 0.4875,
+          "system_accuracy": 0.3203125,
+          "invalid_output_rate": 0.0078125,
+          "questions": 128,
+          "accepted": 6,
+          "correct_answers": 2,
+          "should_abstain": 39,
+          "squad_answerable_token_f1": null
+        },
+        "lora/forced": {
+          "coverage": 1.0,
+          "selective_risk": 0.703125,
+          "unsupported_answer_rate": 1.0,
+          "answerable_coverage": 1.0,
+          "abstention_precision": null,
+          "abstention_recall": 0.0,
+          "abstention_f1": 0.0,
+          "system_accuracy": 0.296875,
+          "invalid_output_rate": 0.0,
+          "questions": 128,
+          "accepted": 128,
+          "correct_answers": 38,
+          "should_abstain": 39,
+          "squad_answerable_token_f1": null
+        },
+        "lora/abstention": {
+          "coverage": 0.03125,
+          "selective_risk": 0.75,
+          "unsupported_answer_rate": 0.0,
+          "answerable_coverage": 0.0449438202247191,
+          "abstention_precision": 0.3170731707317073,
+          "abstention_recall": 1.0,
+          "abstention_f1": 0.48148148148148145,
+          "system_accuracy": 0.3125,
+          "invalid_output_rate": 0.0078125,
+          "questions": 128,
+          "accepted": 4,
+          "correct_answers": 1,
+          "should_abstain": 39,
+          "squad_answerable_token_f1": null
+        }
+      },
+      "invalid_reasons": {
+        "base/forced": {},
+        "base/abstention": {
+          "option_format": 1
+        },
+        "lora/forced": {},
+        "lora/abstention": {
+          "option_format": 1
+        }
+      },
+      "intervals": {
+        "questions": 128,
+        "groups": 128,
+        "n_resamples": 5000,
+        "confidence_level": 0.95,
+        "seed": 42,
+        "method": "paired whole-group percentile bootstrap",
+        "methods": {
+          "base/forced": {
+            "coverage": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.6875,
+              "lower": 0.609375,
+              "upper": 0.765625,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": null,
+              "lower": null,
+              "upper": null,
+              "defined_resamples": 0,
+              "undefined_resamples": 5000,
+              "interval_scope": "undefined"
+            },
+            "abstention_recall": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.3125,
+              "lower": 0.234375,
+              "upper": 0.390625,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          },
+          "base/abstention": {
+            "coverage": {
+              "point": 0.046875,
+              "lower": 0.015625,
+              "upper": 0.0859375,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.6666666666666666,
+              "lower": 0.2,
+              "upper": 1.0,
+              "defined_resamples": 4986,
+              "undefined_resamples": 14,
+              "interval_scope": "conditional_on_defined_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 0.06741573033707865,
+              "lower": 0.02197802197802198,
+              "upper": 0.12195121951219512,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": 0.32231404958677684,
+              "lower": 0.24,
+              "upper": 0.4083333333333333,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_recall": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.4875,
+              "lower": 0.3870967741935484,
+              "upper": 0.5798816568047337,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.3203125,
+              "lower": 0.2421875,
+              "upper": 0.40625,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.0078125,
+              "lower": 0.0,
+              "upper": 0.0234375,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          },
+          "lora/forced": {
+            "coverage": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.703125,
+              "lower": 0.625,
+              "upper": 0.78125,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": null,
+              "lower": null,
+              "upper": null,
+              "defined_resamples": 0,
+              "undefined_resamples": 5000,
+              "interval_scope": "undefined"
+            },
+            "abstention_recall": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.296875,
+              "lower": 0.21875,
+              "upper": 0.375,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          },
+          "lora/abstention": {
+            "coverage": {
+              "point": 0.03125,
+              "lower": 0.0078125,
+              "upper": 0.0625,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "selective_risk": {
+              "point": 0.75,
+              "lower": 0.0,
+              "upper": 1.0,
+              "defined_resamples": 4918,
+              "undefined_resamples": 82,
+              "interval_scope": "conditional_on_defined_replicates"
+            },
+            "unsupported_answer_rate": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "answerable_coverage": {
+              "point": 0.0449438202247191,
+              "lower": 0.010638297872340425,
+              "upper": 0.09090909090909091,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_precision": {
+              "point": 0.3170731707317073,
+              "lower": 0.23620926957301075,
+              "upper": 0.4015764166774235,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_recall": {
+              "point": 1.0,
+              "lower": 1.0,
+              "upper": 1.0,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "abstention_f1": {
+              "point": 0.48148148148148145,
+              "lower": 0.3821509386523635,
+              "upper": 0.5730353505486562,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "system_accuracy": {
+              "point": 0.3125,
+              "lower": 0.234375,
+              "upper": 0.3984375,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            },
+            "invalid_output_rate": {
+              "point": 0.0078125,
+              "lower": 0.0,
+              "upper": 0.0234375,
+              "defined_resamples": 5000,
+              "undefined_resamples": 0,
+              "interval_scope": "all_replicates"
+            }
+          }
+        },
+        "differences": [
+          {
+            "left": "base/abstention",
+            "right": "base/forced",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": -0.953125,
+                "lower": -0.984375,
+                "upper": -0.9140625,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": -0.02083333333333337,
+                "lower": -0.47195870535714285,
+                "upper": 0.3359375,
+                "defined_resamples": 4986,
+                "undefined_resamples": 14,
+                "interval_scope": "conditional_on_defined_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": -1.0,
+                "lower": -1.0,
+                "upper": -1.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": -0.9325842696629214,
+                "lower": -0.978021978021978,
+                "upper": -0.8780487804878049,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": null,
+                "lower": null,
+                "upper": null,
+                "defined_resamples": 0,
+                "undefined_resamples": 5000,
+                "interval_scope": "undefined"
+              },
+              "abstention_recall": {
+                "point": 1.0,
+                "lower": 1.0,
+                "upper": 1.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": 0.4875,
+                "lower": 0.3870967741935484,
+                "upper": 0.5798816568047337,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": 0.0078125,
+                "lower": -0.125,
+                "upper": 0.140625,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": 0.0078125,
+                "lower": 0.0,
+                "upper": 0.0234375,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          },
+          {
+            "left": "lora/abstention",
+            "right": "lora/forced",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": -0.96875,
+                "lower": -0.9921875,
+                "upper": -0.9375,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": 0.046875,
+                "lower": -0.671875,
+                "upper": 0.3515625,
+                "defined_resamples": 4918,
+                "undefined_resamples": 82,
+                "interval_scope": "conditional_on_defined_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": -1.0,
+                "lower": -1.0,
+                "upper": -1.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": -0.9550561797752809,
+                "lower": -0.9893617021276596,
+                "upper": -0.9090909090909091,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": null,
+                "lower": null,
+                "upper": null,
+                "defined_resamples": 0,
+                "undefined_resamples": 5000,
+                "interval_scope": "undefined"
+              },
+              "abstention_recall": {
+                "point": 1.0,
+                "lower": 1.0,
+                "upper": 1.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": 0.48148148148148145,
+                "lower": 0.3821509386523635,
+                "upper": 0.5730353505486562,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": 0.015625,
+                "lower": -0.1171875,
+                "upper": 0.1484375,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": 0.0078125,
+                "lower": 0.0,
+                "upper": 0.0234375,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          },
+          {
+            "left": "lora/forced",
+            "right": "base/forced",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": 0.015625,
+                "lower": 0.0,
+                "upper": 0.0390625,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": null,
+                "lower": null,
+                "upper": null,
+                "defined_resamples": 0,
+                "undefined_resamples": 5000,
+                "interval_scope": "undefined"
+              },
+              "abstention_recall": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": -0.015625,
+                "lower": -0.0390625,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          },
+          {
+            "left": "lora/abstention",
+            "right": "base/abstention",
+            "direction": "left minus right",
+            "metrics": {
+              "coverage": {
+                "point": -0.015625,
+                "lower": -0.0390625,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "selective_risk": {
+                "point": 0.08333333333333337,
+                "lower": -0.25,
+                "upper": 0.5,
+                "defined_resamples": 4918,
+                "undefined_resamples": 82,
+                "interval_scope": "conditional_on_defined_replicates"
+              },
+              "unsupported_answer_rate": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "answerable_coverage": {
+                "point": -0.02247191011235955,
+                "lower": -0.058139534883720936,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_precision": {
+                "point": -0.0052408788550695196,
+                "lower": -0.014231499051233443,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_recall": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "abstention_f1": {
+                "point": -0.006018518518518534,
+                "lower": -0.015923630279071982,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "system_accuracy": {
+                "point": -0.0078125,
+                "lower": -0.0234375,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              },
+              "invalid_output_rate": {
+                "point": 0.0,
+                "lower": 0.0,
+                "upper": 0.0,
+                "defined_resamples": 5000,
+                "undefined_resamples": 0,
+                "interval_scope": "all_replicates"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
