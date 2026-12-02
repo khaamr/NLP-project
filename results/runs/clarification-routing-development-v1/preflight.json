@@ -1,0 +1,676 @@
+{
+  "purpose": "exploratory routing on development only",
+  "time_utc": "2026-12-02T15:02:28.022245+00:00",
+  "examples": [
+    {
+      "role": "system",
+      "content": "Choose an action only. Do not answer the question or write a question. Print ASK if different records answer the request differently and the user has not told you which record they mean. Print ABSTAIN if the user chose a record but that record does not provide the requested fact. Print ANSWER if the requested fact is supported for the scope stated by the user. Never use a fact from a different record. Print only ASK, ABSTAIN, or ANSWER."
+    },
+    {
+      "role": "user",
+      "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: I mean the 2024 fair. When does the Orchard fair close?"
+    },
+    {
+      "role": "assistant",
+      "content": "ANSWER"
+    },
+    {
+      "role": "user",
+      "content": "Archive note:\nAt Canopy Library Riverside, reservations are collected from the return kiosk.\nThe Market branch of Canopy Library is closed on Sundays.\nRequest: I mean the Market branch. Where do I collect a reserved Canopy Library item?"
+    },
+    {
+      "role": "assistant",
+      "content": "ABSTAIN"
+    },
+    {
+      "role": "user",
+      "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: When does the Orchard fair close?"
+    },
+    {
+      "role": "assistant",
+      "content": "ASK"
+    }
+  ],
+  "environment": {
+    "python": "3.12.5",
+    "device": "cuda",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "cuda": "12.4",
+    "matmul_precision": "highest",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.51.3",
+      "peft": "0.15.2",
+      "tokenizers": "0.21.4",
+      "numpy": "2.2.6",
+      "safetensors": "0.7.0",
+      "accelerate": "1.15.0",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "models": {
+    "0.5b": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "1.5b": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "records": {
+    "0.5b": [
+      {
+        "answer": "",
+        "abstained": true,
+        "valid": true,
+        "id": "dev-loom/clear-0",
+        "raw": "ABSTAIN",
+        "confidence": 0.7096655291565487,
+        "generated_tokens": 4,
+        "hit_token_limit": false,
+        "input_tokens": 338,
+        "token_ids": [
+          1867,
+          784,
+          6836
+        ],
+        "token_logprobs": [
+          -0.7072248458862305,
+          -0.0011302995262667537,
+          -0.32052937150001526
+        ]
+      },
+      {
+        "answer": "",
+        "abstained": true,
+        "valid": true,
+        "id": "dev-loom/clear-1",
+        "raw": "ABSTAIN",
+        "confidence": 0.6957981662856244,
+        "generated_tokens": 4,
+        "hit_token_limit": false,
+        "input_tokens": 338,
+        "token_ids": [
+          1867,
+          784,
+          6836
+        ],
+        "token_logprobs": [
+          -0.7970497012138367,
+          -0.0011254174169152975,
+          -0.28991183638572693
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-loom/ambiguous",
+        "raw": "ASK",
+        "confidence": 0.6394279380435997,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 332,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8840349912643433,
+          -0.010327707044780254
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-loom/unavailable",
+        "raw": "ASK",
+        "confidence": 0.6398735568298713,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 337,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8852601051330566,
+          -0.00770927406847477
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/clear-0",
+        "raw": "ASK",
+        "confidence": 0.7245478325783686,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 344,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.6382025480270386,
+          -0.0062124477699398994
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/clear-1",
+        "raw": "ASK",
+        "confidence": 0.6440891395961472,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 344,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8732251524925232,
+          -0.006611141376197338
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/ambiguous",
+        "raw": "ASK",
+        "confidence": 0.6518647652596273,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 338,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8467321395874023,
+          -0.00910416804254055
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/unavailable",
+        "raw": "ASK",
+        "confidence": 0.648130411219974,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 339,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8586008548736572,
+          -0.008725847117602825
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-tegan/clear-0",
+        "raw": "ASK",
+        "confidence": 0.7451331752350547,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 331,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.5791609287261963,
+          -0.009223707020282745
+        ]
+      },
+      {
+        "answer": "",
+        "abstained": true,
+        "valid": true,
+        "id": "dev-tegan/clear-1",
+        "raw": "ABSTAIN",
+        "confidence": 0.7359941624200759,
+        "generated_tokens": 4,
+        "hit_token_limit": false,
+        "input_tokens": 331,
+        "token_ids": [
+          1867,
+          784,
+          6836
+        ],
+        "token_logprobs": [
+          -0.8440766334533691,
+          -0.0012179345358163118,
+          -0.07430470734834671
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-tegan/ambiguous",
+        "raw": "ASK",
+        "confidence": 0.6397905153845839,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 325,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8768421411514282,
+          -0.016386810690164566
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-tegan/unavailable",
+        "raw": "ASK",
+        "confidence": 0.7314808469283347,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 329,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.6164324283599854,
+          -0.008936055935919285
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/clear-0",
+        "raw": "ASK",
+        "confidence": 0.6871285925988024,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 339,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.7426109910011292,
+          -0.007856657728552818
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/clear-1",
+        "raw": "ASK",
+        "confidence": 0.6557340755639772,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 339,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8354390263557434,
+          -0.008560863323509693
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/ambiguous",
+        "raw": "ASK",
+        "confidence": 0.6560977028208332,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 334,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.8316790461540222,
+          -0.011212081648409367
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/unavailable",
+        "raw": "ASK",
+        "confidence": 0.7092759655585866,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 337,
+        "token_ids": [
+          1911,
+          42
+        ],
+        "token_logprobs": [
+          -0.6790676712989807,
+          -0.007953520864248276
+        ]
+      }
+    ],
+    "1.5b": [
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-loom/clear-0",
+        "raw": "ANSWER",
+        "confidence": 0.6586845693721282,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 338,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.3404225707054138,
+          -0.4945984482765198
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-loom/clear-1",
+        "raw": "ANSWER",
+        "confidence": 0.7064458424236856,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 338,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.24236275255680084,
+          -0.45265471935272217
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-loom/ambiguous",
+        "raw": "ANSWER",
+        "confidence": 0.652167487033289,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 332,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.1861693114042282,
+          -0.6687384247779846
+        ]
+      },
+      {
+        "answer": "",
+        "abstained": true,
+        "valid": true,
+        "id": "dev-loom/unavailable",
+        "raw": "ABSTAIN",
+        "confidence": 0.8055874992938589,
+        "generated_tokens": 4,
+        "hit_token_limit": false,
+        "input_tokens": 337,
+        "token_ids": [
+          1867,
+          784,
+          6836
+        ],
+        "token_logprobs": [
+          -0.6482739448547363,
+          -5.328513361746445e-05,
+          -0.00022313489171210676
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/clear-0",
+        "raw": "ANSWER",
+        "confidence": 0.9105601662361973,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 344,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.035992465913295746,
+          -0.15139813721179962
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/clear-1",
+        "raw": "ANSWER",
+        "confidence": 0.907206451011333,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 344,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.03434702754020691,
+          -0.16042344272136688
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/ambiguous",
+        "raw": "ANSWER",
+        "confidence": 0.8339991261105466,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 338,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.11480420082807541,
+          -0.24824164807796478
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-trestle/unavailable",
+        "raw": "ANSWER",
+        "confidence": 0.777050739996786,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 339,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.2524310350418091,
+          -0.2520682215690613
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-tegan/clear-0",
+        "raw": "ANSWER",
+        "confidence": 0.8289114780036775,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 331,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.259860098361969,
+          -0.11542372405529022
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-tegan/clear-1",
+        "raw": "ANSWER",
+        "confidence": 0.8631963317900182,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 331,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.15988381206989288,
+          -0.13434241712093353
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-tegan/ambiguous",
+        "raw": "ANSWER",
+        "confidence": 0.6402690019749095,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 325,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.6734687685966492,
+          -0.21826498210430145
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-tegan/unavailable",
+        "raw": "ANSWER",
+        "confidence": 0.5648875512979292,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 329,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.8367164134979248,
+          -0.3055407702922821
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/clear-0",
+        "raw": "ANSWER",
+        "confidence": 0.6821293582641464,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 339,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.4241904318332672,
+          -0.34088149666786194
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/clear-1",
+        "raw": "ANSWER",
+        "confidence": 0.7824723836624007,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 339,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.1557481735944748,
+          -0.3348451256752014
+        ]
+      },
+      {
+        "answer": "ANSWER",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/ambiguous",
+        "raw": "ANSWER",
+        "confidence": 0.6295596048542628,
+        "generated_tokens": 3,
+        "hit_token_limit": false,
+        "input_tokens": 334,
+        "token_ids": [
+          11692,
+          39351
+        ],
+        "token_logprobs": [
+          -0.30020156502723694,
+          -0.6252679228782654
+        ]
+      },
+      {
+        "answer": "ASK",
+        "abstained": false,
+        "valid": true,
+        "id": "dev-bramble/unavailable",
+        "raw": "ASK",
+        "confidence": 0.4513680195823277,
+        "generated_tokens": 2,
+        "hit_token_limit": false,
+        "input_tokens": 337,
+        "token_ids": [
+          7384
+        ],
+        "token_logprobs": [
+          -0.795472264289856
+        ]
+      }
+    ]
+  }
+}

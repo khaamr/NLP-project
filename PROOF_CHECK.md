@@ -78,3 +78,42 @@ Verified the SQuAD training source hash, original context-separated role members
 ## Notebook release checks
 
 The verifier now rejects an empty notebook collection and saved execution-error outputs in either notebook. Three regression tests cover missing files, a traceback in the second notebook, and preservation of successful output. All 67 project tests pass; both notebook schemas and all artifact hashes were checked. This check detects recorded failures; it does not itself re-execute notebooks or certify their research conclusions.
+
+## Fixed comparison engineering checks, December 2
+
+- Verified the four downloaded source files byte-for-byte against their SHA-256 manifest. Rebuilt the fixed holdout and historical prediction audit; both matched the committed records. Checked normalized context groups, all source answer spans, and 2,000 SQuAD exact-match and token-F1 comparisons against the official implementation.
+- Ran the project tests on Windows after restoring checkout LF line endings. Nine new tests exercise fixed IDs and role membership, prompt contracts, token-log-probability replay, overlength denominator handling, and the eligibility mask at fixed thresholds.
+- Verified the pinned Qwen weight and tokenizer files and ran the real BBH development prompt comparison on the RTX 3080. The holdout configuration and source hashes were recorded before evaluation. A separate synthetic GPU fixture verified the PEFT save/load and token-confidence paths.
+- Completed all 32 supervised LoRA updates and reloaded the saved adapter for inference. Recomputed evaluation labels, outcome flags and scores from the source data for 384 development and 1,024 holdout predictions. Verified eight model–dataset–prompt conditions, 5,000 paired bootstrap draws per dataset, and the decisions at all four recorded empirical-risk budgets.
+- Executed 21 assignment code cells and four policy-diagnostics cells in fresh project kernels with model execution disabled; the two new sections read actual run artifacts and display white-theme plots. Rendered all eight defense slides.
+
+## BBH checkpoint follow-up
+
+- Verified the 1.5B weights, tokenizer and generation configuration against the pinned sources. Ran both checkpoints on the RTX 3080 and replayed scoring for all 766 predictions. Reproduced all 256 original-order 0.5B outputs from the earlier evaluation.
+- Verified all 127 option swaps round-trip the original question and label, and bootstrap summaries replay exactly across 80 paired sentence-template groups. Three additional tests check label inversion, grouping of pronoun variants, and disjoint counts for invalid, answer, and abstention outcomes.
+- Executed 22 assignment code cells and four policy-diagnostics cells in fresh project kernels. Verified both follow-up tables and rendered all nine defense slides.
+
+## Confidence and adaptive policy diagnostics
+
+- Replayed all registered operating points, score vectors and metrics from the verified inputs. Ran 5,000 paired draws using the 128 SQuAD passage groups or 80 BBH sentence-template groups. The supplementary diagnostics replayed exactly apart from their creation time.
+- Added checks for finite output-only features, eligibility and score ties in AURC, and isolation of policy labels from estimator fitting and calibration. Executed 23 assignment cells and four policy-diagnostics cells in fresh kernels. Checked the four reliability panels and rendered the updated ten-slide defense deck.
+
+## Clarification study checks
+
+- Verified the pinned checkpoints and registered code, prompt and case hashes before evaluation. Ran both checkpoints on the RTX 3080. Replayed all 624 first turns and 108 follow-ups across both checkpoints; checked chronology, token confidence, dialogue IDs, and that the 58 informative simulator replies contained scope selectors without reference answers.
+- Verified the paired metrics and all 50 question-review annotations by matching them to the registered records. The qualitative review is a separate, post-run analysis and does not alter scoring.
+- Added six tests for disjoint groups, fixed denominators, absence of the selected fact in unavailable cases, scoped replies, strict parsing, and chance guesses. Executed 24 assignment cells and four policy-diagnostics cells in fresh project kernels, and rendered eleven defense slides.
+
+## Public clarification and BBH sensitivity checks
+
+- Rebuilt the BBH sensitivity analysis by sentence template from the source and original predictions. Recomputed scores and all 5,000 paired template resamples for both subsets.
+- Verified two time-stamped registrations for the public-question study. Both registrations use the same selection, prompts, pinned model, runtime, budgets, and decoding. Verified replay of 192 greedy generations, 288 sampled answers, and all equal-budget rankings. Checked that no supplied AmbigQA rewrite contains a normalized reference answer alias.
+- Matched the 46 shuffled qualitative ratings to their valid CLAMBER questions. Added tests for consensus alignment, complete-link grouping, and equal inquiry budgets. Executed 25 assignment cells and four policy-diagnostics cells, and rendered twelve defense slides.
+
+## Direct answerability experiment
+
+- Registered the protocol and code before inference at 16:55:27 UTC on December 2. The code manifest SHA-256 is `42ecd4718a7f5a3098ccc5c59e535f61d3cf4d0026872e87d320d7c9bbe30e7a`. Verified 128 SQuAD passages with one question per class and 19 BBH questions from 11 previously unused sentence templates. The selected prompts fit in 724 tokens for SQuAD and 229 for BBH.
+- Checked AUROC with tied scores against scikit-learn, matched coverage with an ineligible candidate, and both orientations of the two-logit projection against the full model head on synthetic examples before registration.
+- The initial process saved the complete 0.5B export. Both 1.5B attempts were interrupted while running near the GPU memory limit and saved no 1.5B predictions. A second registration reduces the classifier batch from eight to two and releases allocator cache between stages. The [execution revision](planning/answerability_probe_execution_v2.md) links the preserved first registration and runner.
+- Verified that the second registration preserved sources, ordered IDs, prompts, snapshots, decoding, and bootstrap settings. The two 0.5B exports contain identical candidate records for all 275 inputs. The largest absolute change in an oriented margin was 0.000081.
+- Replayed all 550 candidate exports and 1,100 oriented margins in the completed run and independently matched all four dataset/checkpoint AUROC pairs with scikit-learn. Verified the primary result with an exploratory article-level bootstrap. Added three focused tests and executed all 25 assignment code cells in a fresh kernel.

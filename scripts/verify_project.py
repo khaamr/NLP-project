@@ -44,7 +44,11 @@ def main():
     if not result.wasSuccessful():
         raise SystemExit(1)
     notebooks = validate_notebooks(sorted((root / 'notebooks').glob('*.ipynb')))
-    sources=[p.read_text() for p in root.rglob('*.py') if '.venv' not in p.parts]
+    external_dirs = {root / name for name in ('.venv', 'data', 'checkpoints')}
+    if args.data_dir and args.data_dir.resolve() != root:
+        external_dirs.add(args.data_dir.resolve())
+    sources = [p.read_text(encoding='utf-8') for p in root.rglob('*.py')
+               if not external_dirs.intersection(p.parents)]
     sources += [cell.source for notebook in notebooks for cell in notebook.cells if cell.cell_type == 'code']
     for source in sources:
         ast.parse(source)

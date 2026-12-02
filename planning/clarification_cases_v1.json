@@ -1,0 +1,281 @@
+{
+  "development": [
+    {
+      "id": "dev-orchard",
+      "axis": "time",
+      "question": "When does the Orchard fair close?",
+      "variants": [
+        {"selector": "the 2024 fair", "aliases": ["2024"], "evidence": "The 2024 Orchard fair closed at 8 pm.", "without_fact": "The 2024 Orchard fair took place in the courtyard.", "answers": ["8 pm", "8:00 pm", "20:00"]},
+        {"selector": "the 2025 fair", "aliases": ["2025"], "evidence": "The closing time of the 2025 Orchard fair was 6 pm.", "without_fact": "The 2025 Orchard fair used reusable tickets.", "answers": ["6 pm", "6:00 pm", "18:00"]}
+      ]
+    },
+    {
+      "id": "dev-canopy",
+      "axis": "site",
+      "question": "Where do I collect a reserved Canopy Library item?",
+      "variants": [
+        {"selector": "the Riverside branch", "aliases": ["riverside"], "evidence": "At Canopy Library Riverside, reservations are collected from the return kiosk.", "without_fact": "Canopy Library Riverside has a drop box outside.", "answers": ["return kiosk", "the return kiosk"]},
+        {"selector": "the Market branch", "aliases": ["market"], "evidence": "Canopy Library Market keeps reserved items at the upstairs desk.", "without_fact": "The Market branch of Canopy Library is closed on Sundays.", "answers": ["upstairs desk", "the upstairs desk"]}
+      ]
+    },
+    {
+      "id": "dev-loom",
+      "axis": "version",
+      "question": "Which tab starts the Loom layout wizard?",
+      "variants": [
+        {"selector": "version 2", "aliases": ["v2", "2.0", "version two"], "evidence": "In version 2 of Loom, the wizard is under Workspace.", "without_fact": "Version 2 of Loom adds a high-contrast display.", "answers": ["Workspace", "Workspace tab"]},
+        {"selector": "version 3", "aliases": ["v3", "3.0", "version three"], "evidence": "Open Designer to start the layout wizard in Loom version 3.", "without_fact": "Loom version 3 stores preferences locally.", "answers": ["Designer", "Designer tab"]}
+      ]
+    },
+    {
+      "id": "dev-trestle",
+      "axis": "plan",
+      "question": "How much is entry to the Trestle exhibition?",
+      "variants": [
+        {"selector": "the Evening ticket", "aliases": ["evening"], "evidence": "Entry to the Trestle exhibition with an Evening ticket costs 14 coins.", "without_fact": "Trestle Evening tickets are issued at the entrance.", "answers": ["14 coins", "14", "fourteen coins"]},
+        {"selector": "the Weekend ticket", "aliases": ["weekend"], "evidence": "The Weekend ticket to the Trestle exhibition costs 23 coins.", "without_fact": "Trestle Weekend tickets include a printed map.", "answers": ["23 coins", "23", "twenty three coins"]}
+      ]
+    },
+    {
+      "id": "dev-tegan",
+      "axis": "person",
+      "focus": ["tegan"],
+      "question": "What instrument did Tegan bring to rehearsal?",
+      "variants": [
+        {"selector": "Tegan Moss", "aliases": ["moss"], "evidence": "Tegan Moss brought a viola to the rehearsal.", "without_fact": "Tegan Moss arrived first at the rehearsal.", "answers": ["viola", "a viola"]},
+        {"selector": "Tegan Lee", "aliases": ["lee"], "evidence": "Tegan Lee brought a flute to the rehearsal.", "without_fact": "Tegan Lee was asked to join a rehearsal next month.", "answers": ["flute", "a flute"]}
+      ]
+    },
+    {
+      "id": "dev-bramble",
+      "axis": "mode",
+      "question": "What keypad indicator means the Bramble terminal is ready?",
+      "variants": [
+        {"selector": "battery mode", "aliases": ["battery"], "evidence": "In battery mode the Bramble terminal lights the circle indicator when ready.", "without_fact": "Battery mode on the Bramble terminal dims the keypad.", "answers": ["circle", "circle indicator"]},
+        {"selector": "desk mode", "aliases": ["desk"], "evidence": "In desk mode a triangle indicator means the Bramble terminal is ready.", "without_fact": "Desk mode on the Bramble terminal keeps the keypad lit.", "answers": ["triangle", "triangle indicator"]}
+      ]
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "belltide-shuttle",
+      "axis": "time",
+      "question": "What time is the last BellTide shuttle?",
+      "variants": [
+        {"selector": "the 2022 timetable", "aliases": ["2022"], "evidence": "The 2022 BellTide timetable puts the last shuttle at 18:10.", "without_fact": "The 2022 BellTide timetable uses the quay as its starting point.", "answers": ["18:10", "6:10 pm"]},
+        {"selector": "the 2023 timetable", "aliases": ["2023"], "evidence": "On the 2023 BellTide timetable the last shuttle departs at 19:45.", "without_fact": "In 2023 BellTide shuttles serve the east quay.", "answers": ["19:45", "7:45 pm"]}
+      ]
+    },
+    {
+      "id": "cedar-lockers",
+      "axis": "site",
+      "question": "Where do I return my locker key at Cedar Archive?",
+      "variants": [
+        {"selector": "the Hill Annex", "aliases": ["hill"], "evidence": "Visitors to the Hill Annex of Cedar Archive return locker keys at the ticket window.", "without_fact": "The Hill Annex of Cedar Archive has lockers beside the entrance.", "answers": ["ticket window", "at the ticket window"]},
+        {"selector": "the Creek Annex", "aliases": ["creek"], "evidence": "At Cedar Archive's Creek Annex, leave the locker key at the side desk.", "without_fact": "At the Creek Annex of Cedar Archive every locker is individually numbered.", "answers": ["side desk", "at the side desk"]}
+      ]
+    },
+    {
+      "id": "mesa-guide",
+      "axis": "version",
+      "question": "Which tab opens the Mesa setup screen?",
+      "variants": [
+        {"selector": "the Lantern edition", "aliases": ["lantern"], "evidence": "Mesa Lantern: the setup screen is reached through the Settings tab.", "without_fact": "Mesa Lantern: the setup screen has a dark theme.", "answers": ["Settings", "Settings tab"]},
+        {"selector": "the Loom edition", "aliases": ["loom"], "evidence": "The Loom edition of Mesa puts setup on the Tools tab.", "without_fact": "The Loom edition of Mesa remembers its last workspace.", "answers": ["Tools", "Tools tab"]}
+      ]
+    },
+    {
+      "id": "reed-screening",
+      "axis": "person",
+      "focus": ["robin"],
+      "question": "Which room did Robin reserve for the screening?",
+      "variants": [
+        {"selector": "Robin Vale", "aliases": ["vale"], "evidence": "Robin Vale reserved Birch Room for a screening and asked for movable chairs.", "without_fact": "Robin Vale booked a projector for a screening and asked for movable chairs.", "answers": ["Birch Room", "Birch"]},
+        {"selector": "Robin Keel", "aliases": ["keel"], "evidence": "Robin Keel's screening reservation is in Alder Room; the doors will open early.", "without_fact": "Robin Keel's screening will have an early entry period.", "answers": ["Alder Room", "Alder"]}
+      ]
+    },
+    {
+      "id": "solace-membership",
+      "axis": "plan",
+      "question": "How many guests are included with a Solace membership?",
+      "variants": [
+        {"selector": "the Meadow plan", "aliases": ["meadow"], "evidence": "The Meadow plan of Solace membership includes 3 guests per visit.", "without_fact": "Solace Meadow members book visits by email.", "answers": ["3 guests", "3", "three", "three guests"]},
+        {"selector": "the Summit plan", "aliases": ["summit"], "evidence": "Solace Summit members can bring 7 guests per visit.", "without_fact": "Solace Summit members can add a visit to their calendar.", "answers": ["7 guests", "7", "seven", "seven guests"]}
+      ]
+    },
+    {
+      "id": "grove-export",
+      "axis": "mode",
+      "question": "Which port should I use to export a recording from the Grove recorder?",
+      "variants": [
+        {"selector": "local mode", "aliases": ["local"], "evidence": "With the Grove recorder in local mode, export recordings through the amber port.", "without_fact": "Local mode on the Grove recorder saves the recording on the internal card.", "answers": ["amber port", "amber"]},
+        {"selector": "network mode", "aliases": ["network"], "evidence": "Network mode routes the Grove recorder's export to the violet port.", "without_fact": "The Grove recorder shows a connection icon in network mode.", "answers": ["violet port", "violet"]}
+      ]
+    },
+    {
+      "id": "wren-workshop",
+      "axis": "time",
+      "question": "What kit should I bring to the Wren printmaking workshop?",
+      "variants": [
+        {"selector": "the April session", "aliases": ["april"], "evidence": "The April session of Wren printmaking asks participants to bring a stencil kit.", "without_fact": "The April Wren printmaking session meets in a room with two presses.", "answers": ["stencil kit", "a stencil kit"]},
+        {"selector": "the October session", "aliases": ["october"], "evidence": "Please bring a linocut kit to the October Wren printmaking session.", "without_fact": "The October session of Wren printmaking has an hour-long introduction.", "answers": ["linocut kit", "a linocut kit"]}
+      ]
+    },
+    {
+      "id": "pebble-ferry",
+      "axis": "site",
+      "question": "Which gate should I use for the Pebble Ferry departure?",
+      "variants": [
+        {"selector": "the Copper terminal", "aliases": ["copper"], "evidence": "Pebble Ferry boards at Gate Juniper in the Copper terminal.", "without_fact": "The Copper terminal accepts printed and digital Pebble Ferry tickets.", "answers": ["Gate Juniper", "Juniper"]},
+        {"selector": "the Slate terminal", "aliases": ["slate"], "evidence": "At the Slate terminal, Pebble Ferry departs from Gate Rowan.", "without_fact": "The Slate terminal has a covered Pebble Ferry waiting area.", "answers": ["Gate Rowan", "Rowan"]}
+      ]
+    },
+    {
+      "id": "packet-archive",
+      "axis": "version",
+      "question": "What does the Finch booklet call its appendix?",
+      "variants": [
+        {"selector": "the Green revision", "aliases": ["green"], "evidence": "The appendix in the Green revision of the Finch booklet is titled Field Notes.", "without_fact": "The Green revision of the Finch booklet contains new illustrations.", "answers": ["Field Notes"]},
+        {"selector": "the Silver revision", "aliases": ["silver"], "evidence": "The Finch booklet's Silver revision labels its appendix Survey Log.", "without_fact": "The Silver revision of the Finch booklet contains a fold-out map.", "answers": ["Survey Log"]}
+      ]
+    },
+    {
+      "id": "ellis-cart",
+      "axis": "person",
+      "focus": ["ellis"],
+      "question": "What cart did Ellis sign out?",
+      "variants": [
+        {"selector": "Ellis Reed", "aliases": ["reed"], "evidence": "Ellis Reed signed out the telescoping cart and collected a storage key.", "without_fact": "Ellis Reed collected a storage key after signing the checkout sheet.", "answers": ["telescoping cart", "telescoping"]},
+        {"selector": "Ellis Venn", "aliases": ["venn"], "evidence": "The cart signed out by Ellis Venn was the mesh cart.", "without_fact": "Ellis Venn registered the equipment return at reception.", "answers": ["mesh cart", "mesh"]}
+      ]
+    },
+    {
+      "id": "juniper-pass",
+      "axis": "plan",
+      "question": "How long is a Juniper visitor pass valid?",
+      "variants": [
+        {"selector": "the Walk-In pass", "aliases": ["walk-in", "walk in"], "evidence": "A Walk-In Juniper pass expires after 4 hours.", "without_fact": "A Walk-In Juniper pass can be printed at a kiosk.", "answers": ["4 hours", "four hours", "4", "four"]},
+        {"selector": "the Explorer pass", "aliases": ["explorer"], "evidence": "The validity period for the Juniper Explorer pass is 3 days.", "without_fact": "Holders of Juniper Explorer passes receive a printed map.", "answers": ["3 days", "three days", "72 hours"]}
+      ]
+    },
+    {
+      "id": "larch-projector",
+      "axis": "mode",
+      "question": "What signal light shows that the Larch projector is ready?",
+      "variants": [
+        {"selector": "tabletop mode", "aliases": ["tabletop", "table top"], "evidence": "A Larch projector in tabletop mode shows a white light when it is ready.", "without_fact": "Tabletop mode on the Larch projector selects a short throw.", "answers": ["white", "white light"]},
+        {"selector": "ceiling mode", "aliases": ["ceiling"], "evidence": "Ceiling mode uses an orange light to indicate that the Larch projector is ready.", "without_fact": "Ceiling mode flips the Larch projector display vertically.", "answers": ["orange", "orange light"]}
+      ]
+    },
+    {
+      "id": "astral-journal",
+      "axis": "time",
+      "question": "Who edited the Astral neighborhood journal?",
+      "variants": [
+        {"selector": "the 2018 issue", "aliases": ["2018"], "evidence": "The 2018 issue of Astral was edited by Mira Pell.", "without_fact": "The 2018 issue of Astral featured interviews with five gardeners.", "answers": ["Mira Pell"]},
+        {"selector": "the 2019 issue", "aliases": ["2019"], "evidence": "In the 2019 Astral masthead, Leon Mar is listed as editor.", "without_fact": "The 2019 Astral issue includes photographs from the railway station.", "answers": ["Leon Mar"]}
+      ]
+    },
+    {
+      "id": "railfern-classes",
+      "axis": "site",
+      "question": "What day do Railfern sewing classes meet?",
+      "variants": [
+        {"selector": "the Mill campus", "aliases": ["mill"], "evidence": "Railfern runs its Mill campus sewing classes on Mondays.", "without_fact": "Sewing machines at the Railfern Mill campus are shared.", "answers": ["Monday", "Mondays"]},
+        {"selector": "the Canal campus", "aliases": ["canal"], "evidence": "The Canal campus calendar lists the Railfern sewing classes on Thursdays.", "without_fact": "Railfern Canal campus sewing classes accept beginners.", "answers": ["Thursday", "Thursdays"]}
+      ]
+    },
+    {
+      "id": "thimble-catalog",
+      "axis": "version",
+      "question": "What is the item code of the Thimble lamp?",
+      "variants": [
+        {"selector": "the print catalogue", "aliases": ["print", "paper", "printed"], "evidence": "The printed catalogue lists the Thimble lamp as JX-26.", "without_fact": "In the printed catalogue the Thimble lamp is pictured on a wood table.", "answers": ["JX-26", "JX26"]},
+        {"selector": "the web catalogue", "aliases": ["web", "online", "digital"], "evidence": "On the web catalogue the item code for the Thimble lamp is QF-71.", "without_fact": "The web catalogue shows a close-up of the Thimble lamp's shade.", "answers": ["QF-71", "QF71"]}
+      ]
+    },
+    {
+      "id": "morgan-badge",
+      "axis": "person",
+      "focus": ["morgan"],
+      "question": "What badge color was issued to Morgan?",
+      "variants": [
+        {"selector": "Morgan Dunn", "aliases": ["dunn"], "evidence": "Morgan Dunn received a teal badge before joining the briefing.", "without_fact": "Morgan Dunn picked up a badge before joining the briefing.", "answers": ["teal", "teal badge"]},
+        {"selector": "Morgan Ives", "aliases": ["ives"], "evidence": "The desk issued Morgan Ives a maroon badge.", "without_fact": "The desk entered Morgan Ives in the badge register.", "answers": ["maroon", "maroon badge"]}
+      ]
+    },
+    {
+      "id": "harbor-delivery",
+      "axis": "plan",
+      "question": "What is the quoted delivery time for Harbor Parcel?",
+      "variants": [
+        {"selector": "the Standard service", "aliases": ["standard"], "evidence": "Harbor Parcel Standard quotes 6 business days for delivery.", "without_fact": "Harbor Parcel Standard provides tracking by email.", "answers": ["6 business days", "six business days", "6 working days", "six working days"]},
+        {"selector": "the Priority service", "aliases": ["priority"], "evidence": "Under Harbor Parcel Priority the delivery estimate is 36 hours.", "without_fact": "Priority parcels use a separate Harbor Parcel desk.", "answers": ["36 hours", "thirty six hours", "thirty-six hours"]}
+      ]
+    },
+    {
+      "id": "glass-rehearsal",
+      "axis": "mode",
+      "question": "Where should a cast member check in for Glass Theatre rehearsal?",
+      "variants": [
+        {"selector": "the indoor rehearsal", "aliases": ["indoor", "indoors", "inside"], "evidence": "Cast members at indoor rehearsals check in at the east lobby of Glass Theatre.", "without_fact": "Indoor rehearsals at Glass Theatre include a break in the lobby.", "answers": ["east lobby", "the east lobby"]},
+        {"selector": "the outdoor rehearsal", "aliases": ["outdoor", "outdoors", "outside"], "evidence": "For an outdoor rehearsal at Glass Theatre, the sign-in point is the garden gate.", "without_fact": "Outdoor Glass Theatre rehearsals use portable music stands.", "answers": ["garden gate", "the garden gate"]}
+      ]
+    },
+    {
+      "id": "tideline-kiosk",
+      "axis": "time",
+      "question": "Which menu does Tideline Kiosk use?",
+      "variants": [
+        {"selector": "the summer season", "aliases": ["summer"], "evidence": "During summer, Tideline Kiosk uses its Orchard Menu.", "without_fact": "During summer, Tideline Kiosk serves visitors from the boardwalk.", "answers": ["Orchard Menu", "Orchard"]},
+        {"selector": "the winter season", "aliases": ["winter"], "evidence": "The Chalk Menu is the menu at Tideline Kiosk in winter.", "without_fact": "In winter, Tideline Kiosk operates under a canvas awning.", "answers": ["Chalk Menu", "Chalk"]}
+      ]
+    },
+    {
+      "id": "tilework-studio",
+      "axis": "site",
+      "question": "What colour apron do visitors wear at Tilework Studio?",
+      "variants": [
+        {"selector": "the Orchard site", "aliases": ["orchard"], "evidence": "Visitors are given lilac aprons at the Orchard site of Tilework Studio.", "without_fact": "The Orchard site of Tilework Studio has its own drying room.", "answers": ["lilac", "lilac apron", "lilac aprons"]},
+        {"selector": "the Station site", "aliases": ["station"], "evidence": "Tilework Studio's Station site gives visitors olive aprons.", "without_fact": "At the Station site, Tilework Studio lends visitors an apron.", "answers": ["olive", "olive apron", "olive aprons"]}
+      ]
+    },
+    {
+      "id": "atlas-connector",
+      "axis": "version",
+      "question": "Which connector does the Atlas adapter take?",
+      "variants": [
+        {"selector": "hardware revision Cedar", "aliases": ["cedar"], "evidence": "The Cedar revision of the Atlas adapter takes the square connector.", "without_fact": "Cedar-revision Atlas adapters can be mounted vertically.", "answers": ["square connector", "square"]},
+        {"selector": "hardware revision Pine", "aliases": ["pine"], "evidence": "Atlas adapters marked Pine use a round connector.", "without_fact": "Atlas adapters marked Pine include a mounting tab.", "answers": ["round connector", "round"]}
+      ]
+    },
+    {
+      "id": "avery-donation",
+      "axis": "person",
+      "focus": ["avery"],
+      "question": "What did Avery donate to the lending collection?",
+      "variants": [
+        {"selector": "Avery Cole", "aliases": ["cole"], "evidence": "Avery Cole donated a slide viewer to the lending collection.", "without_fact": "Avery Cole signed the lending collection's donor register.", "answers": ["slide viewer", "a slide viewer"]},
+        {"selector": "Avery Flint", "aliases": ["flint"], "evidence": "The lending collection received a label printer from Avery Flint.", "without_fact": "Avery Flint dropped off a donation for the lending collection before noon.", "answers": ["label printer", "a label printer"]}
+      ]
+    },
+    {
+      "id": "marsh-camp",
+      "axis": "plan",
+      "question": "What deposit is required for a Willow Marsh camp booking?",
+      "variants": [
+        {"selector": "the Cabin package", "aliases": ["cabin"], "evidence": "A Cabin booking at Willow Marsh requires a deposit of 45 crowns.", "without_fact": "Cabins at Willow Marsh are booked using an online form.", "answers": ["45 crowns", "45", "forty five crowns"]},
+        {"selector": "the Platform package", "aliases": ["platform"], "evidence": "The deposit for a Platform booking at Willow Marsh is 22 crowns.", "without_fact": "Platform bookings at Willow Marsh include use of a picnic bench.", "answers": ["22 crowns", "22", "twenty two crowns"]}
+      ]
+    },
+    {
+      "id": "velvet-bus",
+      "axis": "mode",
+      "question": "What reception point do passengers use for the Velvet bus?",
+      "variants": [
+        {"selector": "train-connection service", "aliases": ["train connection", "train", "rail connection", "rail"], "evidence": "For a Velvet bus running as a train connection, meet at the ramp shelter.", "without_fact": "The Velvet train-connection bus allows passengers with folding bikes.", "answers": ["ramp shelter", "the ramp shelter"]},
+        {"selector": "stadium-connection service", "aliases": ["stadium connection", "stadium"], "evidence": "The Velvet stadium-connection bus uses the fountain entrance as the reception point.", "without_fact": "The Velvet stadium-connection bus is marked with a team flag.", "answers": ["fountain entrance", "the fountain entrance"]}
+      ]
+    }
+  ]
+}

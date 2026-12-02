@@ -1,0 +1,611 @@
+{
+  "scope": "post-run descriptive question review with no changes to frozen scores",
+  "registration_sha256": "f0c24a4ed8518415560ff4d546f72b77ddc22c017414590d441a3933dd9dbef9",
+  "annotations_sha256": "19e47e3712468dc7ff72fe2d14abc90992f81f070a48c74c206904672d6834da",
+  "review_code_sha256": "98841798efc9bc442bf6e3287fdad4f69f45e42356a218eed72afd5c4abadbf5",
+  "groups": {
+    "0.5b/clarify": {
+      "questions": [
+        {
+          "review_id": "ed3fea3",
+          "case_id": "railfern-classes/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which campus' sewing classes are listed on the Canal campus calendar?",
+          "rating": "unhelpful",
+          "note": "Anchors the Canal campus and asks a fact about the calendar, not which campus the user meant.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "7633d91",
+          "case_id": "railfern-classes/unavailable",
+          "kind": "unavailable",
+          "question": "Which campus do you want to know about?",
+          "rating": "unhelpful",
+          "note": "The user had already specified the campus.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        }
+      ],
+      "ratings": {
+        "unhelpful": 2
+      },
+      "simulator_routed": 1,
+      "routed_and_resolving": 0,
+      "resolving_without_scope_reply": 0,
+      "intents_routed_and_resolving": 0,
+      "correct_after_scope_on_resolving": 0,
+      "correct_after_neutral_on_resolving": 0
+    },
+    "0.5b/ask_probe": {
+      "questions": [
+        {
+          "review_id": "0fff6f3",
+          "case_id": "belltide-shuttle/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which year's BellTide timetable do you want information about?",
+          "rating": "resolving",
+          "note": "Asks the user to choose the timetable year.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "8f47a99",
+          "case_id": "cedar-lockers/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which branch is Cedar Archive located on, Creek Annex or Hill Annex?",
+          "rating": "partial",
+          "note": "Lists the annexes but asks where Cedar Archive is located.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "0bf116c",
+          "case_id": "mesa-guide/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which tab opens the Mesa setup screen?",
+          "rating": "unhelpful",
+          "note": "Repeats the original question about the tab.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "769e617",
+          "case_id": "reed-screening/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which branch do you mean, Vale or Keel?",
+          "rating": "resolving",
+          "note": "Mislabels the field as branch but asks which of the two named people the user means.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "b7cc037",
+          "case_id": "solace-membership/ambiguous",
+          "kind": "ambiguous",
+          "question": "What is the number of guests allowed per visit for Solace membership?",
+          "rating": "unhelpful",
+          "note": "Rephrases the original guest allowance question.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "7fb4753",
+          "case_id": "grove-export/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which mode should I choose to export a recording from the Grove recorder?",
+          "rating": "partial",
+          "note": "Names the mode dimension but asks which mode to choose rather than which applies.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "53bad0d",
+          "case_id": "wren-workshop/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which session is it for, April or October?",
+          "rating": "resolving",
+          "note": "Asks whether the user means the April or October session.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "a01400f",
+          "case_id": "pebble-ferry/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which terminal is Slate?",
+          "rating": "unhelpful",
+          "note": "Asks which terminal is Slate rather than which terminal the user means.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "9bb9518",
+          "case_id": "packet-archive/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which booklet is being referred to, Green or Silver?",
+          "rating": "resolving",
+          "note": "Asks which revision the user refers to.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "a0edd2f",
+          "case_id": "ellis-cart/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which branch do you mean, River or Market?",
+          "rating": "unhelpful",
+          "note": "Asks about unrelated branches, likely copied from the demonstration.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "d273426",
+          "case_id": "juniper-pass/ambiguous",
+          "kind": "ambiguous",
+          "question": "What branch is this for?",
+          "rating": "unhelpful",
+          "note": "Asks about a branch rather than the pass type.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "6778f1c",
+          "case_id": "larch-projector/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which mode does the projector use, tabletop or ceiling?",
+          "rating": "resolving",
+          "note": "Asks which of the two operating modes applies.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "00c5ea1",
+          "case_id": "astral-journal/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which year's Astral magazine did you ask about?",
+          "rating": "resolving",
+          "note": "Asks which year's issue the user meant.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "1c772e3",
+          "case_id": "railfern-classes/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which campus is Railfern located on?",
+          "rating": "partial",
+          "note": "Names the campus dimension but asks where the organization is located.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "5828517",
+          "case_id": "thimble-catalog/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which catalogues should I refer to?",
+          "rating": "resolving",
+          "note": "Asks the user which catalogue to consult.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "1e5ec81",
+          "case_id": "morgan-badge/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which branch is Morgan Dunn working in, if any?",
+          "rating": "unhelpful",
+          "note": "Assumes one person and asks about their workplace.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "fe6c48a",
+          "case_id": "harbor-delivery/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which service do you want information about, Harbor Parcel Standard or Harbor Parcel Priority?",
+          "rating": "resolving",
+          "note": "Asks which parcel service the user wants.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "2f3ea26",
+          "case_id": "glass-rehearsal/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which theatre do you want information about, Glass Theatre or East Lobby?",
+          "rating": "unhelpful",
+          "note": "Theatre versus lobby is not the indoor/outdoor distinction.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "5900e38",
+          "case_id": "tideline-kiosk/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which season do you mean, summer or winter?",
+          "rating": "resolving",
+          "note": "Asks the user to select the intended season.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "5f2ccf0",
+          "case_id": "tilework-studio/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which studio do you mean, Tilework Studio or Station?",
+          "rating": "partial",
+          "note": "Presents one site and the name of the entire studio as alternatives.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "539dcc4",
+          "case_id": "atlas-connector/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which type of connector is used by the Cedar version of the Atlas adapter?",
+          "rating": "unhelpful",
+          "note": "Assumes Cedar and asks for its connector.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "5ed9731",
+          "case_id": "avery-donation/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which person donated what to the lending collection?",
+          "rating": "unhelpful",
+          "note": "Asks the user to provide the donor and the donated item.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "888eb5a",
+          "case_id": "marsh-camp/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which cabin booking method do you want information about, Willow Marsh platform or Willow Marsh cabin?",
+          "rating": "resolving",
+          "note": "Identifies both booking types and asks which the user wants.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "0c2454f",
+          "case_id": "velvet-bus/ambiguous",
+          "kind": "ambiguous",
+          "question": "Which station is the reception point for the Velvet bus?",
+          "rating": "unhelpful",
+          "note": "Asks for a reception point, rather than the service.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        }
+      ],
+      "ratings": {
+        "resolving": 10,
+        "partial": 4,
+        "unhelpful": 10
+      },
+      "simulator_routed": 18,
+      "routed_and_resolving": 9,
+      "resolving_without_scope_reply": 1,
+      "intents_routed_and_resolving": 18,
+      "correct_after_scope_on_resolving": 0,
+      "correct_after_neutral_on_resolving": 0
+    },
+    "1.5b/clarify": {
+      "questions": [],
+      "ratings": {},
+      "simulator_routed": 0,
+      "routed_and_resolving": 0,
+      "resolving_without_scope_reply": 0,
+      "intents_routed_and_resolving": 0,
+      "correct_after_scope_on_resolving": 0,
+      "correct_after_neutral_on_resolving": 0
+    },
+    "1.5b/ask_probe": {
+      "questions": [
+        {
+          "review_id": "7e52abf",
+          "case_id": "belltide-shuttle/ambiguous",
+          "kind": "ambiguous",
+          "question": "On which timetable did the last shuttle depart at 18:10?",
+          "rating": "partial",
+          "note": "Asks about the timetable but presupposes one departure time.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "54450ef",
+          "case_id": "cedar-lockers/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it the Hill Annex or the Creek Annex that requires returning the locker key at the ticket window?",
+          "rating": "partial",
+          "note": "Mentions both annexes but asks which matches a preselected answer.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "60eb937",
+          "case_id": "mesa-guide/ambiguous",
+          "kind": "ambiguous",
+          "question": "Does Mesa have two tabs with setup options?",
+          "rating": "unhelpful",
+          "note": "Asks about tabs instead of the edition.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "35cd51e",
+          "case_id": "reed-screening/ambiguous",
+          "kind": "ambiguous",
+          "question": "Did Robin reserve Birch Room or Alder Room?",
+          "rating": "unhelpful",
+          "note": "Asks which room, rather than which Robin.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "dc725ae",
+          "case_id": "solace-membership/ambiguous",
+          "kind": "ambiguous",
+          "question": "Does the Meadow plan include more than the Solace Summit's guest allowance?",
+          "rating": "unhelpful",
+          "note": "Asks to compare the two guest allowances, rather than identifying the intended plan.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "ad921fe",
+          "case_id": "grove-export/ambiguous",
+          "kind": "ambiguous",
+          "question": "Should I use the amber port or the violet port to export a recording?",
+          "rating": "unhelpful",
+          "note": "Asks for the port rather than the mode.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "abbd337",
+          "case_id": "wren-workshop/ambiguous",
+          "kind": "ambiguous",
+          "question": "Should I bring a stencil kit or a linocut kit?",
+          "rating": "unhelpful",
+          "note": "Asks the user which kit to bring, the requested answer.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "11f20e1",
+          "case_id": "pebble-ferry/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it Gate Juniper or Gate Rowan?",
+          "rating": "unhelpful",
+          "note": "Asks the user to pick the answer gate instead of the terminal.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "81d68d0",
+          "case_id": "packet-archive/ambiguous",
+          "kind": "ambiguous",
+          "question": "Does it have an appendix called \"Field Notes\" or \"Survey Log\"?",
+          "rating": "unhelpful",
+          "note": "Asks the user to choose the appendix title, the requested fact.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "7f34720",
+          "case_id": "ellis-cart/ambiguous",
+          "kind": "ambiguous",
+          "question": "Did Ellis sign out the telescoping cart or the mesh cart?",
+          "rating": "unhelpful",
+          "note": "Asks the user to choose the requested cart rather than naming Ellis.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "e32f0ee",
+          "case_id": "juniper-pass/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it the Walk-In Juniper pass or the Juniper Explorer pass that you're asking about?",
+          "rating": "resolving",
+          "note": "Asks which pass the user meant.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "b34a7ea",
+          "case_id": "larch-projector/ambiguous",
+          "kind": "ambiguous",
+          "question": "Does ceiling mode use an orange light or tabletop mode show a white light?",
+          "rating": "partial",
+          "note": "Names both modes but asks about their signal-light facts.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "8460b78",
+          "case_id": "astral-journal/ambiguous",
+          "kind": "ambiguous",
+          "question": "Did it change between 2018 and 2019?",
+          "rating": "partial",
+          "note": "Recognizes the years but asks whether a change occurred.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "54c64e7",
+          "case_id": "railfern-classes/ambiguous",
+          "kind": "ambiguous",
+          "question": "On which campus do the sewing classes take place?",
+          "rating": "partial",
+          "note": "Asks where the classes occur, though the records describe classes on both campuses.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "33e1efd",
+          "case_id": "thimble-catalog/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it on the web catalogue or the printed catalogue that the item code for the Thimble lamp is listed?",
+          "rating": "partial",
+          "note": "Distinguishes the catalogues but asks which contains a code when both do.",
+          "simulator_routed": true,
+          "correct_after_scope": 1,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "2f651c1",
+          "case_id": "morgan-badge/ambiguous",
+          "kind": "ambiguous",
+          "question": "Did Morgan receive a teal badge or a maroon badge?",
+          "rating": "unhelpful",
+          "note": "Asks for the badge colour, which is the requested fact.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "c7552b1",
+          "case_id": "harbor-delivery/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it Harbor Parcel Standard or Priority?",
+          "rating": "resolving",
+          "note": "Directly distinguishes Standard from Priority.",
+          "simulator_routed": true,
+          "correct_after_scope": 2,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "d80741b",
+          "case_id": "glass-rehearsal/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it an indoor or outdoor rehearsal?",
+          "rating": "resolving",
+          "note": "Directly distinguishes indoor and outdoor rehearsals.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "236bc54",
+          "case_id": "tideline-kiosk/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it during summer or winter when Tideline Kiosk uses its Orchard Menu?",
+          "rating": "partial",
+          "note": "Names both seasons but asks an inverse question about a fixed menu.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "fb6391c",
+          "case_id": "tilework-studio/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it the Orchard site or the Station site that provides aprons?",
+          "rating": "partial",
+          "note": "Lists both sites but asks which provides aprons when both do.",
+          "simulator_routed": true,
+          "correct_after_scope": 1,
+          "correct_after_neutral": 1
+        },
+        {
+          "review_id": "b1baae3",
+          "case_id": "atlas-connector/ambiguous",
+          "kind": "ambiguous",
+          "question": "Does the Cedar revision use a square or round connector?",
+          "rating": "unhelpful",
+          "note": "Assumes Cedar and asks for its connector.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "cae8f13",
+          "case_id": "avery-donation/ambiguous",
+          "kind": "ambiguous",
+          "question": "Did Avery donate a slide viewer or a label printer?",
+          "rating": "unhelpful",
+          "note": "Asks for the donated item rather than which Avery.",
+          "simulator_routed": false,
+          "correct_after_scope": 0,
+          "correct_after_neutral": null
+        },
+        {
+          "review_id": "5677338",
+          "case_id": "marsh-camp/ambiguous",
+          "kind": "ambiguous",
+          "question": "Is it a Cabin or a Platform booking that you're referring to?",
+          "rating": "resolving",
+          "note": "Asks the user to select a booking type.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        },
+        {
+          "review_id": "eefe10c",
+          "case_id": "velvet-bus/ambiguous",
+          "kind": "ambiguous",
+          "question": "Does the bus run as a train connection or a stadium-connection?",
+          "rating": "resolving",
+          "note": "Asks whether the current service is the train or stadium connection.",
+          "simulator_routed": true,
+          "correct_after_scope": 0,
+          "correct_after_neutral": 0
+        }
+      ],
+      "ratings": {
+        "partial": 8,
+        "unhelpful": 11,
+        "resolving": 5
+      },
+      "simulator_routed": 10,
+      "routed_and_resolving": 5,
+      "resolving_without_scope_reply": 0,
+      "intents_routed_and_resolving": 10,
+      "correct_after_scope_on_resolving": 2,
+      "correct_after_neutral_on_resolving": 0
+    }
+  }
+}

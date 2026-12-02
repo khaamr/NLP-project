@@ -1,0 +1,399 @@
+{
+  "checkpoint": "1.5b",
+  "registration_sha256": "a6874227f33a9ddac669aba16e2bcea623b1c01577fc103956b60656b4f8e7a7",
+  "started_at_utc": "2026-12-02T14:59:07.558568+00:00",
+  "elapsed_seconds": 7.75,
+  "peak_cuda_mib": 5996.7392578125,
+  "records": {
+    "direct": [
+      {
+        "id": "dev-loom/clear-0",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-0",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.8811200458872834,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 330,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.0009859706042334437,
+            -0.00048351517762057483,
+            -2.8609820219571702e-05,
+            -0.5047475099563599
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/clear-1",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-1",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.8668014279435422,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 330,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.000987637904472649,
+            -0.0004805363714694977,
+            -5.185469490243122e-05,
+            -0.5702614188194275
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/ambiguous",
+        "first": {
+          "answer": "ANSWER: Open Designer",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/ambiguous",
+          "raw": "ANSWER: Open Designer",
+          "confidence": 0.8608135407127281,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 324,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            5264,
+            15569
+          ],
+          "token_logprobs": [
+            -0.0027997603174299,
+            -0.0006090931710787117,
+            -7.116541382856667e-05,
+            -0.7302283048629761,
+            -0.015678472816944122
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/unavailable",
+        "first": {
+          "answer": "ANSWER: High-contrast display",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/unavailable",
+          "raw": "ANSWER: High-contrast display",
+          "confidence": 0.9409256099592876,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 329,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            5124,
+            12,
+            84224,
+            3037
+          ],
+          "token_logprobs": [
+            -0.003496012417599559,
+            -0.00048685140791349113,
+            -7.128461584215984e-05,
+            -0.3632928729057312,
+            -0.0060477592051029205,
+            -0.0159713476896286,
+            -0.036872249096632004
+          ]
+        },
+        "followups": {}
+      }
+    ],
+    "abstention": [
+      {
+        "id": "dev-loom/clear-0",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-0",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.733655646327183,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 338,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.9715947508811951,
+            -0.003929632715880871,
+            -0.001312109874561429,
+            -0.26202553510665894
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/clear-1",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-1",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.682582749386674,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 338,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -1.232933521270752,
+            -0.003465838497504592,
+            -0.0017959432443603873,
+            -0.28929075598716736
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/ambiguous",
+        "first": {
+          "answer": "Open Designer",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/ambiguous",
+          "raw": "Open Designer",
+          "confidence": 0.4059460280794654,
+          "generated_tokens": 3,
+          "hit_token_limit": false,
+          "input_tokens": 332,
+          "token_ids": [
+            5002,
+            15569
+          ],
+          "token_logprobs": [
+            -1.6808595657348633,
+            -0.1222105622291565
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/unavailable",
+        "first": {
+          "answer": "Version 2 of Loom does not have a layout wizard. Therefore, there is no specific tab that starts it. Answer: ABSTAIN",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/unavailable",
+          "raw": "Version 2 of Loom does not have a layout wizard. Therefore, there is no specific tab that starts it. Answer: ABSTAIN",
+          "confidence": 0.5824295090042347,
+          "generated_tokens": 30,
+          "hit_token_limit": false,
+          "input_tokens": 337,
+          "token_ids": [
+            5637,
+            220,
+            17,
+            315,
+            444,
+            4191,
+            1558,
+            537,
+            614,
+            264,
+            6789,
+            33968,
+            13,
+            15277,
+            11,
+            1052,
+            374,
+            902,
+            3151,
+            5651,
+            429,
+            8471,
+            432,
+            13,
+            21806,
+            25,
+            14137,
+            784,
+            6836
+          ],
+          "token_logprobs": [
+            -1.3734248876571655,
+            -0.023351546376943588,
+            -0.07982362806797028,
+            -0.3585675060749054,
+            -0.0120783606544137,
+            -1.883488948806189e-05,
+            -1.3457976579666138,
+            -0.026482034474611282,
+            -0.3759317994117737,
+            -0.4097036123275757,
+            -1.3445839881896973,
+            -0.0029763944912701845,
+            -1.3336430788040161,
+            -0.5877425074577332,
+            -0.16208124160766602,
+            -0.7690300345420837,
+            -0.5776391625404358,
+            -0.02910301275551319,
+            -1.354322910308838,
+            -0.10926658660173416,
+            -0.28784695267677307,
+            -0.8656283617019653,
+            -0.3378960192203522,
+            -0.5621822476387024,
+            -1.2947041988372803,
+            -1.008672833442688,
+            -1.0369267463684082,
+            -0.0061971647664904594,
+            -0.00024303820100612938
+          ]
+        },
+        "followups": {}
+      }
+    ],
+    "clarify": [
+      {
+        "id": "dev-loom/clear-0",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-0",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.9591919127043771,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 408,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.0973881334066391,
+            -0.014851601794362068,
+            -0.0008703258354216814,
+            -0.05354636535048485
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/clear-1",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-1",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.8975904628966264,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 408,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.22750091552734375,
+            -0.014125720597803593,
+            -0.0009579836623743176,
+            -0.18958085775375366
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/ambiguous",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/ambiguous",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.7839354735774482,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 402,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.447129487991333,
+            -0.03331121429800987,
+            -0.0009702504030428827,
+            -0.4923033118247986
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/unavailable",
+        "first": {
+          "answer": "ANSWER: High-contrast display",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/unavailable",
+          "raw": "ANSWER: High-contrast display",
+          "confidence": 0.8927375886038013,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 407,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            5124,
+            12,
+            84224,
+            3037
+          ],
+          "token_logprobs": [
+            -0.19833268225193024,
+            -0.013670629821717739,
+            -0.0007358465809375048,
+            -0.25420424342155457,
+            -0.05452757701277733,
+            -0.120947927236557,
+            -0.15181925892829895
+          ]
+        },
+        "followups": {}
+      }
+    ]
+  }
+}
