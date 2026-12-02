@@ -1,10 +1,10 @@
 # Project roadmap
 
-**Project:** Detecting Ambiguity and Unanswerable Questions with LLMs  
-**Updated:** November 21, 2026  
-**Status:** assignment and literature review delivered; empirical research remains exploratory.
+- **Project:** Detecting Ambiguity and Unanswerable Questions with LLMs
+- **Updated:** December 2, 2026
+- **Status:** the core experiments, controlled dialogues, and public-question follow-up are complete locally. The submission checklist remains open.
 
-This roadmap tracks verifiable outcomes. Work now continues on explicit requests; the previous automation was removed by the user. Keep changes focused, validate them, and coordinate through contribution branches and pull-request review. Unsuccessful experiments must be reported honestly.
+The completed milestones below link to the experimental evidence. See [Submission checklist](#5-prepare-the-final-defense-and-release) and [Optional research extensions](#optional-research-extensions) for the remaining items.
 
 ## Delivered and checked
 
@@ -21,63 +21,65 @@ These checkboxes establish the existence and checks of the artifacts. They do no
 
 ## 1. Freeze a stronger evaluation protocol
 
-November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](planning/holdout_v1.json), and [historical prediction audit](results/prediction_audit_v1.json) are committed. The frozen SQuAD sample was subsequently preflighted without generation. No model has been run on the new holdout.
+November 16: The [protocol](planning/evaluation_protocol_v1.md), [holdout IDs](planning/holdout_v1.json), and [historical prediction audit](results/prediction_audit_v1.json) were committed. The SQuAD sample was subsequently preflighted without generation. The December 2 section below records the later evaluation.
 
-- [ ] Register hypotheses, operating points, primary metrics, and a fixed comparison budget before new final evaluation.
-- [ ] Treat previously inspected exploratory questions as development evidence; reserve untouched context groups for the next final evaluation.
-- [ ] Audit answerability proportions, overlap, input-length exclusions, and correctness labels.
-- [ ] Record all sample ids, data checksums, prompts, model revision, and software versions in each new run.
+- [x] Register comparisons, operating points, primary metrics, and a fixed budget before evaluating the reserve.
+- [x] Separate SQuAD by normalized passage and BBH by question ID and normalized question text. The later [BBH audit](reports/prompting_lora_results.md#bbh-sensitivity-to-prompt-development-overlap) found 30 final questions sharing sentence templates with the prompt pilot and repeated the analysis after filtering them out.
+- [x] Audit answerability proportions, overlap, input-length exclusions, and correctness labels.
+- [x] Record sample IDs, data checksums, prompts, model revision, and software versions for the fixed run.
 
-**Completion evidence:** a versioned protocol and disjoint manifests, with no threshold or model choices based on final labels.
+**Completion evidence:** versioned protocols, ordered ID manifests, and registered settings for each run.
 
 ## 2. Broaden prompting and confidence evaluation
 
-- [x] Preflight the SQuAD holdout and freeze development selections: [checks and settings](planning/squad_preflight_v1.md). No holdout predictions yet.
+- [x] Preflight the SQuAD holdout and freeze development selections before generation. The [preflight](planning/squad_preflight_v1.md) preceded the [fixed run](results/runs/prompting-lora-v1/summary.json).
 - [x] Prepare a separate [AmbigQA pilot](planning/ambigqa_pilot_plan.md) using the authors' AmbigNQ light release. Score it separately from SQuAD and the existing AbstentionBench disambiguation scenario.
 
-- [ ] Increase SQuAD sample sizes under the declared compute budget.
-- [ ] Add another AbstentionBench scenario using its documented labeling and correctness rules.
-- [ ] Compare operating points and attainable matched coverage; diagnose why the current risk constraint collapses coverage.
-- [ ] Audit high-confidence errors and distinguish unsupported answers, paraphrase mismatches, ambiguity, and invalid outputs.
+- [x] Increase SQuAD and BBH evaluation from 32 pilot questions to 128 fixed questions each.
+- [x] Compare operating points and attainable matched coverage; diagnose why the strict risk constraints collapse coverage.
+- [x] Audit high-confidence errors and distinguish unsupported answers, answer-boundary mismatches, ambiguity, and invalid outputs.
 
 **Completion evidence:** reproducible run records, scenario-level tables and curves, and an annotated error audit. Describe coverage loss explicitly.
 
 November 21: The separate 32-question AmbigQA pilot is complete, with source checks, eight scorer fixtures, 35 passing tests and 17 executed notebook cells. Format failures dominate; see the [raw outputs](results/ambigqa_pilot_v1.json). Edit-F1 and manual clarification quality are not evaluated.
 
 - [x] Diagnose AmbigQA formatting on 16 training questions and reserve 64 fresh evaluation questions: [format study](planning/ambigqa_format_study.md).
-- [ ] Review the format-study pull request with avv524 before generating answers on the new reserve.
+- [x] Evaluate a separate public AmbigQA sample under equal clarification budgets. The [public study](reports/public_clarification_results.md#ambigqa-at-a-fixed-inquiry-budget) excluded the 64 questions reserved for the format study.
 
-## 3. Test LoRA choices and repeatability
+## 3. Run and verify LoRA training
 
-- [ ] Compare a small predeclared adapter-rank and learning-rate grid using tuning data only.
-- [ ] Repeat selected configurations across seeds 42, 43, and 44, if resources permit.
-- [ ] Track trainable parameters, loss, runtime, and resource use alongside answer quality.
-- [ ] Verify masking, frozen weights, class balance, and adaptation-induced changes in abstention.
-
-**Completion evidence:** a decision log explaining which alternatives were measured, why one was selected, and which comparisons remain unaffordable. Do not label an untested setting optimal.
+- [x] Train and reload one registered adapter using 256 SQuAD examples and seed 42. The [training record](results/runs/prompting-lora-v1/training.json) contains all 32 optimizer updates.
+- [x] Track trainable parameters, loss, runtime, and resource use alongside answer quality.
+- [x] Verify masking, sampled frozen weights, class balance, and adaptation-induced changes in abstention.
 
 ## 4. Quantify uncertainty and assess transfer
 
-- [x] Implement and test paired context-group bootstrap intervals, with explicit handling of zero-coverage replicates: [historical audit](planning/uncertainty_audit_v1.md). This does not complete fresh evaluation or training-variability analysis.
-- [ ] Report calibration, coverage, selective risk, unsupported-answer rate, abstention F1, and invalid-output rate separately.
-- [ ] Evaluate frozen policies on the added scenario; distinguish transfer from benchmark-specific tuning.
-- [ ] Run confidence-feature and prompting ablations while preserving the evaluation protocol.
+- [x] Implement and test paired context-group bootstrap intervals with explicit handling of zero-coverage replicates. Apply them to the [historical pilot](planning/uncertainty_audit_v1.md) and the [fixed comparison](results/runs/prompting-lora-v1/summary.json).
+- [x] Report calibration, coverage, selective risk, unsupported-answer rate, abstention F1, and invalid-output rate separately.
+- [x] Apply SQuAD-fitted policies to BBH as a transfer test. Check an output-only feature replacement and report [the diagnostics separately](reports/confidence_adaptive_results.md#exploratory-replacement-of-context-features).
+- [x] Compare the original, cleaned, and few-shot BBH prompts on the [development sample](reports/prompting_lora_results.md#prompt-development).
 
 **Completion evidence:** tested interval calculations, paired comparisons, and results that include negative findings and scenario limits.
 
 ## 5. Prepare the final defense and release
 
-- [ ] Update the notebook's explanations and empirical conclusions to match executed runs.
-- [ ] Recheck citations and keep experimental methods and results outside the literature-review-only PDF.
+- [x] Update the notebook's explanations and empirical results to match executed runs.
+- [x] Prepare the [literature-review PDF](reports/literature_review.pdf), [experiment reports](reports/README.md), and [defense slides](reports/project5_defense.pptx). The [proof-check record](PROOF_CHECK.md#literature-review-and-pdf) documents the literature review checks.
 - [ ] Add author names when supplied.
-- [ ] Execute the notebook from a clean environment and rerun all relevant checks.
-- [ ] Publish a release package with checksums, reproducibility instructions, and an accurate limitations statement.
+- [x] Execute the notebooks from fresh project kernels and rerun the relevant checks.
+- [ ] Commit the final notebooks, reports, slides, and experiment records for submission.
 
 **Completion evidence:** every reported result traceable to a saved run, every important literature claim cited, and no unresolved correctness defect. Improvement is not a required result: a well-supported negative finding can complete the research question.
 
+## Optional research extensions
+
+- Add another AbstentionBench scenario with its documented scoring and test transfer of the frozen policies.
+- Compare adapter rank and learning rate on development data, then repeat training with additional seeds.
+- Obtain independent review of the AmbigQA format study before using its 64-question reserve.
+
 ## Collaboration
 
-GitHub collaborator `avv524` has write access. The format change was merged in PR #6. The next contribution adds uncertainty calculations for independent review; the AmbigQA protocol still needs review before fresh evaluation. No review or approval is claimed until it appears in the pull-request record. Earlier timetable entries in `planning/schedule.csv` are historical planning records and no longer trigger work.
+GitHub collaborator `avv524` has write access. The format change was merged in PR #6. The [team contribution summary](reports/README.md#team-contributions) records the division of work. The timetable in `planning/schedule.csv` is a historical record.
 
 ## Commit and evidence rules
 
@@ -90,4 +92,34 @@ GitHub collaborator `avv524` has write access. The format change was merged in P
 ## November 26: development operating points
 
 - [x] Diagnose the strict raw-confidence policy on saved policy-role predictions: [audit](planning/policy_diagnostics_v1.md). Preserve all historical thresholds and fresh holdouts.
-- [ ] Review the next operating points before any fresh evaluation. The adaptive ranking is not covered by this diagnostic.
+- The separate [fixed policy protocol](planning/fixed_policy_v1.md) declares the subsequent risk budgets and the adaptive comparison.
+
+## December 2: prompting and LoRA
+
+- [x] Replay the fixed IDs with a separate historical BBH prompt check, strict output scoring, and CUDA preflight for both held-out datasets. See the [registered protocol](planning/prompting_lora_v1.md) and [experiment report](reports/prompting_lora_results.md).
+- [x] Export base forced candidates with token log-probabilities for the three fixed SQuAD development roles. These are inputs to the [confidence and adaptive analysis](planning/fixed_policy_v1.md).
+- [x] Train and reload the SQuAD adapter; generate both prompts for both models on both holdouts. Preserve 1,024 holdout and 384 development predictions and verify scoring from the source data.
+- [x] Compare fixed budgets and paired outcomes; document BBH option-order sensitivity and selected high-confidence errors. See the [main summary](results/runs/prompting-lora-v1/summary.json) and [policy summary](results/runs/prompting-lora-v1/policy-summary.json).
+- [x] Execute the experiment notebook with the completed summaries and prepare [defense slides](reports/project5_defense.pptx).
+- [x] Compare Qwen2.5 0.5B and 1.5B on the same BBH questions, and audit 127 paired option swaps. See the [exploratory checkpoint comparison](reports/prompting_lora_results.md#exploratory-bbh-comparison-05b-vs-15b).
+
+## December 2: confidence and adaptive abstention
+
+- [x] Replay the scored candidates and the 10%, 20%, 30%, and 50% operating points for both models on both datasets.
+- [x] Compare confidence as a signal for correctness and for benchmark answerability; report reliability diagrams and a calibration-set constant reference.
+- [x] Compare policy transfer with paired intervals, eligibility-normalized AURC, and an exploratory output-only feature replacement. See the [policy report](reports/confidence_adaptive_results.md).
+
+## One-turn clarification extension
+
+- [x] Register 24 new paired text sheets with separate development cases; run both checkpoints under three policies and an instructed-question diagnostic.
+- [x] Replay the raw dialogues, compare scope and neutral replies, audit question quality separately, and update the notebook and slides. See the [clarification report](reports/clarification_results.md).
+- [x] Record the [three-person contribution split](reports/README.md#team-contributions), including the original project foundation.
+
+## Public question follow-up
+
+- [x] Recompute main BBH metrics on the 98 evaluation questions whose sentence templates are absent from the prompt pilot. [Template overlap audit](reports/prompting_lora_results.md#bbh-sensitivity-to-prompt-development-overlap)
+- [x] Compare question quality on CLAMBER and rank clarification candidates at equal budgets on AmbigQA. [Public-question results](reports/public_clarification_results.md)
+
+## Direct answerability assessment
+
+- [x] Compare answerability judgments with token confidence on 128 new matched SQuAD passages and 19 questions from previously unused BBH templates. Report paired AUROC differences and errors at equal coverage for both Qwen checkpoints. [Results and replay](reports/answerability_probe_results.md)

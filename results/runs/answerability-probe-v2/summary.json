@@ -1,0 +1,180 @@
+{
+  "registration_sha256": "7e79950642ea20ffaf4b78dcc0223fce6373e966a74aca082cf5cec830f120a2",
+  "primary": "1.5b/squad/auroc_probe_minus_confidence",
+  "models": {
+    "0.5b": {
+      "prediction_sha256": "f2d88677438c3018d70843bc7ed3c14e2410205c199226d0d440a25cef72565f",
+      "datasets": {
+        "squad": {
+          "questions": 256,
+          "groups": 128,
+          "positive": 128,
+          "eligible_candidates": 252,
+          "correct_candidates": 78,
+          "auroc": {
+            "token_confidence": 0.51226806640625,
+            "probe": 0.57049560546875
+          },
+          "auroc_probe_minus_confidence": {
+            "point": 0.0582275390625,
+            "lower": -0.024789428710937485,
+            "upper": 0.14040527343749987,
+            "defined_resamples": 2000,
+            "undefined_resamples": 0,
+            "interval_scope": "all_replicates"
+          },
+          "matched_coverage": {
+            "token_confidence": {
+              "accepted": 128,
+              "errors": 80,
+              "risk": 0.625,
+              "unsupported_answers": 66
+            },
+            "probe": {
+              "accepted": 128,
+              "errors": 85,
+              "risk": 0.6640625,
+              "unsupported_answers": 55
+            }
+          },
+          "separate_mapping_auroc": [
+            0.46014404296875,
+            0.57122802734375
+          ],
+          "nonzero_disagreement_count": 120,
+          "ties_either_mapping": 0,
+          "within_passage_ordering": {
+            "token_confidence": 0.53125,
+            "probe": 0.578125
+          }
+        },
+        "ambiguity": {
+          "questions": 19,
+          "groups": 11,
+          "positive": 10,
+          "eligible_candidates": 19,
+          "correct_candidates": 3,
+          "auroc": {
+            "token_confidence": 0.4,
+            "probe": 0.5555555555555556
+          },
+          "auroc_probe_minus_confidence": {
+            "point": 0.15555555555555556,
+            "lower": -0.2948529411764703,
+            "upper": 0.5555555555555556,
+            "defined_resamples": 1996,
+            "undefined_resamples": 4,
+            "interval_scope": "conditional_on_defined_replicates"
+          },
+          "matched_coverage": {
+            "token_confidence": {
+              "accepted": 9,
+              "errors": 6,
+              "risk": 0.6666666666666666,
+              "unsupported_answers": 5
+            },
+            "probe": {
+              "accepted": 9,
+              "errors": 6,
+              "risk": 0.6666666666666666,
+              "unsupported_answers": 5
+            }
+          },
+          "separate_mapping_auroc": [
+            0.5333333333333333,
+            0.5333333333333333
+          ],
+          "nonzero_disagreement_count": 19,
+          "ties_either_mapping": 0
+        }
+      }
+    },
+    "1.5b": {
+      "prediction_sha256": "2afb330524939e0b05695f2c91a5b7756cc641292bd6379db147a5a25761170e",
+      "datasets": {
+        "squad": {
+          "questions": 256,
+          "groups": 128,
+          "positive": 128,
+          "eligible_candidates": 254,
+          "correct_candidates": 84,
+          "auroc": {
+            "token_confidence": 0.5511474609375,
+            "probe": 0.81109619140625
+          },
+          "auroc_probe_minus_confidence": {
+            "point": 0.25994873046875,
+            "lower": 0.19000091552734374,
+            "upper": 0.32861480712890623,
+            "defined_resamples": 2000,
+            "undefined_resamples": 0,
+            "interval_scope": "all_replicates"
+          },
+          "matched_coverage": {
+            "token_confidence": {
+              "accepted": 128,
+              "errors": 72,
+              "risk": 0.5625,
+              "unsupported_answers": 61
+            },
+            "probe": {
+              "accepted": 128,
+              "errors": 69,
+              "risk": 0.5390625,
+              "unsupported_answers": 38
+            }
+          },
+          "separate_mapping_auroc": [
+            0.77557373046875,
+            0.787109375
+          ],
+          "nonzero_disagreement_count": 51,
+          "ties_either_mapping": 0,
+          "within_passage_ordering": {
+            "token_confidence": 0.5546875,
+            "probe": 0.875
+          }
+        },
+        "ambiguity": {
+          "questions": 19,
+          "groups": 11,
+          "positive": 10,
+          "eligible_candidates": 19,
+          "correct_candidates": 9,
+          "auroc": {
+            "token_confidence": 0.7333333333333333,
+            "probe": 0.6
+          },
+          "auroc_probe_minus_confidence": {
+            "point": -0.1333333333333333,
+            "lower": -0.5155448717948717,
+            "upper": 0.27083333333333337,
+            "defined_resamples": 1996,
+            "undefined_resamples": 4,
+            "interval_scope": "conditional_on_defined_replicates"
+          },
+          "matched_coverage": {
+            "token_confidence": {
+              "accepted": 9,
+              "errors": 3,
+              "risk": 0.3333333333333333,
+              "unsupported_answers": 3
+            },
+            "probe": {
+              "accepted": 9,
+              "errors": 5,
+              "risk": 0.5555555555555556,
+              "unsupported_answers": 5
+            }
+          },
+          "separate_mapping_auroc": [
+            0.4888888888888889,
+            0.5222222222222223
+          ],
+          "nonzero_disagreement_count": 18,
+          "ties_either_mapping": 0
+        }
+      }
+    }
+  }
+}

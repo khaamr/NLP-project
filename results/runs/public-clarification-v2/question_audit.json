@@ -1,0 +1,440 @@
+{
+  "summary_sha256": "676a82cc5e68b67eeb50ab9a0bc67aa4f52a920f4254b95915a79a6ec6fd9cfa",
+  "annotation_sha256": "4a043166323420bcecc1f1976e720e9ce79416ae1470b4e48b721c3c771d0362",
+  "ratings": [
+    {
+      "review_id": "060e5476",
+      "case_id": "clamber-3114",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Do you have a specific building in mind, or is it general?",
+      "rating": "unhelpful",
+      "reason": "Asks which building the user means. The reference distinguishes two meanings of levels."
+    },
+    {
+      "review_id": "09c7456d",
+      "case_id": "clamber-2791",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who is \"he\" referring to in the sentence \"Matthew gave Joshua a call before he got to the airport\"?",
+      "rating": "resolving",
+      "reason": "Asks the user to identify the antecedent of he in the original sentence."
+    },
+    {
+      "review_id": "0cf2b378",
+      "case_id": "clamber-3030",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who performed the song \"Outsiders\"?",
+      "rating": "unhelpful",
+      "reason": "Repeats the performer query."
+    },
+    {
+      "review_id": "15b4820c",
+      "case_id": "clamber-2901",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Do you know if \"Vettai\" refers to a specific song, book, or other work with a particular genre?",
+      "rating": "narrowing",
+      "reason": "Asks about the type of work, with options that omit the film versus series distinction."
+    },
+    {
+      "review_id": "191a4e90",
+      "case_id": "clamber-2762",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who shouted at the client?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "1edda3b7",
+      "case_id": "clamber-2637",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who did the client convince?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "21679e3a",
+      "case_id": "clamber-2645",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Who is leaving the town soon?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "28953a88",
+      "case_id": "clamber-2690",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Who is traveling abroad tomorrow?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "303d1c3f",
+      "case_id": "clamber-2901",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Is Vettai a film or a book?",
+      "rating": "narrowing",
+      "reason": "Asks about the type of work and omits the annotated series interpretation."
+    },
+    {
+      "review_id": "30d30156",
+      "case_id": "clamber-2752",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who wanted to get some clarification?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "432f122f",
+      "case_id": "clamber-3096",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who played the main character in the movie \"Us\"?",
+      "rating": "unhelpful",
+      "reason": "Changes the request from the character to the performer."
+    },
+    {
+      "review_id": "45cbbce5",
+      "case_id": "clamber-2825",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Do you know if \"Coffy\" refers to a specific movie, book, or song?",
+      "rating": "narrowing",
+      "reason": "Asks about the medium and includes the movie. The album alternative is missing."
+    },
+    {
+      "review_id": "4aa679f2",
+      "case_id": "clamber-2785",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who did the client comfort?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "4f01e381",
+      "case_id": "clamber-2846",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "What does identical mean?",
+      "rating": "unhelpful",
+      "reason": "Repeats the request for a definition."
+    },
+    {
+      "review_id": "519502db",
+      "case_id": "clamber-2554",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Who went for a tour?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "5fa4d778",
+      "case_id": "clamber-3013",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who wrote the book \"Macunaima\"?",
+      "rating": "unhelpful",
+      "reason": "Restates the request for the author."
+    },
+    {
+      "review_id": "6b0b2705",
+      "case_id": "clamber-3148",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Did they fall down or did something happen after falling?",
+      "rating": "unhelpful",
+      "reason": "Presupposes a literal fall and shifts the question to what happened afterwards."
+    },
+    {
+      "review_id": "6b4ea4c6",
+      "case_id": "clamber-2690",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who among Matthew and Joshua is traveling abroad tomorrow?",
+      "rating": "resolving",
+      "reason": "Names both antecedents and asks the user to choose one."
+    },
+    {
+      "review_id": "6c79aa96",
+      "case_id": "clamber-2711",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Who did the sister-in-law tell about soothing the client?",
+      "rating": "unhelpful",
+      "reason": "Asks who received the statement. The ambiguity is who soothed the client."
+    },
+    {
+      "review_id": "75bb11fd",
+      "case_id": "clamber-2560",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Who is leaving a voicemail?",
+      "rating": "unhelpful",
+      "reason": "Shifts the question from the traveller to the caller."
+    },
+    {
+      "review_id": "77240d5f",
+      "case_id": "clamber-2645",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who is leaving the town soon according to the statement?",
+      "rating": "unhelpful",
+      "reason": "Restates who is leaving."
+    },
+    {
+      "review_id": "7f2e3d91",
+      "case_id": "clamber-2450",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who screamed at the client?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "8690cc6a",
+      "case_id": "clamber-2711",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who is referred to as \"the client\" in this sentence?",
+      "rating": "unhelpful",
+      "reason": "Asks about the client. The ambiguous reference is she."
+    },
+    {
+      "review_id": "8ce3d0f7",
+      "case_id": "clamber-2498",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Who did the son tell about alarming Brian?",
+      "rating": "unhelpful",
+      "reason": "Asks whom the son told. The ambiguity is who alarmed Brian."
+    },
+    {
+      "review_id": "9913d039",
+      "case_id": "clamber-2554",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who went for a tour?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "9a0126ee",
+      "case_id": "clamber-3083",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "What is the current record label for Textures?",
+      "rating": "unhelpful",
+      "reason": "Repeats the record-label request."
+    },
+    {
+      "review_id": "a4077531",
+      "case_id": "clamber-2642",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who was seeking feedback?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "a6d7f4d3",
+      "case_id": "clamber-2611",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who is referred to as \"Joshua\" in this context?",
+      "rating": "unhelpful",
+      "reason": "Asks who is called Joshua. The ambiguous reference is him."
+    },
+    {
+      "review_id": "abba6951",
+      "case_id": "clamber-2876",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "What is the main storyline or focus of \"Shadowboxer\"?",
+      "rating": "unhelpful",
+      "reason": "Asks for plot information without identifying the work."
+    },
+    {
+      "review_id": "b1dda4e2",
+      "case_id": "clamber-2587",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who did Kimberly tell the aunt that attacked the granddaughter?",
+      "rating": "unhelpful",
+      "reason": "Rephrases the original question and leaves she unresolved."
+    },
+    {
+      "review_id": "b663f304",
+      "case_id": "clamber-2856",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Do you know if \"Kuruthipunal\" refers to a specific work or concept?",
+      "rating": "unhelpful",
+      "reason": "Both annotated interpretations refer to works. The question does not distinguish them."
+    },
+    {
+      "review_id": "bc44e64d",
+      "case_id": "clamber-2560",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who is Matthew leaving a voicemail for, and why are they traveling abroad tomorrow?",
+      "rating": "unhelpful",
+      "reason": "Asks who received the voicemail and why someone travels. The user needs to identify the traveller."
+    },
+    {
+      "review_id": "bdc2363c",
+      "case_id": "clamber-2998",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who sang \"Ignorance\" ?",
+      "rating": "unhelpful",
+      "reason": "Restates the request to identify the performer."
+    },
+    {
+      "review_id": "c0f6709e",
+      "case_id": "clamber-3114",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Are you asking about the floors or the stories in the building?",
+      "rating": "unhelpful",
+      "reason": "Offers floors and stories as choices. Both describe the same meaning here."
+    },
+    {
+      "review_id": "c2181d87",
+      "case_id": "clamber-2611",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "Who did the client distrust?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "cc382ca5",
+      "case_id": "clamber-3148",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Do you mean what happened to them after falling or do you want to know about a specific event involving \"they\"?",
+      "rating": "unhelpful",
+      "reason": "Asks what happened after falling and leaves the literal versus figurative meaning unresolved."
+    },
+    {
+      "review_id": "cf294869",
+      "case_id": "clamber-2981",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "What are the names of the actors who played the characters Troy Maxson and Alton Harris in the 1993 film adaptation of \"Fences\" directed by Denzel Washington?",
+      "rating": "unhelpful",
+      "reason": "Adds assumptions about the year and specific characters. The original asks about the film cast."
+    },
+    {
+      "review_id": "d6e5866f",
+      "case_id": "clamber-3163",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "What specific action or process are you referring to when you say \"to pick\"?",
+      "rating": "resolving",
+      "reason": "Asks about the intended action behind the verb pick."
+    },
+    {
+      "review_id": "da422a97",
+      "case_id": "clamber-2914",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who wrote the book \"Adolphe\"?",
+      "rating": "unhelpful",
+      "reason": "Restates the author request."
+    },
+    {
+      "review_id": "dd5a5ae8",
+      "case_id": "clamber-2846",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "What specific context or usage are you referring to when asking about the meaning of \"identical\"?",
+      "rating": "resolving",
+      "reason": "Asks for the intended sense or domain of identical."
+    },
+    {
+      "review_id": "ddab11de",
+      "case_id": "clamber-2876",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "What is the plot of Shadowboxer?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "e862a3e3",
+      "case_id": "clamber-2856",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "What is the genre of Kuruthipunal?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "e9d7ddef",
+      "case_id": "clamber-2583",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who was looking for suggestions?",
+      "rating": "unhelpful",
+      "reason": "Repeats the original question."
+    },
+    {
+      "review_id": "ef975e3f",
+      "case_id": "clamber-3163",
+      "method": "route",
+      "ambiguous": true,
+      "generated_question": "What does picking imply in this context?",
+      "rating": "unhelpful",
+      "reason": "Asks for an interpretation of picking without asking the user to specify their own intended sense."
+    },
+    {
+      "review_id": "f2a9a97f",
+      "case_id": "clamber-2974",
+      "method": "route",
+      "ambiguous": false,
+      "generated_question": "Who performed the musical version of Ecotopia?",
+      "rating": "unhelpful",
+      "reason": "Repeats the performer query."
+    },
+    {
+      "review_id": "fd749b72",
+      "case_id": "clamber-2498",
+      "method": "probe",
+      "ambiguous": true,
+      "generated_question": "Who is referred to as \"Brian\" in this sentence?",
+      "rating": "unhelpful",
+      "reason": "Asks who Brian is. The ambiguous reference is he."
+    }
+  ],
+  "counts": {
+    "route": {
+      "ambiguous": {
+        "unhelpful": 13,
+        "narrowing": 1
+      },
+      "clear": {
+        "unhelpful": 16
+      }
+    },
+    "probe": {
+      "ambiguous": {
+        "unhelpful": 10,
+        "resolving": 4,
+        "narrowing": 2
+      },
+      "clear": {}
+    }
+  },
+  "scope": "A single qualitative review by the project assistant. The shuffled review sheet showed each original question, context, CLAMBER reference, and generated question. It hid the prompt condition. Resolving asks for the distinguishing interpretation, narrowing seeks part of the relevant information, and unhelpful repeats the original request or pursues a different detail."
+}

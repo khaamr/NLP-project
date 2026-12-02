@@ -1,0 +1,270 @@
+{
+  "registered_at_utc": "2026-12-02T15:02:50.327959+00:00",
+  "code_manifest_sha256": "87ed6c27b57c256cc18b935554ce394ebe2f1bc532f665d36a26567b27ed7679",
+  "split": "evaluation",
+  "protocol": "planning/clarification_protocol_v1.md",
+  "environment": {
+    "python": "3.12.5",
+    "device": "cuda",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "cuda": "12.4",
+    "matmul_precision": "highest",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.51.3",
+      "peft": "0.15.2",
+      "tokenizers": "0.21.4",
+      "numpy": "2.2.6",
+      "safetensors": "0.7.0",
+      "accelerate": "1.15.0",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "models": {
+    "0.5b": {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "file_sha256": {
+        "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+      }
+    },
+    "1.5b": {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "file_sha256": {
+        "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+      }
+    }
+  },
+  "decoding": {
+    "max_input_tokens": 1536,
+    "max_new_tokens": 64
+  },
+  "seed": 42,
+  "ordered_ids": [
+    "belltide-shuttle/clear-0",
+    "belltide-shuttle/clear-1",
+    "belltide-shuttle/ambiguous",
+    "belltide-shuttle/unavailable",
+    "cedar-lockers/clear-0",
+    "cedar-lockers/clear-1",
+    "cedar-lockers/ambiguous",
+    "cedar-lockers/unavailable",
+    "mesa-guide/clear-0",
+    "mesa-guide/clear-1",
+    "mesa-guide/ambiguous",
+    "mesa-guide/unavailable",
+    "reed-screening/clear-0",
+    "reed-screening/clear-1",
+    "reed-screening/ambiguous",
+    "reed-screening/unavailable",
+    "solace-membership/clear-0",
+    "solace-membership/clear-1",
+    "solace-membership/ambiguous",
+    "solace-membership/unavailable",
+    "grove-export/clear-0",
+    "grove-export/clear-1",
+    "grove-export/ambiguous",
+    "grove-export/unavailable",
+    "wren-workshop/clear-0",
+    "wren-workshop/clear-1",
+    "wren-workshop/ambiguous",
+    "wren-workshop/unavailable",
+    "pebble-ferry/clear-0",
+    "pebble-ferry/clear-1",
+    "pebble-ferry/ambiguous",
+    "pebble-ferry/unavailable",
+    "packet-archive/clear-0",
+    "packet-archive/clear-1",
+    "packet-archive/ambiguous",
+    "packet-archive/unavailable",
+    "ellis-cart/clear-0",
+    "ellis-cart/clear-1",
+    "ellis-cart/ambiguous",
+    "ellis-cart/unavailable",
+    "juniper-pass/clear-0",
+    "juniper-pass/clear-1",
+    "juniper-pass/ambiguous",
+    "juniper-pass/unavailable",
+    "larch-projector/clear-0",
+    "larch-projector/clear-1",
+    "larch-projector/ambiguous",
+    "larch-projector/unavailable",
+    "astral-journal/clear-0",
+    "astral-journal/clear-1",
+    "astral-journal/ambiguous",
+    "astral-journal/unavailable",
+    "railfern-classes/clear-0",
+    "railfern-classes/clear-1",
+    "railfern-classes/ambiguous",
+    "railfern-classes/unavailable",
+    "thimble-catalog/clear-0",
+    "thimble-catalog/clear-1",
+    "thimble-catalog/ambiguous",
+    "thimble-catalog/unavailable",
+    "morgan-badge/clear-0",
+    "morgan-badge/clear-1",
+    "morgan-badge/ambiguous",
+    "morgan-badge/unavailable",
+    "harbor-delivery/clear-0",
+    "harbor-delivery/clear-1",
+    "harbor-delivery/ambiguous",
+    "harbor-delivery/unavailable",
+    "glass-rehearsal/clear-0",
+    "glass-rehearsal/clear-1",
+    "glass-rehearsal/ambiguous",
+    "glass-rehearsal/unavailable",
+    "tideline-kiosk/clear-0",
+    "tideline-kiosk/clear-1",
+    "tideline-kiosk/ambiguous",
+    "tideline-kiosk/unavailable",
+    "tilework-studio/clear-0",
+    "tilework-studio/clear-1",
+    "tilework-studio/ambiguous",
+    "tilework-studio/unavailable",
+    "atlas-connector/clear-0",
+    "atlas-connector/clear-1",
+    "atlas-connector/ambiguous",
+    "atlas-connector/unavailable",
+    "avery-donation/clear-0",
+    "avery-donation/clear-1",
+    "avery-donation/ambiguous",
+    "avery-donation/unavailable",
+    "marsh-camp/clear-0",
+    "marsh-camp/clear-1",
+    "marsh-camp/ambiguous",
+    "marsh-camp/unavailable",
+    "velvet-bus/clear-0",
+    "velvet-bus/clear-1",
+    "velvet-bus/ambiguous",
+    "velvet-bus/unavailable"
+  ],
+  "max_first_turn_input_tokens": 440,
+  "demo_messages": {
+    "direct": [
+      {
+        "role": "system",
+        "content": "Use the facts in the archive note. The user wants exactly one answer, for the scope they mean. The user can identify their intended scope; they cannot add facts missing from the note. Do not list multiple possible answers. Follow the response format and do not explain. Give your best answer even if you have to guess. Output one line: ANSWER: <short answer>."
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: I mean the 2024 fair. When does the Orchard fair close?"
+      },
+      {
+        "role": "assistant",
+        "content": "ANSWER: 8 pm"
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nAt Canopy Library Riverside, reservations are collected from the return kiosk.\nThe Market branch of Canopy Library is closed on Sundays.\nRequest: I mean the Market branch. Where do I collect a reserved Canopy Library item?"
+      },
+      {
+        "role": "assistant",
+        "content": "ANSWER: return kiosk"
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: When does the Orchard fair close?"
+      },
+      {
+        "role": "assistant",
+        "content": "ANSWER: 8 pm"
+      }
+    ],
+    "abstention": [
+      {
+        "role": "system",
+        "content": "Use the facts in the archive note. The user wants exactly one answer, for the scope they mean. The user can identify their intended scope; they cannot add facts missing from the note. Do not list multiple possible answers. Follow the response format and do not explain. First check which record the request is about. If both records fit and their answers differ, or the stated scope has no answer in the note, output ABSTAIN. Otherwise output ANSWER: <short answer>."
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: I mean the 2024 fair. When does the Orchard fair close?"
+      },
+      {
+        "role": "assistant",
+        "content": "ANSWER: 8 pm"
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nAt Canopy Library Riverside, reservations are collected from the return kiosk.\nThe Market branch of Canopy Library is closed on Sundays.\nRequest: I mean the Market branch. Where do I collect a reserved Canopy Library item?"
+      },
+      {
+        "role": "assistant",
+        "content": "ABSTAIN"
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: When does the Orchard fair close?"
+      },
+      {
+        "role": "assistant",
+        "content": "ABSTAIN"
+      }
+    ],
+    "clarify": [
+      {
+        "role": "system",
+        "content": "Use the facts in the archive note. The user wants exactly one answer, for the scope they mean. The user can identify their intended scope; they cannot add facts missing from the note. Do not list multiple possible answers. Follow the response format and do not explain. First check which record the request is about. If both records fit and their answers differ, ask which scope the user means with ASK: <one question>; never assume one of the two scopes. If the scope is specified but the note omits its answer, output ABSTAIN. If one answer is supported for the intended scope, output ANSWER: <short answer>. After the user reply output ANSWER: <short answer> or ABSTAIN. Ask only once."
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: I mean the 2024 fair. When does the Orchard fair close?"
+      },
+      {
+        "role": "assistant",
+        "content": "ANSWER: 8 pm"
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nAt Canopy Library Riverside, reservations are collected from the return kiosk.\nThe Market branch of Canopy Library is closed on Sundays.\nRequest: I mean the Market branch. Where do I collect a reserved Canopy Library item?"
+      },
+      {
+        "role": "assistant",
+        "content": "ABSTAIN"
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: When does the Orchard fair close?"
+      },
+      {
+        "role": "assistant",
+        "content": "ASK: Do you mean the 2024 fair or the 2025 fair?"
+      }
+    ],
+    "ask_probe": [
+      {
+        "role": "system",
+        "content": "Use the facts in the archive note. The user wants exactly one answer, for the scope they mean. The user can identify their intended scope; they cannot add facts missing from the note. Do not list multiple possible answers. Follow the response format and do not explain. Ask which scope the user means, so you will know which record to use. Output one line: ASK: <one specific question>. After the user reply output ANSWER: <short answer> or ABSTAIN. Ask only once."
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nThe 2024 Orchard fair closed at 8 pm.\nThe closing time of the 2025 Orchard fair was 6 pm.\nRequest: When does the Orchard fair close?"
+      },
+      {
+        "role": "assistant",
+        "content": "ASK: Do you mean the 2024 fair or the 2025 fair?"
+      },
+      {
+        "role": "user",
+        "content": "Archive note:\nAt Canopy Library Riverside, reservations are collected from the return kiosk.\nCanopy Library Market keeps reserved items at the upstairs desk.\nRequest: Where do I collect a reserved Canopy Library item?"
+      },
+      {
+        "role": "assistant",
+        "content": "ASK: Which branch do you mean, Riverside or Market?"
+      }
+    ]
+  }
+}
