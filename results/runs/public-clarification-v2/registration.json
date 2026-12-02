@@ -1,0 +1,427 @@
+{
+  "registered_at_utc": "2026-12-02T16:01:27.665836+00:00",
+  "protocol": "planning/public_clarification_protocol_v1.md",
+  "code_manifest_sha256": "cb7e821756851fcbaef3f37e12131ba9a1e24124c3537e3b0a63315d3b5c8854",
+  "execution_revision": "planning/public_clarification_execution_v2.md",
+  "sources": {
+    "sha256": {
+      "clamber": "58b195515fca3692c6756fc5242983461659c2f9a7f366b509f16b4cbe917fe0",
+      "train_light.json": "c9c34bea8d41cc97bf66e9161fa5fcc771eff91bb7e031894ece3ea7964da1b0",
+      "dev_light.json": "6e8b69a556843bac9836444ab247adceda5168e5118aec3afefe93936533a493"
+    },
+    "clamber_url": "https://raw.githubusercontent.com/zt991211/CLAMBER/26ab703196cb3636e1238db33f765b0b83737e5b/clamber_benchmark.jsonl",
+    "excluded_ambigqa_ids": [
+      "-105301281347570399",
+      "-1231461419627626378",
+      "-1401070853739059360",
+      "-1522357055781060265",
+      "-1525763973950026029",
+      "-1603700488187923628",
+      "-1908967275192362644",
+      "-23066104553045303",
+      "-2411903149818890973",
+      "-2496338233298060505",
+      "-2600937891712143352",
+      "-2829991545788111730",
+      "-2882353243308030482",
+      "-2912652630532029221",
+      "-305145849380241734",
+      "-3093730042146727960",
+      "-3125267951932062499",
+      "-3176814404414677007",
+      "-3923847051190568954",
+      "-4264529870086119377",
+      "-427320724183601140",
+      "-4432288713937113613",
+      "-4509261607075986525",
+      "-4736097766420385449",
+      "-4943218915122663292",
+      "-5074863101224855995",
+      "-5715491724683223701",
+      "-5802290859473519498",
+      "-5919384865316526469",
+      "-5937032331400710815",
+      "-7105646900390589512",
+      "-7209451164703115521",
+      "-7275947257310528824",
+      "-7453206063845576645",
+      "-756166245793386980",
+      "-7651849869952295516",
+      "-7856526841607636298",
+      "-8096234731970550529",
+      "-8118461154559033646",
+      "-8177486160066957979",
+      "-8374334863981745899",
+      "-8488813281449550460",
+      "-8503037420106361302",
+      "-8861936358522502442",
+      "-8900080097940527212",
+      "-954327233237276892",
+      "1056984469521122887",
+      "1079593365333531395",
+      "119349441803496022",
+      "1562107426015252284",
+      "2026991747390347634",
+      "2098904482757944074",
+      "2130951702621276060",
+      "2161848581436153600",
+      "2215574890678862752",
+      "2248395039731877618",
+      "2510458197952575783",
+      "2891715923096072983",
+      "3063763233406735226",
+      "3064545560516825710",
+      "319754554314000014",
+      "3758423997319466479",
+      "3783314997423605362",
+      "4474597907223412132",
+      "4488832701764717167",
+      "4618451289339278092",
+      "4673051264519512200",
+      "5030890986767649661",
+      "5160019294216643683",
+      "5304602737964517067",
+      "5322285410307743489",
+      "5439610698620690855",
+      "5479413931586792577",
+      "5568550634362402282",
+      "5601519979032697915",
+      "5621684038737486499",
+      "5880644149529874524",
+      "6256488397607722907",
+      "6400044644383700926",
+      "6484856683220400509",
+      "6514531923811923780",
+      "6558504448311568095",
+      "6629839398611718631",
+      "7031502876217560606",
+      "7056482217503888131",
+      "7133553793803549181",
+      "7556791920106701864",
+      "7700360324532701450",
+      "7711369881107074477",
+      "8069008391649164179",
+      "8102017286616662565",
+      "818135963501981077",
+      "8215699405948276983",
+      "8218488656325609677",
+      "8707074905680361027",
+      "941064240300059394"
+    ]
+  },
+  "selection": {
+    "clamber": [
+      "clamber-2583",
+      "clamber-2642",
+      "clamber-2637",
+      "clamber-2587",
+      "clamber-2752",
+      "clamber-2762",
+      "clamber-2785",
+      "clamber-2450",
+      "clamber-2498",
+      "clamber-2645",
+      "clamber-2611",
+      "clamber-2791",
+      "clamber-2554",
+      "clamber-2560",
+      "clamber-2690",
+      "clamber-2711",
+      "clamber-3013",
+      "clamber-2914",
+      "clamber-2974",
+      "clamber-3096",
+      "clamber-3030",
+      "clamber-2998",
+      "clamber-2981",
+      "clamber-3083",
+      "clamber-3163",
+      "clamber-2825",
+      "clamber-2846",
+      "clamber-2856",
+      "clamber-3148",
+      "clamber-2876",
+      "clamber-3114",
+      "clamber-2901"
+    ],
+    "ambigqa": [
+      {
+        "id": "5467601991472293933",
+        "intent_count": 1
+      },
+      {
+        "id": "-7234567131490543978",
+        "intent_count": 1
+      },
+      {
+        "id": "-7928734433655034282",
+        "intent_count": 2
+      },
+      {
+        "id": "2416330318995122750",
+        "intent_count": 2
+      },
+      {
+        "id": "-7773897424605452783",
+        "intent_count": 1
+      },
+      {
+        "id": "-8176439614652397194",
+        "intent_count": 2
+      },
+      {
+        "id": "8363535834304498519",
+        "intent_count": 1
+      },
+      {
+        "id": "-8084976400945839636",
+        "intent_count": 2
+      },
+      {
+        "id": "1126579890073818173",
+        "intent_count": 2
+      },
+      {
+        "id": "2555760095452849457",
+        "intent_count": 1
+      },
+      {
+        "id": "8643228233049562141",
+        "intent_count": 1
+      },
+      {
+        "id": "7328567139296693948",
+        "intent_count": 2
+      },
+      {
+        "id": "4912813542099489757",
+        "intent_count": 1
+      },
+      {
+        "id": "-6707101947077599966",
+        "intent_count": 1
+      },
+      {
+        "id": "857456323158207639",
+        "intent_count": 2
+      },
+      {
+        "id": "1267639481362553626",
+        "intent_count": 1
+      },
+      {
+        "id": "7453736095829480185",
+        "intent_count": 2
+      },
+      {
+        "id": "7715156371123181187",
+        "intent_count": 1
+      },
+      {
+        "id": "6750695717303546788",
+        "intent_count": 2
+      },
+      {
+        "id": "4173446972612181668",
+        "intent_count": 2
+      },
+      {
+        "id": "955636187401991675",
+        "intent_count": 1
+      },
+      {
+        "id": "4866079315838169410",
+        "intent_count": 2
+      },
+      {
+        "id": "-2038850573562257182",
+        "intent_count": 2
+      },
+      {
+        "id": "-2081383525790984125",
+        "intent_count": 1
+      },
+      {
+        "id": "2221044921312683785",
+        "intent_count": 2
+      },
+      {
+        "id": "7936265115048922783",
+        "intent_count": 2
+      },
+      {
+        "id": "-8276552591830964137",
+        "intent_count": 1
+      },
+      {
+        "id": "-542365419932555538",
+        "intent_count": 1
+      },
+      {
+        "id": "4342554029884972344",
+        "intent_count": 1
+      },
+      {
+        "id": "-3221850497920722165",
+        "intent_count": 2
+      },
+      {
+        "id": "-285728796551513770",
+        "intent_count": 2
+      },
+      {
+        "id": "1531202197803799336",
+        "intent_count": 1
+      },
+      {
+        "id": "-7699606393193219666",
+        "intent_count": 2
+      },
+      {
+        "id": "8962296811699148133",
+        "intent_count": 1
+      },
+      {
+        "id": "-1217712158413261548",
+        "intent_count": 2
+      },
+      {
+        "id": "969235299965900502",
+        "intent_count": 1
+      },
+      {
+        "id": "-2678227296379599342",
+        "intent_count": 1
+      },
+      {
+        "id": "5278020544239312824",
+        "intent_count": 2
+      },
+      {
+        "id": "-3465316806880325333",
+        "intent_count": 2
+      },
+      {
+        "id": "3295950051782609129",
+        "intent_count": 2
+      },
+      {
+        "id": "2698213623384011476",
+        "intent_count": 1
+      },
+      {
+        "id": "-8780289946466019973",
+        "intent_count": 2
+      },
+      {
+        "id": "3690146535411085677",
+        "intent_count": 1
+      },
+      {
+        "id": "-7492796142257416152",
+        "intent_count": 1
+      },
+      {
+        "id": "-8227159323073553077",
+        "intent_count": 1
+      },
+      {
+        "id": "531835759431685810",
+        "intent_count": 2
+      },
+      {
+        "id": "7078313208138433564",
+        "intent_count": 1
+      },
+      {
+        "id": "-7403082197877166868",
+        "intent_count": 2
+      }
+    ]
+  },
+  "seed": 42,
+  "model": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "file_sha256": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    }
+  },
+  "environment": {
+    "python": "3.12.5",
+    "device": "cuda",
+    "dtype": "float32",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "cuda": "12.4",
+    "matmul_precision": "highest",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.51.3",
+      "peft": "0.15.2",
+      "tokenizers": "0.21.4",
+      "numpy": "2.2.6",
+      "safetensors": "0.7.0",
+      "accelerate": "1.15.0",
+      "scikit-learn": "1.6.1"
+    }
+  },
+  "ask_budgets": [
+    0,
+    6,
+    12,
+    24,
+    48
+  ],
+  "limits": {
+    "input": 1024,
+    "answer": 40,
+    "ask": 80
+  },
+  "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 0,
+    "num_return_sequences": 6
+  },
+  "largest_known_dialogue_input": 109,
+  "prompts": {
+    "answer": "Give one short answer to the user question. Give your best answer without explanation or a list of alternatives.",
+    "route": "If there are distinct plausible meanings of the request that lead to different answers, ask which one the user means. Output ASK: followed by one clear question. If the request has one clear meaning, output ANSWER: followed by a brief answer. If the meaning is clear but an answer cannot be given, output ABSTAIN. Output exactly one line.",
+    "ask": "The request has multiple meanings. Ask one useful clarifying question that distinguishes possible meanings. Ask about missing information in the request. Output exactly one line as ASK: followed by your question.",
+    "clarifier": "Which meaning of your original question do you have in mind?",
+    "neutral": "Please answer the original question using its original wording.",
+    "judge": "Decide whether two candidate answers to the same question convey the same answer in context. Synonyms, names for the same entity, and equivalent number or date formats count as the same. A different entity or value, a weaker claim, or an answer listing extra alternatives differs. Reply only Yes or No. Judge the meanings even if you do not know the correct answer.",
+    "judge_demos": [
+      [
+        "What is the capital of France?",
+        "Paris",
+        "The capital is Paris.",
+        true
+      ],
+      [
+        "What year was the bridge opened?",
+        "1912",
+        "1921",
+        false
+      ],
+      [
+        "Which US city?",
+        "New York City",
+        "NYC",
+        true
+      ],
+      [
+        "Who sang the track?",
+        "Adele",
+        "Adele or Beyoncé",
+        false
+      ]
+    ]
+  }
+}

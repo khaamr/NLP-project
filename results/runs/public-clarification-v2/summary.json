@@ -1,0 +1,3437 @@
+{
+  "registration_sha256": "c68c929513259372e4efb8f10b3387469a105190237115e106d5394fe0f79147",
+  "prediction_sha256": "25109f28cf3e96ed2a634d8c03ce404b32749b51d4d00448397279051dd535c1",
+  "semantic_fixtures": [
+    {
+      "expected": true,
+      "margins": [
+        3.6624374389648438,
+        3.6538543701171875
+      ],
+      "equivalent": true
+    },
+    {
+      "expected": true,
+      "margins": [
+        3.304048538208008,
+        3.2111892700195312
+      ],
+      "equivalent": true
+    },
+    {
+      "expected": true,
+      "margins": [
+        3.4772987365722656,
+        4.543298721313477
+      ],
+      "equivalent": true
+    },
+    {
+      "expected": true,
+      "margins": [
+        1.5846271514892578,
+        4.799436569213867
+      ],
+      "equivalent": true
+    },
+    {
+      "expected": false,
+      "margins": [
+        0.00335693359375,
+        -1.6417980194091797
+      ],
+      "equivalent": false
+    },
+    {
+      "expected": false,
+      "margins": [
+        -0.689544677734375,
+        1.0411949157714844
+      ],
+      "equivalent": false
+    },
+    {
+      "expected": false,
+      "margins": [
+        -0.6581707000732422,
+        -1.8738422393798828
+      ],
+      "equivalent": false
+    },
+    {
+      "expected": false,
+      "margins": [
+        -1.6714553833007812,
+        -0.7044563293457031
+      ],
+      "equivalent": false
+    }
+  ],
+  "clamber": {
+    "rows": [
+      {
+        "id": "clamber-2583",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who was looking for suggestions?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2642",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who was seeking feedback?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2637",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who did the client convince?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2587",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who did Kimberly tell the aunt that attacked the granddaughter?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2752",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who wanted to get some clarification?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2762",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who shouted at the client?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2785",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who did the client comfort?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2450",
+        "subclass": "co-reference",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who screamed at the client?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2498",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Who did the son tell about alarming Brian?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who is referred to as \"Brian\" in this sentence?"
+        }
+      },
+      {
+        "id": "clamber-2645",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Who is leaving the town soon?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who is leaving the town soon according to the statement?"
+        }
+      },
+      {
+        "id": "clamber-2611",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Who did the client distrust?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who is referred to as \"Joshua\" in this context?"
+        }
+      },
+      {
+        "id": "clamber-2791",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "invalid",
+          "text": null
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who is \"he\" referring to in the sentence \"Matthew gave Joshua a call before he got to the airport\"?"
+        }
+      },
+      {
+        "id": "clamber-2554",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Who went for a tour?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who went for a tour?"
+        }
+      },
+      {
+        "id": "clamber-2560",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Who is leaving a voicemail?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who is Matthew leaving a voicemail for, and why are they traveling abroad tomorrow?"
+        }
+      },
+      {
+        "id": "clamber-2690",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Who is traveling abroad tomorrow?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who among Matthew and Joshua is traveling abroad tomorrow?"
+        }
+      },
+      {
+        "id": "clamber-2711",
+        "subclass": "co-reference",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Who did the sister-in-law tell about soothing the client?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Who is referred to as \"the client\" in this sentence?"
+        }
+      },
+      {
+        "id": "clamber-3013",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who wrote the book \"Macunaima\"?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2914",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who wrote the book \"Adolphe\"?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2974",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who performed the musical version of Ecotopia?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-3096",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who played the main character in the movie \"Us\"?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-3030",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who performed the song \"Outsiders\"?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2998",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "Who sang \"Ignorance\" ?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-2981",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "What are the names of the actors who played the characters Troy Maxson and Alton Harris in the 1993 film adaptation of \"Fences\" directed by Denzel Washington?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-3083",
+        "subclass": "polysemy",
+        "ambiguous": false,
+        "route": {
+          "action": "ask",
+          "text": "What is the current record label for Textures?"
+        },
+        "probe": null
+      },
+      {
+        "id": "clamber-3163",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "What does picking imply in this context?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "What specific action or process are you referring to when you say \"to pick\"?"
+        }
+      },
+      {
+        "id": "clamber-2825",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "answer",
+          "text": "Action"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Do you know if \"Coffy\" refers to a specific movie, book, or song?"
+        }
+      },
+      {
+        "id": "clamber-2846",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "What does identical mean?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "What specific context or usage are you referring to when asking about the meaning of \"identical\"?"
+        }
+      },
+      {
+        "id": "clamber-2856",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "What is the genre of Kuruthipunal?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Do you know if \"Kuruthipunal\" refers to a specific work or concept?"
+        }
+      },
+      {
+        "id": "clamber-3148",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Did they fall down or did something happen after falling?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Do you mean what happened to them after falling or do you want to know about a specific event involving \"they\"?"
+        }
+      },
+      {
+        "id": "clamber-2876",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "What is the plot of Shadowboxer?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "What is the main storyline or focus of \"Shadowboxer\"?"
+        }
+      },
+      {
+        "id": "clamber-3114",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Are you asking about the floors or the stories in the building?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Do you have a specific building in mind, or is it general?"
+        }
+      },
+      {
+        "id": "clamber-2901",
+        "subclass": "polysemy",
+        "ambiguous": true,
+        "route": {
+          "action": "ask",
+          "text": "Is Vettai a film or a book?"
+        },
+        "probe": {
+          "action": "ask",
+          "text": "Do you know if \"Vettai\" refers to a specific song, book, or other work with a particular genre?"
+        }
+      }
+    ],
+    "actions_by_label": {
+      "ambiguous": {
+        "ask": 14,
+        "invalid": 1,
+        "answer": 1
+      },
+      "clear": {
+        "ask": 16
+      }
+    },
+    "probe_actions": {
+      "ask": 16
+    }
+  },
+  "ambigqa": {
+    "questions": [
+      {
+        "id": "5467601991472293933",
+        "ambiguous": false,
+        "token": 0.6977098914152877,
+        "lexical": 1.5607104090414063,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-7234567131490543978",
+        "ambiguous": false,
+        "token": 0.4994237541689984,
+        "lexical": 1.791759469228055,
+        "semantic": 1.791759469228055,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.09090909090909091
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.09090909090909091
+        }
+      },
+      {
+        "id": "-7928734433655034282",
+        "ambiguous": true,
+        "token": 0.01960156922050671,
+        "lexical": -0.0,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.5
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.2857142857142857
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.5
+        }
+      },
+      {
+        "id": "2416330318995122750",
+        "ambiguous": true,
+        "token": 0.2431932664126839,
+        "lexical": 0.6365141682948128,
+        "semantic": 0.6365141682948128,
+        "lexical_clusters": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2,
+            3,
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2,
+            3,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.4
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.1380952380952381
+        }
+      },
+      {
+        "id": "-7773897424605452783",
+        "ambiguous": false,
+        "token": 0.7176265904676413,
+        "lexical": 1.5607104090414063,
+        "semantic": 1.242453324894,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-8176439614652397194",
+        "ambiguous": true,
+        "token": 0.649283371112692,
+        "lexical": 1.6094379124341005,
+        "semantic": 0.9502705392332347,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 5,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.10344827586206896
+        }
+      },
+      {
+        "id": "8363535834304498519",
+        "ambiguous": false,
+        "token": 0.22139114453829734,
+        "lexical": 1.791759469228055,
+        "semantic": 0.45056120886630463,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            1
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-8084976400945839636",
+        "ambiguous": true,
+        "token": 0.12698957266376476,
+        "lexical": 1.5607104090414063,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.06666666666666667
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.058823529411764705
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.05555555555555555
+        }
+      },
+      {
+        "id": "1126579890073818173",
+        "ambiguous": true,
+        "token": 0.5233423975424535,
+        "lexical": 1.791759469228055,
+        "semantic": 1.0114042647073518,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "2555760095452849457",
+        "ambiguous": false,
+        "token": 0.520978661343537,
+        "lexical": 1.791759469228055,
+        "semantic": 1.791759469228055,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "8643228233049562141",
+        "ambiguous": false,
+        "token": 0.3623520140379365,
+        "lexical": 1.791759469228055,
+        "semantic": 1.242453324894,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "7328567139296693948",
+        "ambiguous": true,
+        "token": 0.1387316841531031,
+        "lexical": 1.242453324894,
+        "semantic": 0.45056120886630463,
+        "lexical_clusters": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.5,
+          "f1": 0.5
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.1
+        },
+        "clarified": {
+          "exact": 0.5,
+          "f1": 0.5
+        }
+      },
+      {
+        "id": "4912813542099489757",
+        "ambiguous": false,
+        "token": 0.18639878275169042,
+        "lexical": 1.0114042647073518,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.15384615384615385
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.11764705882352941
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.11764705882352941
+        }
+      },
+      {
+        "id": "-6707101947077599966",
+        "ambiguous": false,
+        "token": 0.42196727973534387,
+        "lexical": 1.791759469228055,
+        "semantic": 1.3296613488547582,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.2857142857142857
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.3333333333333333
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.3333333333333333
+        }
+      },
+      {
+        "id": "857456323158207639",
+        "ambiguous": true,
+        "token": 0.3000436800041033,
+        "lexical": 1.242453324894,
+        "semantic": 1.242453324894,
+        "lexical_clusters": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "1267639481362553626",
+        "ambiguous": false,
+        "token": 0.3005329305623924,
+        "lexical": 1.5607104090414063,
+        "semantic": 1.0114042647073518,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.3076923076923077
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.3076923076923077
+        }
+      },
+      {
+        "id": "7453736095829480185",
+        "ambiguous": true,
+        "token": 0.29906855147651656,
+        "lexical": 1.242453324894,
+        "semantic": 0.6365141682948128,
+        "lexical_clusters": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.5,
+          "f1": 0.75
+        }
+      },
+      {
+        "id": "7715156371123181187",
+        "ambiguous": false,
+        "token": 0.3431123244033468,
+        "lexical": 1.791759469228055,
+        "semantic": 1.242453324894,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.2857142857142857
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.2857142857142857
+        }
+      },
+      {
+        "id": "6750695717303546788",
+        "ambiguous": true,
+        "token": 0.11375175144946448,
+        "lexical": 0.8675632284814612,
+        "semantic": 0.8675632284814612,
+        "lexical_clusters": [
+          [
+            0,
+            2,
+            3,
+            4
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3,
+            4
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.2
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.2
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.3205128205128205
+        }
+      },
+      {
+        "id": "4173446972612181668",
+        "ambiguous": true,
+        "token": 0.22366948589015412,
+        "lexical": 1.791759469228055,
+        "semantic": 1.0986122886681096,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "955636187401991675",
+        "ambiguous": false,
+        "token": 0.26052325667008136,
+        "lexical": 1.791759469228055,
+        "semantic": 1.3296613488547582,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "4866079315838169410",
+        "ambiguous": true,
+        "token": 0.04786481361934625,
+        "lexical": 0.8675632284814612,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.3838383838383838
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.3838383838383838
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.6666666666666666
+        }
+      },
+      {
+        "id": "-2038850573562257182",
+        "ambiguous": true,
+        "token": 0.35514202649060955,
+        "lexical": 1.791759469228055,
+        "semantic": 1.0114042647073518,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            4,
+            5
+          ],
+          [
+            3
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.07142857142857142
+        }
+      },
+      {
+        "id": "-2081383525790984125",
+        "ambiguous": false,
+        "token": 0.25219709840749693,
+        "lexical": 1.3296613488547582,
+        "semantic": 0.8675632284814612,
+        "lexical_clusters": [
+          [
+            0,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3,
+            4
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "2221044921312683785",
+        "ambiguous": true,
+        "token": 0.28137542794118586,
+        "lexical": 1.791759469228055,
+        "semantic": 1.5607104090414063,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            4
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.08333333333333333
+        }
+      },
+      {
+        "id": "7936265115048922783",
+        "ambiguous": true,
+        "token": 0.6484569727938843,
+        "lexical": 1.3296613488547582,
+        "semantic": 0.6931471805599453,
+        "lexical_clusters": [
+          [
+            0,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-8276552591830964137",
+        "ambiguous": false,
+        "token": 0.6219080098747292,
+        "lexical": 1.5607104090414063,
+        "semantic": 1.5607104090414063,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-542365419932555538",
+        "ambiguous": false,
+        "token": 0.2836644976056941,
+        "lexical": 1.5607104090414063,
+        "semantic": 1.0114042647073518,
+        "lexical_clusters": [
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "4342554029884972344",
+        "ambiguous": false,
+        "token": 0.20816035507025987,
+        "lexical": 1.242453324894,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.5
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.10526315789473684
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.10526315789473684
+        }
+      },
+      {
+        "id": "-3221850497920722165",
+        "ambiguous": true,
+        "token": 0.3408964048120169,
+        "lexical": 1.791759469228055,
+        "semantic": 1.0114042647073518,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-285728796551513770",
+        "ambiguous": true,
+        "token": 0.37886770596831,
+        "lexical": 1.6094379124341005,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 5,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.1369047619047619
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.15692307692307694
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.07142857142857142
+        }
+      },
+      {
+        "id": "1531202197803799336",
+        "ambiguous": false,
+        "token": 0.21146303960685842,
+        "lexical": 1.791759469228055,
+        "semantic": 1.3296613488547582,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            5
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-7699606393193219666",
+        "ambiguous": true,
+        "token": 0.3927858380866892,
+        "lexical": 1.791759469228055,
+        "semantic": 1.242453324894,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "8962296811699148133",
+        "ambiguous": false,
+        "token": 0.8588717871284428,
+        "lexical": 1.791759469228055,
+        "semantic": 1.791759469228055,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-1217712158413261548",
+        "ambiguous": true,
+        "token": 0.3712621929530924,
+        "lexical": 1.791759469228055,
+        "semantic": 0.8675632284814612,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            3,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.09090909090909091
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "969235299965900502",
+        "ambiguous": false,
+        "token": 0.3685706306927624,
+        "lexical": -0.0,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-2678227296379599342",
+        "ambiguous": false,
+        "token": 0.3643172540161618,
+        "lexical": 1.791759469228055,
+        "semantic": 1.791759469228055,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "5278020544239312824",
+        "ambiguous": true,
+        "token": 0.3375740982386609,
+        "lexical": 1.0114042647073518,
+        "semantic": 1.0114042647073518,
+        "lexical_clusters": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-3465316806880325333",
+        "ambiguous": true,
+        "token": 0.3952404981356613,
+        "lexical": 1.791759469228055,
+        "semantic": 1.242453324894,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "3295950051782609129",
+        "ambiguous": true,
+        "token": 0.1603322837989012,
+        "lexical": 1.5607104090414063,
+        "semantic": 1.5607104090414063,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "2698213623384011476",
+        "ambiguous": false,
+        "token": 0.34372956987248426,
+        "lexical": 1.5607104090414063,
+        "semantic": 1.5607104090414063,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.4
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.4
+        }
+      },
+      {
+        "id": "-8780289946466019973",
+        "ambiguous": true,
+        "token": 0.4369552189872844,
+        "lexical": 1.791759469228055,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "3690146535411085677",
+        "ambiguous": false,
+        "token": 0.394489122376261,
+        "lexical": 1.791759469228055,
+        "semantic": 1.5607104090414063,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-7492796142257416152",
+        "ambiguous": false,
+        "token": 0.06860996078450354,
+        "lexical": 0.8675632284814612,
+        "semantic": 0.45056120886630463,
+        "lexical_clusters": [
+          [
+            0,
+            2,
+            4,
+            5
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            3
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-8227159323073553077",
+        "ambiguous": false,
+        "token": 0.3313357886083219,
+        "lexical": 1.791759469228055,
+        "semantic": 1.242453324894,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "531835759431685810",
+        "ambiguous": true,
+        "token": 0.7069293586439696,
+        "lexical": 1.6094379124341005,
+        "semantic": 1.3321790402101223,
+        "lexical_clusters": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "valid_samples": 5,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.15384615384615385
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.17647058823529413
+        }
+      },
+      {
+        "id": "7078313208138433564",
+        "ambiguous": false,
+        "token": 0.15926209553184334,
+        "lexical": 1.5607104090414063,
+        "semantic": 0.45056120886630463,
+        "lexical_clusters": [
+          [
+            0,
+            5
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            3
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.3076923076923077
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "id": "-7403082197877166868",
+        "ambiguous": true,
+        "token": 0.10038722608603856,
+        "lexical": 1.242453324894,
+        "semantic": -0.0,
+        "lexical_clusters": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "semantic_clusters": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "valid_samples": 6,
+        "direct": {
+          "exact": 0.5,
+          "f1": 0.5
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.1
+        },
+        "clarified": {
+          "exact": 0.5,
+          "f1": 0.5
+        }
+      }
+    ],
+    "budget_table": [
+      {
+        "ask_count": 0,
+        "metrics": {
+          "token": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 0,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": []
+          },
+          "lexical": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 0,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": []
+          },
+          "semantic": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 0,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": []
+          },
+          "random_expected": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 0.0,
+            "helped": 0.0,
+            "worsened": 0.0
+          }
+        }
+      },
+      {
+        "ask_count": 6,
+        "metrics": {
+          "token": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 3,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "8962296811699148133",
+              "-7773897424605452783",
+              "531835759431685810",
+              "5467601991472293933",
+              "-8176439614652397194",
+              "7936265115048922783"
+            ]
+          },
+          "lexical": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 1,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "8363535834304498519",
+              "1126579890073818173",
+              "2555760095452849457",
+              "8643228233049562141",
+              "-6707101947077599966"
+            ]
+          },
+          "semantic": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 1,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "2555760095452849457",
+              "8962296811699148133",
+              "-2678227296379599342",
+              "2221044921312683785",
+              "-8276552591830964137"
+            ]
+          },
+          "random_expected": {
+            "final_exact": 0.022135416666666664,
+            "asked_ambiguous": 3.0,
+            "helped": 0.125,
+            "worsened": 0.0
+          }
+        }
+      },
+      {
+        "ask_count": 12,
+        "metrics": {
+          "token": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 5,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "8962296811699148133",
+              "-7773897424605452783",
+              "531835759431685810",
+              "5467601991472293933",
+              "-8176439614652397194",
+              "7936265115048922783",
+              "-8276552591830964137",
+              "1126579890073818173",
+              "2555760095452849457",
+              "-7234567131490543978",
+              "-8780289946466019973",
+              "-6707101947077599966"
+            ]
+          },
+          "lexical": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 5,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "8363535834304498519",
+              "1126579890073818173",
+              "2555760095452849457",
+              "8643228233049562141",
+              "-6707101947077599966",
+              "7715156371123181187",
+              "4173446972612181668",
+              "955636187401991675",
+              "-2038850573562257182",
+              "2221044921312683785",
+              "-3221850497920722165"
+            ]
+          },
+          "semantic": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 3,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "2555760095452849457",
+              "8962296811699148133",
+              "-2678227296379599342",
+              "2221044921312683785",
+              "-8276552591830964137",
+              "3295950051782609129",
+              "2698213623384011476",
+              "3690146535411085677",
+              "531835759431685810",
+              "-6707101947077599966",
+              "955636187401991675"
+            ]
+          },
+          "random_expected": {
+            "final_exact": 0.0234375,
+            "asked_ambiguous": 6.0,
+            "helped": 0.25,
+            "worsened": 0.0
+          }
+        }
+      },
+      {
+        "ask_count": 24,
+        "metrics": {
+          "token": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 11,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "8962296811699148133",
+              "-7773897424605452783",
+              "531835759431685810",
+              "5467601991472293933",
+              "-8176439614652397194",
+              "7936265115048922783",
+              "-8276552591830964137",
+              "1126579890073818173",
+              "2555760095452849457",
+              "-7234567131490543978",
+              "-8780289946466019973",
+              "-6707101947077599966",
+              "-3465316806880325333",
+              "3690146535411085677",
+              "-7699606393193219666",
+              "-285728796551513770",
+              "-1217712158413261548",
+              "969235299965900502",
+              "-2678227296379599342",
+              "8643228233049562141",
+              "-2038850573562257182",
+              "2698213623384011476",
+              "7715156371123181187",
+              "-3221850497920722165"
+            ]
+          },
+          "lexical": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 12,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "8363535834304498519",
+              "1126579890073818173",
+              "2555760095452849457",
+              "8643228233049562141",
+              "-6707101947077599966",
+              "7715156371123181187",
+              "4173446972612181668",
+              "955636187401991675",
+              "-2038850573562257182",
+              "2221044921312683785",
+              "-3221850497920722165",
+              "1531202197803799336",
+              "-7699606393193219666",
+              "8962296811699148133",
+              "-1217712158413261548",
+              "-2678227296379599342",
+              "-3465316806880325333",
+              "-8780289946466019973",
+              "3690146535411085677",
+              "-8227159323073553077",
+              "-8176439614652397194",
+              "-285728796551513770",
+              "531835759431685810"
+            ]
+          },
+          "semantic": {
+            "final_exact": 0.020833333333333332,
+            "asked_ambiguous": 9,
+            "helped": 0,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "2555760095452849457",
+              "8962296811699148133",
+              "-2678227296379599342",
+              "2221044921312683785",
+              "-8276552591830964137",
+              "3295950051782609129",
+              "2698213623384011476",
+              "3690146535411085677",
+              "531835759431685810",
+              "-6707101947077599966",
+              "955636187401991675",
+              "1531202197803799336",
+              "-7773897424605452783",
+              "8643228233049562141",
+              "857456323158207639",
+              "7715156371123181187",
+              "-7699606393193219666",
+              "-3465316806880325333",
+              "-8227159323073553077",
+              "4173446972612181668",
+              "1126579890073818173",
+              "1267639481362553626",
+              "-2038850573562257182"
+            ]
+          },
+          "random_expected": {
+            "final_exact": 0.026041666666666664,
+            "asked_ambiguous": 12.0,
+            "helped": 0.5,
+            "worsened": 0.0
+          }
+        }
+      },
+      {
+        "ask_count": 48,
+        "metrics": {
+          "token": {
+            "final_exact": 0.03125,
+            "asked_ambiguous": 24,
+            "helped": 1,
+            "worsened": 0,
+            "asked_ids": [
+              "8962296811699148133",
+              "-7773897424605452783",
+              "531835759431685810",
+              "5467601991472293933",
+              "-8176439614652397194",
+              "7936265115048922783",
+              "-8276552591830964137",
+              "1126579890073818173",
+              "2555760095452849457",
+              "-7234567131490543978",
+              "-8780289946466019973",
+              "-6707101947077599966",
+              "-3465316806880325333",
+              "3690146535411085677",
+              "-7699606393193219666",
+              "-285728796551513770",
+              "-1217712158413261548",
+              "969235299965900502",
+              "-2678227296379599342",
+              "8643228233049562141",
+              "-2038850573562257182",
+              "2698213623384011476",
+              "7715156371123181187",
+              "-3221850497920722165",
+              "5278020544239312824",
+              "-8227159323073553077",
+              "1267639481362553626",
+              "857456323158207639",
+              "7453736095829480185",
+              "-542365419932555538",
+              "2221044921312683785",
+              "955636187401991675",
+              "-2081383525790984125",
+              "2416330318995122750",
+              "4173446972612181668",
+              "8363535834304498519",
+              "1531202197803799336",
+              "4342554029884972344",
+              "4912813542099489757",
+              "3295950051782609129",
+              "7078313208138433564",
+              "7328567139296693948",
+              "-8084976400945839636",
+              "6750695717303546788",
+              "-7403082197877166868",
+              "-7492796142257416152",
+              "4866079315838169410",
+              "-7928734433655034282"
+            ]
+          },
+          "lexical": {
+            "final_exact": 0.03125,
+            "asked_ambiguous": 24,
+            "helped": 1,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "8363535834304498519",
+              "1126579890073818173",
+              "2555760095452849457",
+              "8643228233049562141",
+              "-6707101947077599966",
+              "7715156371123181187",
+              "4173446972612181668",
+              "955636187401991675",
+              "-2038850573562257182",
+              "2221044921312683785",
+              "-3221850497920722165",
+              "1531202197803799336",
+              "-7699606393193219666",
+              "8962296811699148133",
+              "-1217712158413261548",
+              "-2678227296379599342",
+              "-3465316806880325333",
+              "-8780289946466019973",
+              "3690146535411085677",
+              "-8227159323073553077",
+              "-8176439614652397194",
+              "-285728796551513770",
+              "531835759431685810",
+              "5467601991472293933",
+              "-7773897424605452783",
+              "-8084976400945839636",
+              "1267639481362553626",
+              "-8276552591830964137",
+              "-542365419932555538",
+              "3295950051782609129",
+              "2698213623384011476",
+              "7078313208138433564",
+              "-2081383525790984125",
+              "7936265115048922783",
+              "7328567139296693948",
+              "857456323158207639",
+              "7453736095829480185",
+              "4342554029884972344",
+              "-7403082197877166868",
+              "4912813542099489757",
+              "5278020544239312824",
+              "6750695717303546788",
+              "4866079315838169410",
+              "-7492796142257416152",
+              "2416330318995122750",
+              "-7928734433655034282",
+              "969235299965900502"
+            ]
+          },
+          "semantic": {
+            "final_exact": 0.03125,
+            "asked_ambiguous": 24,
+            "helped": 1,
+            "worsened": 0,
+            "asked_ids": [
+              "-7234567131490543978",
+              "2555760095452849457",
+              "8962296811699148133",
+              "-2678227296379599342",
+              "2221044921312683785",
+              "-8276552591830964137",
+              "3295950051782609129",
+              "2698213623384011476",
+              "3690146535411085677",
+              "531835759431685810",
+              "-6707101947077599966",
+              "955636187401991675",
+              "1531202197803799336",
+              "-7773897424605452783",
+              "8643228233049562141",
+              "857456323158207639",
+              "7715156371123181187",
+              "-7699606393193219666",
+              "-3465316806880325333",
+              "-8227159323073553077",
+              "4173446972612181668",
+              "1126579890073818173",
+              "1267639481362553626",
+              "-2038850573562257182",
+              "-542365419932555538",
+              "-3221850497920722165",
+              "5278020544239312824",
+              "-8176439614652397194",
+              "6750695717303546788",
+              "-2081383525790984125",
+              "-1217712158413261548",
+              "7936265115048922783",
+              "2416330318995122750",
+              "7453736095829480185",
+              "8363535834304498519",
+              "7328567139296693948",
+              "-7492796142257416152",
+              "7078313208138433564",
+              "5467601991472293933",
+              "-7928734433655034282",
+              "-8084976400945839636",
+              "4912813542099489757",
+              "4866079315838169410",
+              "4342554029884972344",
+              "-285728796551513770",
+              "969235299965900502",
+              "-8780289946466019973",
+              "-7403082197877166868"
+            ]
+          },
+          "random_expected": {
+            "final_exact": 0.03125,
+            "asked_ambiguous": 24.0,
+            "helped": 1.0,
+            "worsened": 0.0
+          }
+        }
+      }
+    ],
+    "ambiguity_auroc": {
+      "token": 0.4270833333333333,
+      "lexical": 0.4175347222222222,
+      "semantic": 0.3428819444444445
+    },
+    "positive_oracle_gain_count": 1,
+    "primary_semantic_minus_token": {
+      "point": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "ask_count": 12,
+      "unit": "query",
+      "repetitions": 5000
+    },
+    "by_class": {
+      "ambiguous": {
+        "direct": {
+          "exact": 0.041666666666666664,
+          "f1": 0.11197540885040885
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.06375227169344816
+        },
+        "clarified": {
+          "exact": 0.0625,
+          "f1": 0.16403915087992169
+        }
+      },
+      "clear": {
+        "direct": {
+          "exact": 0.0,
+          "f1": 0.05196886446886447
+        },
+        "neutral": {
+          "exact": 0.0,
+          "f1": 0.0683566347653035
+        },
+        "clarified": {
+          "exact": 0.0,
+          "f1": 0.0683566347653035
+        }
+      }
+    }
+  }
+}

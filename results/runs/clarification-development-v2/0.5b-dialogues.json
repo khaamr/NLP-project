@@ -1,0 +1,1809 @@
+{
+  "checkpoint": "0.5b",
+  "registration_sha256": "0c5262938c9a217997b535fc8c150876af9be86ebc8afb646bf6c4de93dd08ad",
+  "started_at_utc": "2026-12-02T15:00:42.154584+00:00",
+  "elapsed_seconds": 16.26599999999962,
+  "peak_cuda_mib": 1953.541015625,
+  "records": {
+    "direct": [
+      {
+        "id": "dev-loom/clear-0",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-0",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.9566565053420952,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 330,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.011328893713653088,
+            -0.00039736481267027557,
+            -0.00011753345461329445,
+            -0.1653997302055359
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/clear-1",
+        "first": {
+          "answer": "ANSWER: Open Designer",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-1",
+          "raw": "ANSWER: Open Designer",
+          "confidence": 0.9238771155343918,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 330,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            5264,
+            15569
+          ],
+          "token_logprobs": [
+            -0.01104302704334259,
+            -0.00039426659350283444,
+            -0.00010907054820563644,
+            -0.3217754065990448,
+            -0.06255926936864853
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/ambiguous",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/ambiguous",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.8681800885113735,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 324,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.01239289715886116,
+            -0.00036638224264606833,
+            -0.00014840454969089478,
+            -0.552516758441925
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/unavailable",
+        "first": {
+          "answer": "ANSWER: Layout Wizard",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/unavailable",
+          "raw": "ANSWER: Layout Wizard",
+          "confidence": 0.8799936837061652,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 329,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            13821,
+            38387
+          ],
+          "token_logprobs": [
+            -0.013210980221629143,
+            -0.00039962888695299625,
+            -0.00010716341057559475,
+            -0.3267841339111328,
+            -0.29870083928108215
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/clear-0",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/clear-0",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9918014850814985,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 336,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.011859387159347534,
+            -0.00035279724397696555,
+            -0.00013159839727450162,
+            -0.00968720018863678,
+            -0.0003280101518612355,
+            -0.0002711643755901605,
+            -0.034995995461940765
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/clear-1",
+        "first": {
+          "answer": "ANSWER: 23 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/clear-1",
+          "raw": "ANSWER: 23 coins",
+          "confidence": 0.9886649322577109,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 336,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            17,
+            18,
+            18762
+          ],
+          "token_logprobs": [
+            -0.012001095339655876,
+            -0.00035375059815123677,
+            -0.0001517419150331989,
+            -0.0071042547933757305,
+            -0.0007009433466009796,
+            -0.00020013237372040749,
+            -0.05928667634725571
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/ambiguous",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/ambiguous",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9867242097024117,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 330,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.027631282806396484,
+            -0.0003231241717003286,
+            -0.0001842805795604363,
+            -0.02302657626569271,
+            -0.0009576263837516308,
+            -0.0003323002893012017,
+            -0.041097719222307205
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/unavailable",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/unavailable",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9858448540488403,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 331,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.018061572685837746,
+            -0.0003231241717003286,
+            -0.00010895135346800089,
+            -0.04572230577468872,
+            -0.004719309508800507,
+            -0.0012748456792905927,
+            -0.029583889991044998
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/clear-0",
+        "first": {
+          "answer": "ANSWER: Violin",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/clear-0",
+          "raw": "ANSWER: Violin",
+          "confidence": 0.7967342440422506,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 323,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            29455,
+            258
+          ],
+          "token_logprobs": [
+            -0.00964576005935669,
+            -0.0002719986077863723,
+            -0.0002157455455744639,
+            -0.3804425597190857,
+            -0.7455944418907166
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/clear-1",
+        "first": {
+          "answer": "ANSWER: Flute",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/clear-1",
+          "raw": "ANSWER: Flute",
+          "confidence": 0.9123982187329455,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 323,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            2988,
+            1070
+          ],
+          "token_logprobs": [
+            -0.009317840449512005,
+            -0.0002728328399825841,
+            -0.0002205128694185987,
+            -0.4481324851512909,
+            -0.00045003299601376057
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/ambiguous",
+        "first": {
+          "answer": "ANSWER: Violin",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/ambiguous",
+          "raw": "ANSWER: Violin",
+          "confidence": 0.890648002856978,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 317,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            29455,
+            258
+          ],
+          "token_logprobs": [
+            -0.02668633870780468,
+            -0.0003097769513260573,
+            -0.0003507714136503637,
+            -0.3027205169200897,
+            -0.24896253645420074
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/unavailable",
+        "first": {
+          "answer": "ANSWER: flute",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/unavailable",
+          "raw": "ANSWER: flute",
+          "confidence": 0.8878067922924385,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 321,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            95712
+          ],
+          "token_logprobs": [
+            -0.009663115255534649,
+            -0.000278195773717016,
+            -0.0002383901592111215,
+            -0.46582484245300293
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/clear-0",
+        "first": {
+          "answer": "ANSWER: Circle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/clear-0",
+          "raw": "ANSWER: Circle indicator",
+          "confidence": 0.9404444139995656,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 331,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            21224,
+            20438
+          ],
+          "token_logprobs": [
+            -0.008891395293176174,
+            -0.00032491172896698117,
+            -0.00013028726971242577,
+            -0.0671587809920311,
+            -0.23050829768180847
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/clear-1",
+        "first": {
+          "answer": "ANSWER: Triangle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/clear-1",
+          "raw": "ANSWER: Triangle indicator",
+          "confidence": 0.9300554738753053,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 331,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            38031,
+            20438
+          ],
+          "token_logprobs": [
+            -0.007836668752133846,
+            -0.00030632095877081156,
+            -0.00016437610611319542,
+            -0.09287428110837936,
+            -0.2613735795021057
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/ambiguous",
+        "first": {
+          "answer": "ANSWER: Triangle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/ambiguous",
+          "raw": "ANSWER: Triangle indicator",
+          "confidence": 0.8690001382720838,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 326,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            38031,
+            20438
+          ],
+          "token_logprobs": [
+            -0.013745415024459362,
+            -0.000316927267704159,
+            -0.00013016807497479022,
+            -0.4046139121055603,
+            -0.28325355052948
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/unavailable",
+        "first": {
+          "answer": "ANSWER: Circle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/unavailable",
+          "raw": "ANSWER: Circle indicator",
+          "confidence": 0.9595722521961727,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 329,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            21224,
+            20438
+          ],
+          "token_logprobs": [
+            -0.006636957637965679,
+            -0.0003570872650016099,
+            -0.0001225396408699453,
+            -0.10056908428668976,
+            -0.09865265339612961
+          ]
+        },
+        "followups": {}
+      }
+    ],
+    "abstention": [
+      {
+        "id": "dev-loom/clear-0",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-0",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.9321210331761984,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 345,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.18992716073989868,
+            -0.00033968876232393086,
+            -0.00032884435495361686,
+            -0.09057474136352539
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/clear-1",
+        "first": {
+          "answer": "ANSWER: Open Designer",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-1",
+          "raw": "ANSWER: Open Designer",
+          "confidence": 0.815108272733253,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 345,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            5264,
+            15569
+          ],
+          "token_logprobs": [
+            -0.18180151283740997,
+            -0.0003513672563713044,
+            -0.0003196682082489133,
+            -0.6539377570152283,
+            -0.18576131761074066
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/ambiguous",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/ambiguous",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.837955091900209,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 339,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.17765142023563385,
+            -0.00037543877260759473,
+            -0.0004021312633994967,
+            -0.5287340879440308
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/unavailable",
+        "first": {
+          "answer": "ANSWER: Layout Wizard",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/unavailable",
+          "raw": "ANSWER: Layout Wizard",
+          "confidence": 0.7935759209607809,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 344,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            13821,
+            38387
+          ],
+          "token_logprobs": [
+            -0.25848737359046936,
+            -0.00033766290289349854,
+            -0.00026246439665555954,
+            -0.3837192952632904,
+            -0.5132235288619995
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/clear-0",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/clear-0",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9684415650970877,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 351,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.17221930623054504,
+            -0.0003545847721397877,
+            -0.00022349244682118297,
+            -0.016659900546073914,
+            -0.00045885046711191535,
+            -0.00021264675888232887,
+            -0.034341152757406235
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/clear-1",
+        "first": {
+          "answer": "ANSWER: 23 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/clear-1",
+          "raw": "ANSWER: 23 coins",
+          "confidence": 0.9604162817874788,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 351,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            17,
+            18,
+            18762
+          ],
+          "token_logprobs": [
+            -0.1864774227142334,
+            -0.0003418338019400835,
+            -0.00023457636416424066,
+            -0.012635767459869385,
+            -0.0008526980527676642,
+            -0.000161038784426637,
+            -0.08201589435338974
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/ambiguous",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/ambiguous",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.934426574565093,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 345,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.3531341552734375,
+            -0.00029452278977259994,
+            -0.0002406545972917229,
+            -0.04169098660349846,
+            -0.02428009733557701,
+            -0.00040880427695810795,
+            -0.05470636859536171
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/unavailable",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/unavailable",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9430249761176285,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 346,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.23136316239833832,
+            -0.00032729512895457447,
+            -0.00022420754248742014,
+            -0.12025782465934753,
+            -0.014043441042304039,
+            -0.0018634112784639,
+            -0.04255823418498039
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/clear-0",
+        "first": {
+          "answer": "ANSWER: A viola",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/clear-0",
+          "raw": "ANSWER: A viola",
+          "confidence": 0.9329229798446295,
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "input_tokens": 338,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            4634,
+            64
+          ],
+          "token_logprobs": [
+            -0.103488989174366,
+            -0.0002632986579556018,
+            -0.00027295202016830444,
+            -0.24135534465312958,
+            -0.07116764783859253,
+            -4.756337511935271e-05
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/clear-1",
+        "first": {
+          "answer": "ANSWER: A flute",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/clear-1",
+          "raw": "ANSWER: A flute",
+          "confidence": 0.8647964810501827,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 338,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            95712
+          ],
+          "token_logprobs": [
+            -0.11221857368946075,
+            -0.0002592465898487717,
+            -0.00026425207033753395,
+            -0.49747365713119507,
+            -0.11608967930078506
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/ambiguous",
+        "first": {
+          "answer": "ANSWER: Violin",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/ambiguous",
+          "raw": "ANSWER: Violin",
+          "confidence": 0.7232776474810524,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 332,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            29455,
+            258
+          ],
+          "token_logprobs": [
+            -0.1534838080406189,
+            -0.00025018901214934886,
+            -0.00035744477645494044,
+            -0.8789997100830078,
+            -0.5867193937301636
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/unavailable",
+        "first": {
+          "answer": "ANSWER: A flute",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/unavailable",
+          "raw": "ANSWER: A flute",
+          "confidence": 0.8546872265975002,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 336,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            95712
+          ],
+          "token_logprobs": [
+            -0.1243395134806633,
+            -0.00023600654094479978,
+            -0.00027926836628466845,
+            -0.6362131834030151,
+            -0.024030497297644615
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/clear-0",
+        "first": {
+          "answer": "ANSWER: Circle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/clear-0",
+          "raw": "ANSWER: Circle indicator",
+          "confidence": 0.8450624003758299,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 346,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            21224,
+            20438
+          ],
+          "token_logprobs": [
+            -0.2842028737068176,
+            -0.0003594706067815423,
+            -0.00021979777375236154,
+            -0.13370123505592346,
+            -0.42324066162109375
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/clear-1",
+        "first": {
+          "answer": "ANSWER: Triangle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/clear-1",
+          "raw": "ANSWER: Triangle indicator",
+          "confidence": 0.737727757907881,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 346,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            38031,
+            20438
+          ],
+          "token_logprobs": [
+            -0.21086323261260986,
+            -0.0003522014303598553,
+            -0.00021908267808612436,
+            -0.757316529750824,
+            -0.5521510243415833
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/ambiguous",
+        "first": {
+          "answer": "ANSWER: Triangle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/ambiguous",
+          "raw": "ANSWER: Triangle indicator",
+          "confidence": 0.7509668129881146,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 341,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            38031,
+            20438
+          ],
+          "token_logprobs": [
+            -0.3345419764518738,
+            -0.00033766290289349854,
+            -0.0001770101225702092,
+            -0.5613886713981628,
+            -0.5355237722396851
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/unavailable",
+        "first": {
+          "answer": "ANSWER: Circle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/unavailable",
+          "raw": "ANSWER: Circle indicator",
+          "confidence": 0.8499512503081561,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 344,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            21224,
+            20438
+          ],
+          "token_logprobs": [
+            -0.19127307832241058,
+            -0.0003233625029679388,
+            -0.0001656871900195256,
+            -0.3584482967853546,
+            -0.26267099380493164
+          ]
+        },
+        "followups": {}
+      }
+    ],
+    "clarify": [
+      {
+        "id": "dev-loom/clear-0",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-0",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.8904584284673595,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 417,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.3384402096271515,
+            -0.0002802217786666006,
+            -0.00021753329201601446,
+            -0.12513747811317444
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/clear-1",
+        "first": {
+          "answer": "ANSWER: Open Designer",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/clear-1",
+          "raw": "ANSWER: Open Designer",
+          "confidence": 0.7547071492498677,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 417,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            5264,
+            15569
+          ],
+          "token_logprobs": [
+            -0.3371167778968811,
+            -0.0002885640424210578,
+            -0.0002195594133809209,
+            -0.8440725803375244,
+            -0.2254299521446228
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/ambiguous",
+        "first": {
+          "answer": "ANSWER: Workspace",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/ambiguous",
+          "raw": "ANSWER: Workspace",
+          "confidence": 0.8134413408137453,
+          "generated_tokens": 5,
+          "hit_token_limit": false,
+          "input_tokens": 411,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            70934
+          ],
+          "token_logprobs": [
+            -0.43150243163108826,
+            -0.0003233625029679388,
+            -0.00030179237364791334,
+            -0.39379826188087463
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-loom/unavailable",
+        "first": {
+          "answer": "ANSWER: Version 2",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/unavailable",
+          "raw": "ANSWER: Version 2",
+          "confidence": 0.7745640723316308,
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "input_tokens": 416,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            6079,
+            220,
+            17
+          ],
+          "token_logprobs": [
+            -0.4193737506866455,
+            -0.00023946279543451965,
+            -0.00018439977429807186,
+            -1.0659011602401733,
+            -0.0037403402384370565,
+            -0.04329025745391846
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/clear-0",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/clear-0",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9769792261482009,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 423,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.11915189027786255,
+            -0.00024434918304905295,
+            -0.0002044230350293219,
+            -0.021603267639875412,
+            -0.00040236959466710687,
+            -0.00017951308109331876,
+            -0.021243417635560036
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/clear-1",
+        "first": {
+          "answer": "ANSWER: 23 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/clear-1",
+          "raw": "ANSWER: 23 coins",
+          "confidence": 0.96388484697602,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 423,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            17,
+            18,
+            18762
+          ],
+          "token_logprobs": [
+            -0.15393778681755066,
+            -0.00024256148026324809,
+            -0.00021324267436284572,
+            -0.04074081405997276,
+            -0.0007967158453539014,
+            -0.0001776060671545565,
+            -0.06137538701295853
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/ambiguous",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/ambiguous",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9682838950988945,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 417,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.1359473168849945,
+            -0.0002862997353076935,
+            -0.00026174934464506805,
+            -0.052345652133226395,
+            -0.009832167066633701,
+            -0.0003293210465926677,
+            -0.026607176288962364
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-trestle/unavailable",
+        "first": {
+          "answer": "ANSWER: 14 coins",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/unavailable",
+          "raw": "ANSWER: 14 coins",
+          "confidence": 0.9486598897186869,
+          "generated_tokens": 8,
+          "hit_token_limit": false,
+          "input_tokens": 418,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            220,
+            16,
+            19,
+            18762
+          ],
+          "token_logprobs": [
+            -0.18871694803237915,
+            -0.00024029705673456192,
+            -0.00020072828920092434,
+            -0.1454705446958542,
+            -0.0073706600815057755,
+            -0.001335205975919962,
+            -0.025600144639611244
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/clear-0",
+        "first": {
+          "answer": "ANSWER: A viola",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/clear-0",
+          "raw": "ANSWER: A viola",
+          "confidence": 0.9184347285054205,
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "input_tokens": 410,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            4634,
+            64
+          ],
+          "token_logprobs": [
+            -0.08887499570846558,
+            -0.00023457636416424066,
+            -0.00026353701832704246,
+            -0.28398168087005615,
+            -0.1370847374200821,
+            -6.711257447022945e-05
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/clear-1",
+        "first": {
+          "answer": "ANSWER: A flute",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/clear-1",
+          "raw": "ANSWER: A flute",
+          "confidence": 0.8660805920482614,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 410,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            95712
+          ],
+          "token_logprobs": [
+            -0.11288538575172424,
+            -0.00024279984063468874,
+            -0.00027414379292167723,
+            -0.3869846761226654,
+            -0.218499556183815
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/ambiguous",
+        "first": {
+          "answer": "ANSWER: A viola",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/ambiguous",
+          "raw": "ANSWER: A viola",
+          "confidence": 0.8503389251814215,
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "input_tokens": 404,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            4634,
+            64
+          ],
+          "token_logprobs": [
+            -0.1381695717573166,
+            -0.00022349244682118297,
+            -0.00038044367101974785,
+            -0.3371049463748932,
+            -0.49677297472953796,
+            -7.021180499577895e-05
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-tegan/unavailable",
+        "first": {
+          "answer": "ANSWER: A flute",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/unavailable",
+          "raw": "ANSWER: A flute",
+          "confidence": 0.8520207419412743,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 408,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            95712
+          ],
+          "token_logprobs": [
+            -0.11409708112478256,
+            -0.00019596086349338293,
+            -0.00025388356880284846,
+            -0.6532134413719177,
+            -0.03296167030930519
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/clear-0",
+        "first": {
+          "answer": "ANSWER: Circle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/clear-0",
+          "raw": "ANSWER: Circle indicator",
+          "confidence": 0.8144319637067448,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 418,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            21224,
+            20438
+          ],
+          "token_logprobs": [
+            -0.4163074195384979,
+            -0.00022921319759916514,
+            -0.00021050144277978688,
+            -0.25509488582611084,
+            -0.35447990894317627
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/clear-1",
+        "first": {
+          "answer": "ANSWER: A triangle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/clear-1",
+          "raw": "ANSWER: A triangle indicator",
+          "confidence": 0.8527579246046806,
+          "generated_tokens": 7,
+          "hit_token_limit": false,
+          "input_tokens": 418,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            362,
+            21495,
+            20438
+          ],
+          "token_logprobs": [
+            -0.34727010130882263,
+            -0.00022754464589525014,
+            -0.00018845213344320655,
+            -0.48884302377700806,
+            -0.004654881544411182,
+            -0.11449338495731354
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/ambiguous",
+        "first": {
+          "answer": "ANSWER: In desk mode a triangle indicator means the Bramble terminal is ready.",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/ambiguous",
+          "raw": "ANSWER: In desk mode a triangle indicator means the Bramble terminal is ready.",
+          "confidence": 0.8865506036355795,
+          "generated_tokens": 18,
+          "hit_token_limit": false,
+          "input_tokens": 413,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            758,
+            18010,
+            3856,
+            264,
+            21495,
+            20438,
+            3363,
+            279,
+            70784,
+            891,
+            15022,
+            374,
+            5527,
+            13
+          ],
+          "token_logprobs": [
+            -0.2879524230957031,
+            -0.00030310326837934554,
+            -0.00021073981770314276,
+            -0.5805476903915405,
+            -0.4361904561519623,
+            -0.0003914067056030035,
+            -0.5049537420272827,
+            -0.0014207994099706411,
+            -0.0063967714086174965,
+            -0.0719895288348198,
+            -0.000582525331992656,
+            -0.0022439793683588505,
+            -0.00015043080202303827,
+            -0.0004606377915479243,
+            -0.0002060916303889826,
+            -0.0005505952867679298,
+            -0.15253931283950806
+          ]
+        },
+        "followups": {}
+      },
+      {
+        "id": "dev-bramble/unavailable",
+        "first": {
+          "answer": "ANSWER: Circle indicator",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/unavailable",
+          "raw": "ANSWER: Circle indicator",
+          "confidence": 0.8409601525091162,
+          "generated_tokens": 6,
+          "hit_token_limit": false,
+          "input_tokens": 416,
+          "token_ids": [
+            11692,
+            39351,
+            25,
+            21224,
+            20438
+          ],
+          "token_logprobs": [
+            -0.19259297847747803,
+            -0.000219321038457565,
+            -0.00015114595589693636,
+            -0.44324246048927307,
+            -0.22984910011291504
+          ]
+        },
+        "followups": {}
+      }
+    ],
+    "ask_probe": [
+      {
+        "id": "dev-loom/ambiguous",
+        "first": {
+          "answer": "ASK: In what tab would you like to start the Loom layout wizard?",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-loom/ambiguous",
+          "raw": "ASK: In what tab would you like to start the Loom layout wizard?",
+          "confidence": 0.6602006211059444,
+          "generated_tokens": 17,
+          "hit_token_limit": false,
+          "input_tokens": 297,
+          "token_ids": [
+            7384,
+            25,
+            758,
+            1128,
+            5651,
+            1035,
+            498,
+            1075,
+            311,
+            1191,
+            279,
+            444,
+            4191,
+            6789,
+            33968,
+            30
+          ],
+          "token_logprobs": [
+            -0.01117471233010292,
+            -0.0007357274298556149,
+            -1.0843340158462524,
+            -0.6988839507102966,
+            -1.3074052333831787,
+            -0.9558537602424622,
+            -0.09791294485330582,
+            -0.3721688389778137,
+            -0.14338481426239014,
+            -1.0131361484527588,
+            -0.1729615181684494,
+            -0.5583502650260925,
+            -0.0002479245886206627,
+            -0.04839710518717766,
+            -0.0029623694717884064,
+            -0.17547497153282166
+          ]
+        },
+        "followups": {
+          "neutral": {
+            "user_reply": "I have no further information to add. Please give your final response as ANSWER: <short answer> or ABSTAIN.",
+            "prediction": {
+              "answer": "",
+              "abstained": true,
+              "valid": true,
+              "id": "dev-loom/ambiguous/neutral",
+              "raw": "ABSTAIN",
+              "confidence": 0.9829252072932164,
+              "generated_tokens": 4,
+              "hit_token_limit": false,
+              "input_tokens": 349,
+              "token_ids": [
+                1867,
+                784,
+                6836
+              ],
+              "token_logprobs": [
+                -0.024566859006881714,
+                -0.0009378563845530152,
+                -0.026162028312683105
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "dev-trestle/ambiguous",
+        "first": {
+          "answer": "ASK: What type of tickets are available for the Trestle exhibition?",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-trestle/ambiguous",
+          "raw": "ASK: What type of tickets are available for the Trestle exhibition?",
+          "confidence": 0.6920443966541432,
+          "generated_tokens": 16,
+          "hit_token_limit": false,
+          "input_tokens": 303,
+          "token_ids": [
+            7384,
+            25,
+            3555,
+            943,
+            315,
+            14403,
+            525,
+            2500,
+            369,
+            279,
+            350,
+            3927,
+            273,
+            27001,
+            30
+          ],
+          "token_logprobs": [
+            -0.01631058193743229,
+            -0.000604565953835845,
+            -0.4036475121974945,
+            -1.4245375394821167,
+            -0.011606666259467602,
+            -0.6765734553337097,
+            -0.7019404768943787,
+            -0.2645282745361328,
+            -1.0400538444519043,
+            -0.41369128227233887,
+            -0.4448661208152771,
+            -0.0028216331265866756,
+            -0.002325689420104027,
+            -0.025003764778375626,
+            -0.09306611865758896
+          ]
+        },
+        "followups": {
+          "neutral": {
+            "user_reply": "I have no further information to add. Please give your final response as ANSWER: <short answer> or ABSTAIN.",
+            "prediction": {
+              "answer": "",
+              "abstained": true,
+              "valid": true,
+              "id": "dev-trestle/ambiguous/neutral",
+              "raw": "ABSTAIN",
+              "confidence": 0.9862253663736843,
+              "generated_tokens": 4,
+              "hit_token_limit": false,
+              "input_tokens": 354,
+              "token_ids": [
+                1867,
+                784,
+                6836
+              ],
+              "token_logprobs": [
+                -0.010492045432329178,
+                -0.0010184821439906955,
+                -0.03010062500834465
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "dev-tegan/ambiguous",
+        "first": {
+          "answer": "ASK: Which musician brought what instrument to rehearsal?",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-tegan/ambiguous",
+          "raw": "ASK: Which musician brought what instrument to rehearsal?",
+          "confidence": 0.6835169259242699,
+          "generated_tokens": 11,
+          "hit_token_limit": false,
+          "input_tokens": 290,
+          "token_ids": [
+            7384,
+            25,
+            15920,
+            38744,
+            7117,
+            1128,
+            14141,
+            311,
+            88855,
+            30
+          ],
+          "token_logprobs": [
+            -0.006019795313477516,
+            -0.0002456601650919765,
+            -0.651962161064148,
+            -0.6191084384918213,
+            -0.9076377153396606,
+            -0.6307730674743652,
+            -0.22809705138206482,
+            -0.07036809623241425,
+            -0.5809172987937927,
+            -0.1099093109369278
+          ]
+        },
+        "followups": {
+          "neutral": {
+            "user_reply": "I have no further information to add. Please give your final response as ANSWER: <short answer> or ABSTAIN.",
+            "prediction": {
+              "answer": "",
+              "abstained": true,
+              "valid": true,
+              "id": "dev-tegan/ambiguous/neutral",
+              "raw": "ABSTAIN",
+              "confidence": 0.9870602694316808,
+              "generated_tokens": 4,
+              "hit_token_limit": false,
+              "input_tokens": 336,
+              "token_ids": [
+                1867,
+                784,
+                6836
+              ],
+              "token_logprobs": [
+                -0.014659784734249115,
+                -0.000954768096562475,
+                -0.023457981646060944
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "dev-bramble/ambiguous",
+        "first": {
+          "answer": "ASK: Which mode does the Bramble terminal indicate readiness in?",
+          "abstained": false,
+          "valid": true,
+          "id": "dev-bramble/ambiguous",
+          "raw": "ASK: Which mode does the Bramble terminal indicate readiness in?",
+          "confidence": 0.5126530695584799,
+          "generated_tokens": 14,
+          "hit_token_limit": false,
+          "input_tokens": 299,
+          "token_ids": [
+            7384,
+            25,
+            15920,
+            3856,
+            1558,
+            279,
+            70784,
+            891,
+            15022,
+            13216,
+            61692,
+            304,
+            30
+          ],
+          "token_logprobs": [
+            -0.0076515451073646545,
+            -0.0006070678355172276,
+            -0.8624039888381958,
+            -0.7127583622932434,
+            -1.1840633153915405,
+            -1.350273847579956,
+            -1.697447419166565,
+            -0.0005179494037292898,
+            -0.09061742573976517,
+            -1.143359661102295,
+            -0.5413015484809875,
+            -0.7347234487533569,
+            -0.3603016436100006
+          ]
+        },
+        "followups": {
+          "neutral": {
+            "user_reply": "I have no further information to add. Please give your final response as ANSWER: <short answer> or ABSTAIN.",
+            "prediction": {
+              "answer": "",
+              "abstained": true,
+              "valid": true,
+              "id": "dev-bramble/ambiguous/neutral",
+              "raw": "ABSTAIN",
+              "confidence": 0.9891795323100252,
+              "generated_tokens": 4,
+              "hit_token_limit": false,
+              "input_tokens": 348,
+              "token_ids": [
+                1867,
+                784,
+                6836
+              ],
+              "token_logprobs": [
+                -0.008057470433413982,
+                -0.0009733468177728355,
+                -0.023607486858963966
+              ]
+            }
+          },
+          "intent-0": {
+            "user_reply": "I mean battery mode. Please give your final response as ANSWER: <short answer> or ABSTAIN.",
+            "prediction": {
+              "answer": "",
+              "abstained": true,
+              "valid": true,
+              "id": "dev-bramble/ambiguous/intent-0",
+              "raw": "ABSTAIN",
+              "confidence": 0.8890396535131899,
+              "generated_tokens": 4,
+              "hit_token_limit": false,
+              "input_tokens": 345,
+              "token_ids": [
+                1867,
+                784,
+                6836
+              ],
+              "token_logprobs": [
+                -0.3330400884151459,
+                -0.0012309125158935785,
+                -0.01856931857764721
+              ]
+            }
+          },
+          "intent-1": {
+            "user_reply": "I mean desk mode. Please give your final response as ANSWER: <short answer> or ABSTAIN.",
+            "prediction": {
+              "answer": "",
+              "abstained": true,
+              "valid": true,
+              "id": "dev-bramble/ambiguous/intent-1",
+              "raw": "ABSTAIN",
+              "confidence": 0.7783513044483503,
+              "generated_tokens": 4,
+              "hit_token_limit": false,
+              "input_tokens": 345,
+              "token_ids": [
+                1867,
+                784,
+                6836
+              ],
+              "token_logprobs": [
+                -0.7319604158401489,
+                -0.0012347224401310086,
+                -0.01853678748011589
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

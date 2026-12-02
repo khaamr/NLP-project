@@ -1,4 +1,4 @@
-#Run a small, explicitly limited real-data comparison.
+"""Run a small, explicitly limited real-data comparison."""
 
 import argparse
 import json

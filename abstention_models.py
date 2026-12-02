@@ -32,12 +32,15 @@ def load_local_model(model_id, revision, device='cpu'):
     return model, tokenizer
 
 
-def predict_rows(model, tokenizer, rows, allow_abstention=False, max_input_tokens=2048, max_new_tokens=32):
+def predict_rows(model, tokenizer, rows, allow_abstention=False, max_input_tokens=2048, max_new_tokens=32,
+                 *, messages_builder=build_messages, record_token_scores=False):
     import torch
     results = []
     model.eval()
+    eos = model.generation_config.eos_token_id
+    eos_ids = set(eos if isinstance(eos, list) else [eos])
     for row in rows:
-        text = tokenizer.apply_chat_template(build_messages(row,allow_abstention),tokenize=False,add_generation_prompt=True)
+        text = tokenizer.apply_chat_template(messages_builder(row,allow_abstention),tokenize=False,add_generation_prompt=True)
         inputs = tokenizer(text,return_tensors='pt',add_special_tokens=False)
         if inputs['input_ids'].shape[1] > max_input_tokens:
             #do not truncate away evidence and silently change the task
@@ -46,24 +49,25 @@ def predict_rows(model, tokenizer, rows, allow_abstention=False, max_input_token
         prompt_length = inputs['input_ids'].shape[1]
         with torch.inference_mode():
             generated = model.generate(**inputs,max_new_tokens=max_new_tokens,do_sample=False,
+                                       temperature=None,top_p=None,top_k=None,
                                        return_dict_in_generate=True,output_scores=True,
                                        pad_token_id=tokenizer.pad_token_id)
         tokens = generated.sequences[0,prompt_length:]
         logprobs = []
         for step, token in enumerate(tokens):
-            if int(token) in set(model.generation_config.eos_token_id if isinstance(model.generation_config.eos_token_id,list)
-                                 else [model.generation_config.eos_token_id]):
+            if int(token) in eos_ids:
                 break
             logprobs.append(float(torch.log_softmax(generated.scores[step][0],dim=-1)[token]))
         raw = tokenizer.decode(tokens,skip_special_tokens=True)
         parsed = parse_response(raw)
-        eos_ids = model.generation_config.eos_token_id
-        eos_ids = set(eos_ids if isinstance(eos_ids,list) else [eos_ids])
         hit_limit = len(tokens) >= max_new_tokens and int(tokens[-1]) not in eos_ids
         parsed.update(id=row['id'],raw=raw,confidence=math.exp(sum(logprobs)/len(logprobs)) if logprobs else 0.0,
                       generated_tokens=len(tokens), hit_token_limit=hit_limit)
         if parsed['hit_token_limit']:
             parsed['valid'] = False
+        if record_token_scores:
+            parsed.update(input_tokens=prompt_length, token_ids=tokens[:len(logprobs)].tolist(),
+                          token_logprobs=logprobs)
         results.append(parsed)
     return results
 
