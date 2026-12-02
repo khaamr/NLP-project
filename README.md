@@ -63,3 +63,5 @@ The [paired context-group audit](planning/uncertainty_audit_v1.md) adds explorat
 ## Development policy diagnosis
 
 The [policy notebook](notebooks/policy_diagnostics.ipynb) adds three exercises and two Plotly graphs explaining the strict policy’s zero coverage. On the 32 saved policy-selection questions, the lowest attainable risk with at least five answers is 37.5% for base and 30.0% for LoRA. Neither meets 10%. See [the audit](planning/policy_diagnostics_v1.md). These are retrospective development findings; no new policy or evaluation claim is adopted.
+
+The [adaptive follow-up](planning/adaptive_policy_diagnostics_v1.md) reconstructs the existing estimator from tuning predictions and reproduces its historical calibration settings. Both adaptive rankings still fail the 10% criterion; each reaches a minimum 28.6% error rate with seven answers on the saved policy sample. Adaptive coverage is lower than raw-confidence coverage at some looser budgets. The [executed notebook](notebooks/adaptive_policy_diagnostics.ipynb) shows the paired frontiers and counts. All 79 tests pass; fresh evaluation remains pending.

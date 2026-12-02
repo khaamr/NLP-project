@@ -78,3 +78,11 @@ Verified the SQuAD training source hash, original context-separated role members
 ## Notebook release checks
 
 The verifier now rejects an empty notebook collection and saved execution-error outputs in either notebook. Three regression tests cover missing files, a traceback in the second notebook, and preservation of successful output. All 67 project tests pass; both notebook schemas and all artifact hashes were checked. This check detects recorded failures; it does not itself re-execute notebooks or certify their research conclusions.
+
+## Adaptive development audit, December 2
+
+Reconstructed each adaptive correctness estimator from the original tuning predictions and source contexts. Calibration-role temperatures and policy-role 10% thresholds reproduce the historical settings. The complete raw-confidence comparator also reproduces its saved JSON. Both adaptive rankings have a lowest attainable risk of 2/7 with at least five answers, still above 10%. No new model outputs, held-out scoring or policy selection occurred.
+
+All 79 tests pass, including 12 new reconstruction and separation checks. All three code cells in the new standalone adaptive notebook executed in a fresh Jupyter kernel with a Plotly white-theme figure. The full verifier checked three notebook schemas, syntax, comment style, artifact checksums and the original data hashes, answer spans and context splits. Historical experiments, earlier notebooks, frozen holdouts and the literature-review PDF are preserved. See [the procedure and limitations](planning/adaptive_policy_diagnostics_v1.md).
+
+The full check also exposed an existing uppercase opening comment in `scripts/run_research.py` that violated the verifier's comment-style contract and differed from the prior checksum. Restored its original module docstring; no runner behavior changed.

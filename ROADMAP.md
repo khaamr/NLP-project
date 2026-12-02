@@ -1,7 +1,7 @@
 # Project roadmap
 
 **Project:** Detecting Ambiguity and Unanswerable Questions with LLMs  
-**Updated:** November 21, 2026  
+**Updated:** December 2, 2026  
 **Status:** assignment and literature review delivered; empirical research remains exploratory.
 
 This roadmap tracks verifiable outcomes. Work now continues on explicit requests; the previous automation was removed by the user. Keep changes focused, validate them, and coordinate through contribution branches and pull-request review. Unsuccessful experiments must be reported honestly.
@@ -91,3 +91,9 @@ GitHub collaborator `avv524` has write access. The format change was merged in P
 
 - [x] Diagnose the strict raw-confidence policy on saved policy-role predictions: [audit](planning/policy_diagnostics_v1.md). Preserve all historical thresholds and fresh holdouts.
 - [ ] Review the next operating points before any fresh evaluation. The adaptive ranking is not covered by this diagnostic.
+
+## December 2: adaptive development ranking
+
+- [x] Reconstruct the historical adaptive estimator from tuning predictions, verify calibration settings and compare valid-answer development frontiers: [adaptive audit](planning/adaptive_policy_diagnostics_v1.md).
+- [x] Add an executed diagnostic notebook and regression checks for fitting-role separation, evidence replay and output preservation. All 79 tests pass.
+- [ ] Review operating points and the frozen evaluation protocol before fresh generation. Both adaptive rankings still fail the 10% empirical criterion with at least five answers; this contribution selects no new policy.
