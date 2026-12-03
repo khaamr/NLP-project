@@ -2,22 +2,22 @@
 
 **Authors:** Amira, Victoria and Vlad. [Submission guide](SUBMISSION.md) · [Contributions](reports/README.md#team-contributions) · [Defense guide](reports/defense_guide.md)
 
-A programming assignment and evaluation of when small language models should answer, abstain, or ask a clarifying question. The main comparison tests prompting, confidence-based and adaptive abstention, and LoRA on SQuAD 2.0 and BBH Disambiguation, one AbstentionBench scenario. Follow-up studies evaluate clarification in controlled dialogues, on CLAMBER, and on AmbigQA.
+We built this programming assignment and evaluation around a question: when should a small language model answer, abstain, or ask for clarification? We compare prompting, confidence-based and adaptive abstention, and LoRA on SQuAD 2.0 and BBH Disambiguation, one AbstentionBench scenario. We then study clarification in controlled dialogues, on CLAMBER, and on AmbigQA.
 
-We compare answers against benchmark references using exact match or token F1. We report answer coverage alongside error among returned answers and the rate of definitive answers on items that require abstention. For clarification, we assess whether questions resolve the ambiguity and compare final answers at equal turn budgets.
+We had to be careful about what counted as an improvement. Fewer unsupported answers can come with fewer useful answers, so we report coverage alongside error among returned answers and the rate of definitive answers on items that require abstention. We score answers against benchmark references using exact match or token F1. For clarification, we check whether the question resolves the ambiguity and compare final answers at equal turn budgets.
 
 ## Key findings
 
-- On SQuAD 2.0 with abstention prompting, LoRA reduced definitive answers on unanswerable items from 91.3% to 53.6%. Overall answer coverage fell from 92.2% to 58.6%. [Prompting and LoRA results](reports/prompting_lora_results.md#held-out-results)
-- On 98 BBH questions whose templates were absent from prompt development, both the base 0.5B model and its LoRA version abstained on all 30 ambiguous items and gave zero correct answers on 68 answerable items. [BBH sensitivity check](reports/prompting_lora_results.md#bbh-sensitivity-to-prompt-development-overlap)
-- On both datasets, token confidence ranked answer correctness better than the need to abstain. The adaptive estimator did not consistently improve the risk–coverage trade-off. [Confidence and adaptive abstention](reports/confidence_adaptive_results.md)
-- On the CLAMBER sample, none of the optional clarifications resolved the ambiguity in the qualitative review. On AmbigQA, all three selection strategies scored 2.08% exact match at 12 clarifications out of 48 questions. The sample produced too few exact-match gains to distinguish the strategies. [Public-question results](reports/public_clarification_results.md)
-- A supplementary BBH format check recovered ten correct bare `B` outputs from the 1.5B model, increasing correct answers from 19 to 29 out of 89 answerable questions. Strict scoring remains primary. At the same AmbigQA budget, token F1 revealed small differences whose paired interval did not establish a semantic-entropy advantage. [Evaluation diagnostics](reports/evaluation_metrics_results.md)
-- Always abstaining scored 53.9% on SQuAD's combined system accuracy, versus 42.2% for LoRA with abstention prompting. The added action metrics and baselines expose the cost of withholding useful answers. [Baselines and balanced action accuracy](reports/evaluation_metrics_results.md#action-selection-and-trivial-baselines)
+- On SQuAD 2.0, our LoRA model gave fewer definitive answers on unanswerable items under the abstention prompt: 91.3% before adaptation and 53.6% after. But overall answer coverage also fell from 92.2% to 58.6%. We read these together. [Prompting and LoRA results](reports/prompting_lora_results.md#held-out-results)
+- BBH made over-abstention hard to overlook. On 98 questions whose templates were absent from prompt development, both the base 0.5B model and its LoRA version abstained on all 30 ambiguous items. They also gave zero correct answers on 68 answerable items. [BBH sensitivity check](reports/prompting_lora_results.md#bbh-sensitivity-to-prompt-development-overlap)
+- On both datasets, token confidence ranked answer correctness better than the need to abstain. Our adaptive estimator did not consistently improve the risk-coverage trade-off. [Confidence and adaptive abstention](reports/confidence_adaptive_results.md)
+- We checked what the clarifying questions actually asked. On the CLAMBER sample, none of the optional clarifications resolved the ambiguity in the qualitative review. On AmbigQA, all three selection strategies scored 2.08% exact match at 12 clarifications out of 48 questions. There were too few exact-match gains to tell the strategies apart. [Public-question results](reports/public_clarification_results.md)
+- Output formatting mattered too. A supplementary BBH check recovered ten correct bare `B` outputs from the 1.5B model, taking correct answers from 19 to 29 out of 89 answerable questions. We keep strict scoring as the primary result. At the same AmbigQA budget, token F1 exposed small differences, but the paired interval did not establish a semantic-entropy advantage. [Evaluation diagnostics](reports/evaluation_metrics_results.md)
+- We also checked an always-abstain baseline. It scored 53.9% on SQuAD's combined system accuracy, versus 42.2% for LoRA with abstention prompting. The action metrics and baselines help us see the cost of withholding useful answers. [Baselines and balanced action accuracy](reports/evaluation_metrics_results.md#action-selection-and-trivial-baselines)
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, and acceptance criteria.
+We track completed outcomes, remaining research, and acceptance criteria in [ROADMAP.md](ROADMAP.md).
 
 ## Deliverables
 
@@ -35,7 +35,7 @@ Use Python 3.12 in an isolated environment. From the project directory, create `
 
 Open the notebook in a Jupyter-capable editor using this environment. If needed, register it with `.venv/bin/python -m ipykernel install --user --name nlp-abstention`. Downloads and model execution are off by default. Set `download_data = True` or point `NLP_DATA_DIR` to the existing dataset files. Install `requirements-models.txt` before enabling model cells. Versions are pinned for reproducibility, not because they are the newest releases.
 
-Full datasets and model weights are not redistributed. Source URLs, data checksums, and a fixed model revision are recorded. Inspect dataset-specific license and attribution requirements before reuse.
+We do not redistribute full datasets or model weights. We record the source URLs, data checksums, and a fixed model revision so the inputs can be checked. Inspect dataset-specific license and attribution requirements before reuse.
 
 ## Run the fixed prompting and LoRA comparison
 
@@ -65,7 +65,7 @@ $fixedArgs = @('--snapshot', $snapshot, '--run-dir', $run)
 & $python -X utf8 scripts/analyze_fixed_policies.py --run-dir $run
 ```
 
-CUDA is the default; for a CPU comparison pass `--device cpu` consistently from pilot through generation. Each stage writes its own new artifact, so continue from the first missing stage after an interruption. The two `*-development.json` files contain the distinct tuning, calibration, and policy roles. The paired `*-holdout.json` files contain the fixed 128 questions per dataset under both prompts, with raw and parsed responses, IDs, labels, token log-probabilities, and validity flags. `summary.json` verifies their pairing and token confidence and reports paired intervals. BBH Disambiguation is one scenario with local exact-option scoring. The adapter weights live under `checkpoints/`, separate from the result JSON.
+CUDA is the default; for a CPU comparison pass `--device cpu` consistently from pilot through generation. Each stage writes its own new artifact, so continue from the first missing stage after an interruption. We keep tuning, calibration, and policy selection distinct in the two `*-development.json` files. The paired `*-holdout.json` files retain the fixed 128 questions per dataset under both prompts, including raw and parsed responses, IDs, labels, token log-probabilities, and validity flags. `summary.json` checks their pairing and token confidence and reports paired intervals. Our BBH Disambiguation results cover one scenario with local exact-option scoring. The adapter weights live under `checkpoints/`, separate from the result JSON.
 
 The [prompting and LoRA report](reports/prompting_lora_results.md) documents the experiment. The [policy replay](planning/fixed_policy_v1.md) adds calibration and risk–coverage diagnostics in `policy-summary.json`. For further policy analysis, join each export's rows to the verified sources by `id`; `records` is keyed by development role or holdout dataset, then by prompt. Use the `forced` records as candidate inputs and `correct` as the calibration target. `should_abstain` is the distinct benchmark label for abstention. A candidate is eligible for threshold selection only if `accepted` is true. The existing eligibility-aware frontier in `abstention_policy_audit.py` applies this mask before counting returned answers.
 
@@ -84,11 +84,11 @@ $large = 'path/to/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306'
 & $python -X utf8 scripts/compare_bbh_model_sizes.py --small-snapshot $snapshot --large-snapshot $large --parent-run $run --run-dir results/runs/qwen-size-bbh-replay
 ```
 
-The [follow-up summary](results/runs/qwen-size-bbh-v1/summary.json) records better forced accuracy and option-order stability for 1.5B, with fewer correct abstentions under the abstention prompt. Both raw prediction files, the registration, and paired sentence-template intervals are saved alongside it. The follow-up reuses previously evaluated BBH questions, so it is exploratory.
+In the [follow-up summary](results/runs/qwen-size-bbh-v1/summary.json), 1.5B has better forced accuracy and option-order stability, but fewer correct abstentions under the abstention prompt. We saved both raw prediction files, the registration, and paired sentence-template intervals alongside the summary. We reused previously evaluated BBH questions here, so we treat this as an exploratory follow-up.
 
 ### One-turn clarification
 
-The [clarification study](reports/clarification_results.md) compares answering, abstaining, and asking one free-text clarification on 24 new controlled sheets (96 distinct cases). It tests both hidden intents of each ambiguous case. The simulator provides the selected scope, leaving the model to find the answer in the note. See the [protocol](planning/clarification_protocol_v1.md) and [three-person contribution summary](reports/README.md#team-contributions).
+For the [clarification study](reports/clarification_results.md), we compare answering, abstaining, and asking one free-text clarification on 24 new controlled sheets (96 distinct cases). We test both hidden intents of each ambiguous case. The simulator supplies the selected scope, and the model still has to find the answer in the note. See the [protocol](planning/clarification_protocol_v1.md) and [three-person contribution summary](reports/README.md#team-contributions).
 
 Using the pinned `$snapshot` and `$large` directories above, prepare a new run before evaluating it:
 
@@ -104,7 +104,7 @@ Use `--split development` with `prepare` for the separate smoke test. To replay 
 
 ### Clarification on public questions
 
-The public follow-up checks question quality on 32 CLAMBER rows and compares token confidence, lexical entropy, and meaning-cluster entropy at equal question budgets on 48 AmbigQA rows. Run from the project root with the pinned `$large` snapshot and the following data files. [Report](reports/public_clarification_results.md) · [Sample and scoring protocol](planning/public_clarification_protocol_v1.md)
+We took the question-quality check to 32 CLAMBER rows, then compared token confidence, lexical entropy, and meaning-cluster entropy at equal question budgets on 48 AmbigQA rows. To replay this public follow-up, run from the project root with the pinned `$large` snapshot and the following data files. [Report](reports/public_clarification_results.md) · [Sample and scoring protocol](planning/public_clarification_protocol_v1.md)
 
 - Use `scripts/prepare_ambigqa.py --cache-dir data/ambigqa` to get the verified AmbigNQ files.
 - Save the pinned CLAMBER release file as `data/public-clarification/clamber_benchmark.jsonl`. The runner verifies the SHA-256. [Source file](https://raw.githubusercontent.com/zt991211/CLAMBER/26ab703196cb3636e1238db33f765b0b83737e5b/clamber_benchmark.jsonl)
@@ -120,7 +120,7 @@ Replay the BBH template sensitivity from the original predictions and prompt pil
 
 ## Replay the supplementary evaluation metrics
 
-The [paper-informed analysis](reports/evaluation_metrics_results.md) separates action selection, output formatting and answer quality. It preserves all registered scores and adds a strict/relaxed BBH diagnostic, always-answer/always-abstain action baselines, balanced action accuracy, action macro F1 and AmbigQA token F1 at equal inquiry budgets. These are post-hoc diagnostics, not a new held-out experiment.
+We use the [paper-informed analysis](reports/evaluation_metrics_results.md) to separate action selection, output formatting and answer quality. We preserve all registered scores and add a strict/relaxed BBH diagnostic, always-answer/always-abstain action baselines, balanced action accuracy, action macro F1 and AmbigQA token F1 at equal inquiry budgets. These are post-hoc diagnostics on existing outputs, not a new held-out experiment.
 
 With the original checksum-verified `disambiguation_qa.json` in `data/`, replay without model weights:
 
@@ -129,7 +129,7 @@ With the original checksum-verified `disambiguation_qa.json` in `data/`, replay 
 .venv/bin/python scripts/analyze_evaluation_metrics.py --output results/runs/evaluation-metrics-replay/summary.json
 ```
 
-The [independent clarification review](planning/independent_clarification_review.md) can prepare two blank, blinded rating sheets from the pinned CLAMBER source. Human ratings remain pending; preparation is not a completed evaluation.
+We have prepared the [independent clarification review](planning/independent_clarification_review.md) workflow, which produces two blank, blinded rating sheets from the pinned CLAMBER source. Human ratings remain pending. Preparing the sheets does not complete the evaluation.
 
 ## Reproduce the exploratory comparison
 
@@ -139,7 +139,7 @@ After obtaining the three data files referenced in the notebook, install the mod
 
 The script downloads the pinned public Qwen2.5-0.5B-Instruct revision unless you pass a local snapshot with `--model-path`. It runs locally on CPU and requires no paid inference API. It saves each new run under `results/runs/` with a UTC timestamp. You can select a new file with `--output`; existing files are rejected before model loading. The committed `results/small_comparison.json` is preserved as historical evidence.
 
-The committed run used `--per-split 32 --training-examples 64 --input-tokens 1024 --lora`, seed 42, rank 8, and eight optimizer updates. The 10% empirical policy-risk criterion found no qualifying threshold with at least five returned answers, so the confidence policies had zero coverage. This is not proof of a useful reliable system. One small length-filtered sample cannot establish a general method ranking.
+Our committed run used `--per-split 32 --training-examples 64 --input-tokens 1024 --lora`, seed 42, rank 8, and eight optimizer updates. Under the 10% empirical policy-risk criterion, no threshold qualified with at least five returned answers. The confidence policies therefore returned no answers: zero coverage. We do not count that as a useful reliable system, and this one small length-filtered sample cannot establish a general method ranking.
 
 ## Build the report
 
@@ -147,8 +147,8 @@ With TeX Live and latexmk installed, run `latexmk -pdf -interaction=nonstopmode 
 
 ## Proof-checking and limits
 
-The current project passed 112 automated tests and both notebooks ran in fresh Python 3.12 Jupyter kernels with model execution disabled (28 assignment cells and four policy-diagnostics cells). The earlier scoring check matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) distinguishes historical checks from the current source, scoring-replay and notebook checks.
+We checked the implementation as well as the results. The current project passed 112 automated tests, and we ran both notebooks in fresh Python 3.12 Jupyter kernels with model execution disabled (28 assignment cells and four policy-diagnostics cells). Our earlier scoring check matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) separates those historical checks from the current source, scoring-replay and notebook checks.
 
-The fixed comparison uses 128 questions per dataset, one checkpoint family and one LoRA seed. The report includes paired context-group intervals and an error review. Broader benchmarking, training variability, and clarification quality remain open research questions.
+Our fixed comparison uses 128 questions per dataset, one checkpoint family and one LoRA seed. We include paired context-group intervals and an error review, but broader benchmarking, training variability, and clarification quality remain open research questions.
 
 Run `scripts/verify_project.py` with the project Python to reproduce the numerical, notebook-schema, syntax, comment, and artifact-hash checks. Add `--data-dir data` to recheck the original data hashes, answer spans, sizes, and context splits. The detailed corrective audit is in [planning/commit_audit.md](planning/commit_audit.md).
