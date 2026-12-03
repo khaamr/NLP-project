@@ -1,27 +1,13 @@
 # Contributing
 
-## Prepare a change
+Start a focused branch from `main`. Use Python 3.12 and the [reproduction guide](REPRODUCING.md).
 
-Create a branch from the latest `main` and keep each pull request focused on one change. Use the Python 3.12 environment and dependency setup described in [README.md](README.md).
-
-## Validate the change
-
-Run the automated tests from the project root:
-
-```sh
-.venv/bin/python -m unittest discover -s tests -v
-```
-
-Run the project verification checks:
+Before opening a pull request, run:
 
 ```sh
 .venv/bin/python scripts/verify_project.py
 ```
 
-If the original datasets are available, add `--data-dir data` to the verification command to check data hashes, answer spans, sizes, and context splits.
+For experiments, record the command, seed, split, checkpoint revision and limitations. Write new runs to new paths and retain raw responses. Keep registered records intact; use the [archived source](REPRODUCING.md#replay-saved-results) for historical replay. Describe the change and checks actually performed in the pull request.
 
-For experiment changes, record the command, seed, data split, model revision, and limitations. Preserve committed historical results and write new runs to a new output file, as described in the README.
-
-## Open a pull request
-
-Describe the change, list the checks actually performed, and state any remaining limitations. Documentation-only changes should be checked for consistency with the existing instructions.
+[Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/CONTRIBUTING.md)

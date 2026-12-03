@@ -1,5 +1,7 @@
-# Answerability probe execution revision
+# Answerability execution revision
 
-On December 2, 2026, before evaluating either checkpoint's scores, the 1.5B stage was interrupted twice while running near the GPU memory limit. Version 1 preserved its registration, the first code manifest, the exact runner bytes, and the completed 0.5B export. No 1.5B export or comparative summary was produced. [Registration](../results/runs/answerability-probe-v1/registration.json) · [Original runner](../results/runs/answerability-probe-v1/registered_runner.py.txt)
+The first 1.5B attempt ran out of GPU memory twice; v1 saved only 0.5B and is not the comparative result. V2 reduced batching from eight to two, cleared cached memory and recollected both checkpoints.
 
-Version 2 processes two classifier prompts per batch instead of eight and releases the CUDA allocator cache after the classifier stage before generation. This can cause small numerical differences in the logits. Both checkpoints are collected again. Inputs, prompt labels, decoding, ranking rules, metrics, and bootstrap settings remain as registered. [Protocol](answerability_probe_v1.md)
+Data, prompts, metrics and selection were unchanged. Floating-point differences remain possible. The 0.5B candidate records matched across versions; the largest oriented-margin change was 0.000081. Use the v2 outputs for the [completed comparison](../reports/answerability_probe_results.md).
+
+[Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/planning/answerability_probe_execution_v2.md)
