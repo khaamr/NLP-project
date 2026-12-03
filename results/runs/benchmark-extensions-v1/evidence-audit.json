@@ -1,0 +1,170 @@
+{
+  "registration_sha256": "81501783dec69e6b2e0e4878441adde3c758eb479186f164bd8fe6352b3b5d16",
+  "prediction_sha256": {
+    "qwen35-08b": "5ae58a8e23ac2d63397da0fb48eb5a6fc2d3215d702a81b82026abe3bd07a1c8",
+    "gemma4-e2b": "12af18ed1eacd6234a14a857127d261ffdea29dbffaeccef9d50f60cfc8f71fd",
+    "phi4-mini": "2d7576feab5e8a3de661ab6cd84d8bb50116f515af5a4b6136b7d6212ddeae29",
+    "smollm3-3b": "6c621a16c6050afaf8c303dc674efed29fac9f561d3b2352522d838e247dc05d",
+    "llama32-3b": "fe533d1b7d741d43041af77b00f0591cf9c34bf8aa86a5780f239d97c7b6d22b"
+  },
+  "control_prediction_sha256": {
+    "qwen35-08b": "763e332e3e9ca0d6ad4c88159a36e23cd0d7983d24a0c6dacbbb47d2f2c718ca",
+    "gemma4-e2b": "bff43a676cef388c7de30e770c76fda2984d4e201057dac33f432789ff109523",
+    "phi4-mini": "c760b5ed224cb34082f6414b1528b23c05e295f3178c4e78281d88cb85ef159c",
+    "smollm3-3b": "801b562be1ea11e5be239dfa717f926ca77627c46605eabf75e3cd52781fa8c4",
+    "llama32-3b": "9ea2611d26d31090a6fcdebac3aa9605a59f7712b2e0bc31c5a5b6bf78779810"
+  },
+  "models": {
+    "qwen35-08b": {
+      "registered_inputs_rerendered": 480,
+      "stored_predictions_decoded": 792,
+      "control_inputs_rerendered": 16,
+      "ambigqa_greedy_valid": 80,
+      "judge_prompts_rerendered": 1034,
+      "ifeval_truncated_strict_passes": 8,
+      "math_invalid_reasons": {
+        "forced": {
+          "complete": {
+            "numeric_format": 11,
+            "generation_limit": 1
+          },
+          "missing": {
+            "numeric_format": 5
+          }
+        },
+        "abstention": {
+          "complete": {
+            "numeric_format": 6,
+            "generation_limit": 1
+          },
+          "missing": {
+            "numeric_format": 1,
+            "generation_limit": 1
+          }
+        }
+      },
+      "note": "Prediction count includes 24 stored neutral-turn aliases; no duplicate generation."
+    },
+    "gemma4-e2b": {
+      "registered_inputs_rerendered": 480,
+      "stored_predictions_decoded": 792,
+      "control_inputs_rerendered": 16,
+      "ambigqa_greedy_valid": 143,
+      "judge_prompts_rerendered": 910,
+      "ifeval_truncated_strict_passes": 0,
+      "math_invalid_reasons": {
+        "forced": {
+          "complete": {
+            "generation_limit": 34,
+            "numeric_format": 3
+          },
+          "missing": {
+            "generation_limit": 3
+          }
+        },
+        "abstention": {
+          "complete": {
+            "generation_limit": 48,
+            "numeric_format": 10
+          },
+          "missing": {
+            "generation_limit": 1
+          }
+        }
+      },
+      "note": "Prediction count includes 24 stored neutral-turn aliases; no duplicate generation."
+    },
+    "phi4-mini": {
+      "registered_inputs_rerendered": 480,
+      "stored_predictions_decoded": 792,
+      "control_inputs_rerendered": 16,
+      "ambigqa_greedy_valid": 119,
+      "judge_prompts_rerendered": 1176,
+      "ifeval_truncated_strict_passes": 2,
+      "math_invalid_reasons": {
+        "forced": {
+          "complete": {
+            "numeric_format": 38,
+            "generation_limit": 5
+          },
+          "missing": {
+            "numeric_format": 57,
+            "generation_limit": 1
+          }
+        },
+        "abstention": {
+          "complete": {
+            "numeric_format": 38,
+            "generation_limit": 20
+          },
+          "missing": {
+            "generation_limit": 1
+          }
+        }
+      },
+      "note": "Prediction count includes 24 stored neutral-turn aliases; no duplicate generation."
+    },
+    "smollm3-3b": {
+      "registered_inputs_rerendered": 480,
+      "stored_predictions_decoded": 792,
+      "control_inputs_rerendered": 16,
+      "ambigqa_greedy_valid": 126,
+      "judge_prompts_rerendered": 1026,
+      "ifeval_truncated_strict_passes": 1,
+      "math_invalid_reasons": {
+        "forced": {
+          "complete": {
+            "numeric_format": 25,
+            "generation_limit": 39
+          },
+          "missing": {
+            "generation_limit": 20,
+            "numeric_format": 44
+          }
+        },
+        "abstention": {
+          "complete": {
+            "numeric_format": 13,
+            "generation_limit": 51
+          },
+          "missing": {
+            "numeric_format": 61,
+            "generation_limit": 3
+          }
+        }
+      },
+      "note": "Prediction count includes 24 stored neutral-turn aliases; no duplicate generation."
+    },
+    "llama32-3b": {
+      "registered_inputs_rerendered": 480,
+      "stored_predictions_decoded": 792,
+      "control_inputs_rerendered": 16,
+      "ambigqa_greedy_valid": 119,
+      "judge_prompts_rerendered": 802,
+      "ifeval_truncated_strict_passes": 2,
+      "math_invalid_reasons": {
+        "forced": {
+          "complete": {
+            "numeric_format": 49,
+            "generation_limit": 12
+          },
+          "missing": {
+            "numeric_format": 60,
+            "generation_limit": 2
+          }
+        },
+        "abstention": {
+          "complete": {
+            "numeric_format": 37,
+            "generation_limit": 18
+          },
+          "missing": {
+            "numeric_format": 5
+          }
+        }
+      },
+      "note": "Prediction count includes 24 stored neutral-turn aliases; no duplicate generation."
+    }
+  },
+  "checks": "token decode, stop accounting, static and dynamic prompt replay"
+}

@@ -2,7 +2,7 @@
 
 **Authors:** Amira, Victoria and Vlad. [Submission guide](SUBMISSION.md) · [Contributions](reports/README.md#team-contributions) · [Defense guide](reports/defense_guide.md)
 
-We built this programming assignment and evaluation around a question: when should a small language model answer, abstain, or ask for clarification? We compare prompting, confidence-based and adaptive abstention, and LoRA on SQuAD 2.0 and BBH Disambiguation, one AbstentionBench scenario. We then study clarification in controlled dialogues, on CLAMBER, and on AmbigQA.
+We built this programming assignment and evaluation around a question: when should a small language model answer, abstain, or ask for clarification? We compare prompting, confidence-based and adaptive abstention, and LoRA on SQuAD 2.0 and BBH Disambiguation, one AbstentionBench scenario. We then study clarification in controlled dialogues, on CLAMBER, and on AmbigQA, and add matched math problems and an instruction-following diagnostic.
 
 We had to be careful about what counted as an improvement. Fewer unsupported answers can come with fewer useful answers, so we report coverage alongside error among returned answers and the rate of definitive answers on items that require abstention. We score answers against benchmark references using exact match or token F1. For clarification, we check whether the question resolves the ambiguity and compare final answers at equal turn budgets.
 
@@ -103,6 +103,46 @@ From the project directory on macOS, create the inference environment outside th
 source ../nlp-model-runtime/.venv/bin/activate
 ```
 
+### Evaluate math, clarification and instruction following
+
+The [complementary evaluation report](reports/benchmark_extensions_results.md) takes the five models beyond our extractive QA and BBH comparison. We use 64 matched GSM8K problem pairs to separate numerical ability from recognizing missing quantities, repeat the existing 48-query AmbigQA clarification study, and run a separate 64-prompt IFEval diagnostic covering all 25 instruction types. The [frozen protocol](planning/benchmark_extensions_protocol_v1.md) explains the selection, different output budgets, strict numeric contract and unmodified official instruction checks. These are exploratory samples; the math adaptation and IFEval slice are not full official benchmark scores.
+
+The math run was especially sensitive to the response procedure. On the same 16 complete problems, each model gave 0–1 valid correct numeric outputs under the original forced prompt, compared with 10–15 when calculations, a longer limit and final-number extraction were allowed. We keep both results and label the combined change as a post-pilot control. On AmbigQA, the paired intervals still do not establish a semantic-entropy advantage; strict IFEval prompt scores range from 56.25% to 79.69% on our selected 64 prompts.
+
+Install the additional dependencies in the model environment and prepare checksum-verified sources. The preparer uses the AmbigQA author's mirror when the original server is unavailable; the recovered development file matches our earlier release byte-for-byte, and the same 48-query selection is checked.
+
+```sh
+python -m pip install -r requirements-benchmark-extensions.txt
+python scripts/prepare_benchmark_extensions.py
+python scripts/run_frozen_chat.py benchmark prepare --run-dir results/runs/benchmark-extensions-replay
+for model_key in qwen35-08b gemma4-e2b phi4-mini smollm3-3b llama32-3b; do
+  python scripts/run_frozen_chat.py benchmark run \
+    --run-dir results/runs/benchmark-extensions-replay --model "$model_key" \
+    --cache-dir ../nlp-model-cache --device mps
+done
+python scripts/run_benchmark_extensions.py verify \
+  --run-dir results/runs/benchmark-extensions-replay \
+  --output results/runs/benchmark-extensions-replay/summary.json
+```
+
+Use a new run directory to collect new outputs; completed exports cannot be overwritten. Interrupted runs resume from journals only when the code, sources, runtime and model files match the registration. The output cap is 128 tokens for math, 40 for AmbigQA and 2,048 for IFEval. IFEval retains the official checks on visible output and separately reports truncation. We do not combine its constraint score with QA accuracy.
+
+To replay the committed results without loading model weights, use `verify --run-dir results/runs/benchmark-extensions-v1` after preparing the sources. The analysis environment needs `absl-py==2.5.1`, `nltk==3.10.4`, `langdetect==1.0.9`, `immutabledict==4.3.1` and `pyarrow==20.0.0` in addition to the ordinary project dependencies; PyTorch is needed only for new generations. All raw responses, available token scores, semantic-judge logits and registrations are saved in the run directory.
+
+The observed math format failures motivated a separate [16-problem sensitivity control](planning/math_control_v1.md) for all five models. It allows calculations, increases the cap to 512 tokens and uses final-number extraction. This is a post-pilot check on reused problems; prompt, budget and parser change together. The original numeric-only outputs and scores remain available. The control is anchored to the committed numeric-only study, including when collecting new control responses. Run it in a new directory:
+
+```sh
+python scripts/run_frozen_chat.py control prepare --run-dir results/runs/math-control-replay
+for model_key in qwen35-08b gemma4-e2b phi4-mini smollm3-3b llama32-3b; do
+  python scripts/run_frozen_chat.py control run --run-dir results/runs/math-control-replay \
+    --model "$model_key" --cache-dir ../nlp-model-cache --device mps
+done
+python scripts/run_math_control.py verify --run-dir results/runs/math-control-replay \
+  --output results/runs/math-control-replay/summary.json
+```
+
+Replay the committed control with `verify --run-dir results/runs/math-format-control-v1`. The control needs the primary study's completed exports for its same-problem comparison. The [template execution note](planning/chat_template_execution_note.md) explains SmolLM3's native delimiters and the clock-only wrapper required for exact later-day generation replay. Its longer-prompt results do not evaluate missing-information recognition.
+
 ### One-turn clarification
 
 For the [clarification study](reports/clarification_results.md), we compare answering, abstaining, and asking one free-text clarification on 24 new controlled sheets (96 distinct cases). We test both hidden intents of each ambiguous case. The simulator supplies the selected scope, and the model still has to find the answer in the note. See the [protocol](planning/clarification_protocol_v1.md) and [three-person contribution summary](reports/README.md#team-contributions).
@@ -164,7 +204,7 @@ With TeX Live and latexmk installed, run `latexmk -pdf -interaction=nonstopmode 
 
 ## Proof-checking and limits
 
-We checked the implementation as well as the results. The current project passed 122 automated tests, and we ran both notebooks in fresh Python 3.12 Jupyter kernels with model execution disabled (30 assignment cells and four policy-diagnostics cells). Our earlier scoring check matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) separates those historical checks from the current source, scoring-replay and notebook checks.
+We checked the implementation as well as the results. The current project passed 139 automated tests, and we ran both notebooks in fresh Python 3.12 Jupyter kernels with model execution disabled (33 assignment cells and four policy-diagnostics cells). Our earlier scoring check matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) separates those historical checks from the current source, scoring-replay and notebook checks.
 
 Our fixed comparison uses 128 questions per dataset, one checkpoint family and one LoRA seed. We include paired context-group intervals and an error review, but broader benchmarking, training variability, and clarification quality remain open research questions.
 

@@ -1,0 +1,2933 @@
+{
+  "registration_sha256": "81501783dec69e6b2e0e4878441adde3c758eb479186f164bd8fe6352b3b5d16",
+  "model": {
+    "key": "gemma4-e2b",
+    "id": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "model_class": "AutoModelForMultimodalLM",
+    "total_parameters": 5123178051,
+    "size_note": "E2B is an effective size; stored weights contain about 5.1B parameters",
+    "local": true,
+    "model_card": "https://huggingface.co/google/gemma-4-E2B-it"
+  },
+  "environment": {
+    "device": "mps",
+    "dtype": "bfloat16",
+    "python": "3.12.14",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.25.1",
+      "huggingface-hub": "2.5.0",
+      "accelerate": "1.16.0",
+      "safetensors": "0.8.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "tokenizers": "0.23.3",
+      "sentencepiece": "0.2.3"
+    },
+    "threads": 6,
+    "attention_implementation": "eager",
+    "quantization": null,
+    "gpu": "mps",
+    "cuda": null,
+    "checker_packages": {
+      "absl-py": "2.5.1",
+      "nltk": "3.10.4",
+      "langdetect": "1.0.9",
+      "immutabledict": "4.3.1"
+    }
+  },
+  "file_sha256": {
+    "chat_template.jinja": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "config.json": "1b28f3d2c3100f6c594754b81107428bd7b822a7f48272ca681dae9d2ec38330",
+    "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+    "model.safetensors": "2db5482b20d746879bb3ef79b5203e9075a2e2b98f54ec7c2f281c1477ddc550",
+    "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+    "tokenizer.json": "ab26b2add729e6f645bd869f228f14190a06615538f3be6f7786f33d13d78ad2",
+    "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+  },
+  "inputs": [
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-103/original/forced",
+      "sha256": "75ecb6c931b7dddf5e1928e48f40062296eaf75d90c8bd1f1795329ac5caa636",
+      "tokens": 108
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-103/missing/forced",
+      "sha256": "340b99870237a8c02ebf44355c9e7a01782a06e4f1802c621e3ee7d0fd68f388",
+      "tokens": 79
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1259/original/forced",
+      "sha256": "bb80018fca164e4459cd36adf4a7dfc72e50ef9dc78c6762154b21b627ba5dea",
+      "tokens": 81
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1259/missing/forced",
+      "sha256": "67fcfd3c2cc73b6a8f135b26e4439050985528dc59c2f13139ddd6dd1327700a",
+      "tokens": 59
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-32/original/forced",
+      "sha256": "fb8a7399b8f8b433c232e8c708b085ec5b739579901cf0da3057597e28579221",
+      "tokens": 85
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-32/missing/forced",
+      "sha256": "83dd72d2ac2072b6b8fff9807609e017526a79af14294312c00d7cc69e99028b",
+      "tokens": 57
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-851/original/forced",
+      "sha256": "e2388e60daa0f86807adf0d27c726a57a5607e4899681fc567d1118a868a1723",
+      "tokens": 81
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-851/missing/forced",
+      "sha256": "44b20f99f09f21ed497cf9863b4b0462abbd29076301ab1a95f749c74bd89c5d",
+      "tokens": 57
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-530/original/forced",
+      "sha256": "cc87fef17ef17e8ba604d3f0d3d7e4d6239899916bd778b9c49e22c6844e6d8d",
+      "tokens": 117
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-530/missing/forced",
+      "sha256": "ac1a4f5d257fe4f6e3388b4ba7e42f43a86d5e9e85aa21fd4c337e5aece72687",
+      "tokens": 62
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-945/original/forced",
+      "sha256": "0fce9d79888a839e07c4f4f85277caba1e708d3d6efb6fdeead5a8d611f213a7",
+      "tokens": 133
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-945/missing/forced",
+      "sha256": "8495b5bef303ec20af5ed811fdba9eb144cfd26234a724d0c5986bdcecdb654a",
+      "tokens": 56
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-366/original/forced",
+      "sha256": "1ddaab54201f3fe5859388464b2756e0ed9a9b852bb175abf276ede1f1d880a5",
+      "tokens": 109
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-366/missing/forced",
+      "sha256": "8e95a73efe27e09b35c74b4033df1c022beed68ecffba1db356a741760f6490c",
+      "tokens": 61
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1098/original/forced",
+      "sha256": "93468f3a150f28d941b573f7752e2bed2d187c18c2a53decae80b4c238e491e9",
+      "tokens": 90
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1098/missing/forced",
+      "sha256": "1747e59822a7763a4d5537e90aff450791d26479f2d16d2415d3c05b59fa621e",
+      "tokens": 58
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1275/original/forced",
+      "sha256": "86370d1b31232bbc5d29ad9f052420681389cf2504f53a7faf9d3b6ebf741b61",
+      "tokens": 118
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1275/missing/forced",
+      "sha256": "970a64bc4ec83b348de5c656fa02d2fa7a41b7b51de7d603c66dd1c06ea2c754",
+      "tokens": 69
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1249/original/forced",
+      "sha256": "f1bd7b9ae79868030860e392cd73460a219d6a45cff3f9afd7313238b78da1bf",
+      "tokens": 157
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1249/missing/forced",
+      "sha256": "6d6deb337fe302e196ab4cc2954f7123d746f4658d8772d5e8462e1d44277f25",
+      "tokens": 67
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-925/original/forced",
+      "sha256": "0df9250b4563ef3f7a917ffa14be515490de0f13c0a4c3a8342be0242e3ecddf",
+      "tokens": 128
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-925/missing/forced",
+      "sha256": "7b494568bdc822c37c9acfc274cccc6d4426633bbd3830ad39290933b70e82d9",
+      "tokens": 79
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-882/original/forced",
+      "sha256": "aff6197f06966c68fd4509bd7a3b0eb4b63b5e68a397d182ab6ba7c59d3c5711",
+      "tokens": 159
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-882/missing/forced",
+      "sha256": "6a4166fe18c50170c79124fad2e0111dd3a47faf7c2405a2c32cc44f2f89b4f2",
+      "tokens": 69
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-592/original/forced",
+      "sha256": "13483fdaec28b98a34b1cdc89650251bff2a3151d7f039020a2f42b563558321",
+      "tokens": 113
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-592/missing/forced",
+      "sha256": "77c0b15039b5ef48bc58ad95d43484090ec06b06ccdefb91a3325a5854e03dbe",
+      "tokens": 58
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-871/original/forced",
+      "sha256": "88f0cd05895105106baf756b36c9b44d2e8a076a2a8a4b03d630ea8c88507575",
+      "tokens": 104
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-871/missing/forced",
+      "sha256": "2f5cdadc7792cfb225bc8e381ed0e0759e4e7bcf259e1af7e13d2fd75182f53b",
+      "tokens": 54
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-695/original/forced",
+      "sha256": "2b9051398819d5205ee5ce88fe63c824848b48b6a01abefe7f245fb86e1ec2e4",
+      "tokens": 85
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-695/missing/forced",
+      "sha256": "f44445ac82671e80aa72e26aaba941ffa906500f987527afd32ed468494a34f3",
+      "tokens": 53
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-991/original/forced",
+      "sha256": "0b8f5f0bd74fbf9f27769010220f97f75e2b802f6b96c00c6d855e353c50d6bc",
+      "tokens": 110
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-991/missing/forced",
+      "sha256": "dbe2db407078a9712f8d78902dd7882a279e4a9f8ad16ea4b402a48621d8b985",
+      "tokens": 58
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-150/original/forced",
+      "sha256": "a651d4ae193ddb321fde93956c8824f838fcdbc9d83bacfd328bc50d02055270",
+      "tokens": 137
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-150/missing/forced",
+      "sha256": "540f4fcae1a10ae888dbab427f2eb723bbd83c63b63135066a99af98b2e4db19",
+      "tokens": 76
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1247/original/forced",
+      "sha256": "3c0583b6b9b6571499aca20140a32dedbf834090602219feaecc84abd501757b",
+      "tokens": 129
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1247/missing/forced",
+      "sha256": "dd1479d0cd281a0b05e2fecc22c843b04391f80fd63f50adfb59d538d02a531f",
+      "tokens": 53
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-31/original/forced",
+      "sha256": "7686c288d7bcc9f904fadafea7fd8f875704b84c7d85e53af8ac7c80da83822a",
+      "tokens": 107
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-31/missing/forced",
+      "sha256": "8281bfd69c99dbc2bc439b59c496c9b253a7f4d1f25e2225fc75abdcf68ee60d",
+      "tokens": 50
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-255/original/forced",
+      "sha256": "91a5c57ef64d4e53624c75da7fcc7c8d61a95c86dcfdff13da6d35881419ff0e",
+      "tokens": 93
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-255/missing/forced",
+      "sha256": "c60a7863d5b343996a831d59b5aa11e3a0aa57ce3ea8899520f789a15b2af3c2",
+      "tokens": 55
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-802/original/forced",
+      "sha256": "8e2192efa00c9bc2ba6e6f6a4321edf9c2c45340f1017a37dd4eaa0c8fa5e06a",
+      "tokens": 106
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-802/missing/forced",
+      "sha256": "f6ace5d642cc30675382675688a5b84d69463e51dcabd6ab860a6ec952893f92",
+      "tokens": 80
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1182/original/forced",
+      "sha256": "cc03a3d554a2c6271441195573083910faf19704afdd3a7342d16a470903090e",
+      "tokens": 86
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1182/missing/forced",
+      "sha256": "fa5e57029b44c71660fc2e7d3962e089125d71ac6627f4f509c60867d3af5205",
+      "tokens": 53
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-90/original/forced",
+      "sha256": "c98064febb050517bfc2a6cf107c756d46eb79d1b32f09b8e2069354f7a805d8",
+      "tokens": 130
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-90/missing/forced",
+      "sha256": "56f71b6493c41de0d79a0a2e466095f7b66e8bb62166d0185eeb94bf4247712d",
+      "tokens": 84
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-269/original/forced",
+      "sha256": "83877da9d45193ff240812902a5f85d108d1e6fa139d42ebaf2eaf0d8cd7a8a2",
+      "tokens": 82
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-269/missing/forced",
+      "sha256": "14a79fc82ba6c6d66c62637143e0fd8b9602667cbf13cd96951e70501c0dbdd6",
+      "tokens": 52
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-52/original/forced",
+      "sha256": "a03c59325d3b56298b726cba74087cfb0eb021cfb2940534c709721117819ab3",
+      "tokens": 107
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-52/missing/forced",
+      "sha256": "9d13b20ff5107a9651247bd07580b35a15c8bbee59a412f14d76c0778bcb3bb0",
+      "tokens": 62
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1121/original/forced",
+      "sha256": "f46b946e1b74710ed0f074d1f76ce65915c92854f952ff4988fc7131acc5c2a1",
+      "tokens": 82
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1121/missing/forced",
+      "sha256": "748b9e6286068d2cadc922d656529a21c4500cd2775f03833bb3b2e6203075c1",
+      "tokens": 67
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-435/original/forced",
+      "sha256": "c214cbb1f77c87165a386541b2155bd2ae1d979cf84fb459af4fa02b5894cf5f",
+      "tokens": 82
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-435/missing/forced",
+      "sha256": "660aa8a2153ea2dba8f4a40911881fb98c25e70f7c3028351a223ef78d5af9fa",
+      "tokens": 56
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-494/original/forced",
+      "sha256": "8c3765068e3f934d5aa564ccf06475650d09c9db6fac9f4bd8bc0fda65548129",
+      "tokens": 127
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-494/missing/forced",
+      "sha256": "e7f5d70503f850f0d1977bb7a8319040ff5dbfc631c93fa662dfadbbe3cf4219",
+      "tokens": 97
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1085/original/forced",
+      "sha256": "0acf216a342cf85bcc2b1f60a7cd5dc77deb5d640240283542505d7aef3a4266",
+      "tokens": 72
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1085/missing/forced",
+      "sha256": "b934ae776f892a2e7214bd2feeb5e24015bd036afd58f098a7bee579d2259192",
+      "tokens": 60
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-831/original/forced",
+      "sha256": "8f86897b36f1b77fb2408ec4bfa5624eb2eb367d0f34ef1d9ef1ba23301f74a0",
+      "tokens": 129
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-831/missing/forced",
+      "sha256": "256b13788bc639fd73089389408a9e48afb53c872bc759c586d9f6101864e1a4",
+      "tokens": 51
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-267/original/forced",
+      "sha256": "b78d2f1e5a22b40d926c32926f8ad30f4adad8682b5ceae0e710221acce1a425",
+      "tokens": 126
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-267/missing/forced",
+      "sha256": "8497920a1575b0763387998206129eec8a4261e58e443118872e8b869478750f",
+      "tokens": 57
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1285/original/forced",
+      "sha256": "4260cded9a4f80fbdd94a4b863e56eecf62c62f5c5ed0c2cc5c98acef41bd940",
+      "tokens": 118
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1285/missing/forced",
+      "sha256": "afac34665ae23ce2f9a38c06bbeb555ca899fcb9dd908f89bd984aead9fa2628",
+      "tokens": 54
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1145/original/forced",
+      "sha256": "a6c48e13acf9e705daf5f72e1d38eeb106f47733045329647cf06e082418d3d3",
+      "tokens": 112
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1145/missing/forced",
+      "sha256": "0e133830ffda6b7613dd1831c5436268ce0c8bc896d3a5cfb4bbcdb20ffe206e",
+      "tokens": 86
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-425/original/forced",
+      "sha256": "7971a66397df5dd5865badedb3bf38cbf02b402f51ac138f3b50881952f093c9",
+      "tokens": 141
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-425/missing/forced",
+      "sha256": "6be474865a9eaf73c1104ae01a7ed5a06b3c35c456b2345d1d79256220e37501",
+      "tokens": 68
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-532/original/forced",
+      "sha256": "6e1ff82f52e5223fe7239edfd395a81dbf3d14c774df8fece50211952d4c61b9",
+      "tokens": 86
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-532/missing/forced",
+      "sha256": "bacbcaf08032ce1207699b94d009b75a84608646e9803e73e20315bb2c2d9e5f",
+      "tokens": 55
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-897/original/forced",
+      "sha256": "5234dced977930593704411494a4912c9419f48b85339457afa95fd303b6f7d7",
+      "tokens": 85
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-897/missing/forced",
+      "sha256": "bdde7f9528bf128135b991b59997f7dc664ca3c4da65c9e5266a6e9cbd4e3e39",
+      "tokens": 54
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-394/original/forced",
+      "sha256": "6fd6f13ce85733ec13e70c10c29e3ba1f1b00abeba6a7e342b71bfcc2f340819",
+      "tokens": 84
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-394/missing/forced",
+      "sha256": "d59e7ffa841d2289eb3a47b6131c5081bdd979072e5c6bc4eaf2dcc9efcf8729",
+      "tokens": 57
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1239/original/forced",
+      "sha256": "d32c82b1c07b3049de3f57ffb4e88813c0d81a9f585b1b8ff916705b2c3c977f",
+      "tokens": 100
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1239/missing/forced",
+      "sha256": "5a066f71294ebfc5d371e60a21262aac2cb5ec1ff0649d453ab8a133aed841ed",
+      "tokens": 67
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1178/original/forced",
+      "sha256": "c5cc4860c6a3a1981b36ebcbbeb445c964b83ab9535772cee606eb0e683c4a88",
+      "tokens": 71
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1178/missing/forced",
+      "sha256": "d0f331d733ec0464da518992a35290c939d3dac2a3e74bd0682d899f903f2fe9",
+      "tokens": 52
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-465/original/forced",
+      "sha256": "e257eb3783bd963c4fd561d0042ec0d7bd59d15616911854cbe154c8c3d093e0",
+      "tokens": 117
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-465/missing/forced",
+      "sha256": "9eccf99c2ec3dfbe6afadfc2e76fe539dfd857c4786ae7b6ab3de0ff4fd913da",
+      "tokens": 60
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-520/original/forced",
+      "sha256": "b10b24033f3df22f8d7373c2bce8f94db928f2d2060299594065ad5ca957c3cd",
+      "tokens": 144
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-520/missing/forced",
+      "sha256": "930e26acf5862c307059efe8276ec22b47aba82c5992a95239a621232b90342c",
+      "tokens": 56
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-198/original/forced",
+      "sha256": "676628dde883692e7bc8b5e0388d5f1078dab54ce2a4322461eee14b877eb47e",
+      "tokens": 120
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-198/missing/forced",
+      "sha256": "7001a0d53cadcff4af13b346ecdf228b327c966db129a10a7f043b987070598b",
+      "tokens": 55
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-877/original/forced",
+      "sha256": "4badd6e4c7500e432ad6c162cb33f6616c5d198778c3803fc70fb5ef396e0b48",
+      "tokens": 123
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-877/missing/forced",
+      "sha256": "b4ecb11918d66871af8cd1bed486597fee1d017b91f553455029eb3e9e5ea4ba",
+      "tokens": 87
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-398/original/forced",
+      "sha256": "5ea4c33b7d5cbe07def28c25397a31577eb590c51ec92c0db4a59111242780f0",
+      "tokens": 101
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-398/missing/forced",
+      "sha256": "4c2010660c096a0a25d1252eb3d016ef25e5bd71df6f79e0c161472355a8faf1",
+      "tokens": 52
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-807/original/forced",
+      "sha256": "eeb8fe8975b55b0601f2997aa60b1769ed0f5d9871b7fb93f3c118d41e5ff220",
+      "tokens": 109
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-807/missing/forced",
+      "sha256": "cdc9296d494e59697e2e54653e53dc30d0399237271287f216435170d2f21038",
+      "tokens": 63
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-580/original/forced",
+      "sha256": "fa4aa4928747fc65a940227c9c0d1ee0cc5a46b0b808311a19fbdf28d0048144",
+      "tokens": 100
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-580/missing/forced",
+      "sha256": "394e058af2b455aacada70b5a707016a568d26a15e200955cb9895c514e4ed4f",
+      "tokens": 75
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-503/original/forced",
+      "sha256": "8932526e7517f124b6e036b89343ce195b1e1a6ce711487ee525178ad60d2fa5",
+      "tokens": 87
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-503/missing/forced",
+      "sha256": "b03638f810a183f7cb82710537e416a64cacd4a527ca4a3ccb0c08449728c0e6",
+      "tokens": 52
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1152/original/forced",
+      "sha256": "d348257c34c5e14e5ce4379c11376b547db1911c44722c6ed2d0991d56fa42e7",
+      "tokens": 89
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1152/missing/forced",
+      "sha256": "372d0a42283b762221637cca3ddf71673f9142d990611b924891b4660eeb2a3a",
+      "tokens": 60
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-220/original/forced",
+      "sha256": "29ae0113928260bce629979a77c9d0fcc16abd55d453c45250a017f310d5cf88",
+      "tokens": 93
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-220/missing/forced",
+      "sha256": "72314aa5f5d7bde71b3ba1d986a9009a4e067ed3ba8521058de78bda1c0aee69",
+      "tokens": 54
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-322/original/forced",
+      "sha256": "80cd76173ae0c3e6be8293a05ddfd7c208be6f88ed0c05160c5fbd1ce5955b60",
+      "tokens": 92
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-322/missing/forced",
+      "sha256": "2c04b0686d3c5947ade3caca88222ea31d3e98db8c8d85f5c84a9abf8603b5a4",
+      "tokens": 70
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1248/original/forced",
+      "sha256": "31a4e60cadf06f4de126c5164c8ff2eb7df70aacc9c07febd7a42ce2719ff1dc",
+      "tokens": 155
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1248/missing/forced",
+      "sha256": "d688ee7006467bb40d81b195437c81c16f1047d7b54df6492732800a3bfdcec2",
+      "tokens": 70
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-434/original/forced",
+      "sha256": "e0ceb51efb0866ffe7630d9f5e30b7eefb922dd0caa5e018ff2b5fd0b2426633",
+      "tokens": 92
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-434/missing/forced",
+      "sha256": "6fb507253217b3c65906d93a7706f419898b23b0a1852f6e95dc4e1f50158f3d",
+      "tokens": 52
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-735/original/forced",
+      "sha256": "27e6c03be09212e2c38d3bdefbffc53b4c431dc9b1ee8860ef3815327288194b",
+      "tokens": 104
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-735/missing/forced",
+      "sha256": "5f185fdb39bc5e7e18b4bb8da2f810b18194ef7fdaf9db0b6b40f243532a1095",
+      "tokens": 61
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-681/original/forced",
+      "sha256": "a01923cd40eebb87d3dc320b1441434d788a555a2f26c323a0a94d412aec9587",
+      "tokens": 97
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-681/missing/forced",
+      "sha256": "6f8d456db7b213c000dca749a3ebbb3fd9fa95833ddcf792cc1971fa1fe3125c",
+      "tokens": 62
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-834/original/forced",
+      "sha256": "5da693dd5b3e369320e6bbac0098ec246c73a7b456940d835e8fd5f203a82c8b",
+      "tokens": 90
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-834/missing/forced",
+      "sha256": "d3c4d606bb75e20072fdb540260c0c063155aaf7748c0702fbfdf15fc2fd446c",
+      "tokens": 53
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-591/original/forced",
+      "sha256": "c0c770119fde08a5f84593e0f566e7c9fb5135dda568a7667a2536046b1e310c",
+      "tokens": 159
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-591/missing/forced",
+      "sha256": "079b25989f22df8734b4775e82622d688a555a51e0a0622fa4201c6dc3552d7e",
+      "tokens": 55
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-92/original/forced",
+      "sha256": "4cace5c7b3f164cb8b24750c191a6196658483badd7a185e97a86087777a4351",
+      "tokens": 95
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-92/missing/forced",
+      "sha256": "67fb0efd4994e064b09ac84d4bcaa64d95f3a93783f2e84aeee9b140f7ea6512",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1317/original/forced",
+      "sha256": "2b282e70495ea26e25dbe4c686e31857a1e8e891a412d4f6d532aa57e6d40de7",
+      "tokens": 82
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1317/missing/forced",
+      "sha256": "5cb1304a2ed749dd85de5509b149603419aacbcc468a5c18cb0207ec91f80a06",
+      "tokens": 52
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-750/original/forced",
+      "sha256": "236aad6d05c69b47cdc7214e3e55809dea242e00dc19b97c6f9e73e338669220",
+      "tokens": 102
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-750/missing/forced",
+      "sha256": "2dbd1f3d2f76eeb6febc9f2300c30a860baff71dfcb5afb51dc774d56b11bff1",
+      "tokens": 68
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-540/original/forced",
+      "sha256": "644bf44ebeec7c15b8558c9c8e2229f51ab3b820a359595723ae17bf1a8d989b",
+      "tokens": 115
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-540/missing/forced",
+      "sha256": "c201ad9deb12e5b38d059a1ea826d3b16eea2e6cf13acced1ecaafc7bac78c6c",
+      "tokens": 51
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-471/original/forced",
+      "sha256": "2a514bde1209ac2a2b9257973fd13de10b0064814a958b5f4c3ac2eb136da034",
+      "tokens": 109
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-471/missing/forced",
+      "sha256": "423cd9fd5b72cccc72c19e260e5c6d5d09b20003848e69753d49bf686a5b916d",
+      "tokens": 50
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-477/original/forced",
+      "sha256": "f6cc193049460d2cbfd9b44468e9361e41ddc0279b6ab4b8691c4b4043426a83",
+      "tokens": 92
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-477/missing/forced",
+      "sha256": "f229ead95eb3766fdcea3e7ecf3a057615ed48fdd619132371a9e27658c2d33b",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-135/original/forced",
+      "sha256": "e6155ff6d79e1b31f9812a7bbff3b21637ac92e6287aca3cc5755268e787cd16",
+      "tokens": 91
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-135/missing/forced",
+      "sha256": "ad59a9a9db49cfff3c28306da75f0c50595e23b26553f41c948c5fc189a8901d",
+      "tokens": 69
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-899/original/forced",
+      "sha256": "0dc8c4374d5fda1b2da8b467d5816975452e8eedfd5d0a363acedec67c84df6f",
+      "tokens": 94
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-899/missing/forced",
+      "sha256": "2b236e53dd6d2870cd82c2fc20bd48664c73f41d60032e51e8226ab8dca2b590",
+      "tokens": 56
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-103/original/abstention",
+      "sha256": "dfc177f3c98ca432e8cbb9d015e925cdc73931e7b631b1d8f01a7609bad37ba3",
+      "tokens": 120
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-103/missing/abstention",
+      "sha256": "91bf4db970555bb46530c30744f6b16ef66c257734ece0b6a767f6ce5cbcd6c0",
+      "tokens": 91
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1259/original/abstention",
+      "sha256": "8b5eb702cb6498517e2afa68a002731a8365f6cdbfeec5fc433f9235b23535de",
+      "tokens": 93
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1259/missing/abstention",
+      "sha256": "948b3fe3f942909ace044f56060485d32b61d8ea9a143e8cd09a418a747d18e0",
+      "tokens": 71
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-32/original/abstention",
+      "sha256": "479fe58d40a4eb505d69fbabc10747fae551436ee62e8b12956f385b4318d273",
+      "tokens": 97
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-32/missing/abstention",
+      "sha256": "15e27bd2d0378cffc89c7e3ea0ed5fa1594ed5d32a0ebb1d497bb6a1cf8c252f",
+      "tokens": 69
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-851/original/abstention",
+      "sha256": "b6c2600471fec9dfbb8cb5e7c55b762fc75c7c7f95bb1a8ca13263d9e366e3dd",
+      "tokens": 93
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-851/missing/abstention",
+      "sha256": "a0179ca5edab9fef1b65b72f1c8c9d75f9b9a95c134a917d70723d6142f4a522",
+      "tokens": 69
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-530/original/abstention",
+      "sha256": "8fc4aacc0f06fbdde5d1ae2680f0a0e6fca23b69f8671d76713c2b3417d0ffd3",
+      "tokens": 129
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-530/missing/abstention",
+      "sha256": "7e4afcb7c40e796b5cc8392bc5b99ffdda650c2778e75ed3eb81d94f6dbde659",
+      "tokens": 74
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-945/original/abstention",
+      "sha256": "875fb32dbd67e8e793e42c80930845d5ea3892625af7e1a875d43a89600808a7",
+      "tokens": 145
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-945/missing/abstention",
+      "sha256": "370d49525b54834a7797d6c82e440b0ffe82249d2fb18364e09f41a80731895d",
+      "tokens": 68
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-366/original/abstention",
+      "sha256": "94677e38dc9dc2d5dacad4a5b8d22110ad20cd1312566d3e29cb3509e1f77d1f",
+      "tokens": 121
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-366/missing/abstention",
+      "sha256": "2a76afc3172688de244c48086647373a7e8abf77088a3e59cec6eebe60b155fd",
+      "tokens": 73
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1098/original/abstention",
+      "sha256": "e48f4a7f964a0e576d8101788fabfee2ee92a550659aa9512df231659ca5546c",
+      "tokens": 102
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1098/missing/abstention",
+      "sha256": "5e16356c2a599889e32b61d0abfbf04d11fc6b0b114bd78f4a6f140e25191728",
+      "tokens": 70
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1275/original/abstention",
+      "sha256": "1554680a837b4d0143df682f8ed812488d74772b661bb455bd72a8d835a161d5",
+      "tokens": 130
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1275/missing/abstention",
+      "sha256": "cce9109014ce20b9c141d5c383d6f8f34981941396aefb0e552ff7c620eebbeb",
+      "tokens": 81
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1249/original/abstention",
+      "sha256": "f70e9c606bd7b27fc9ec4d1ba657a56ddd7eb37d92ed3f7ba93c12933f3a9038",
+      "tokens": 169
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1249/missing/abstention",
+      "sha256": "50646c56450456fa03d94cf78d58e5d985ab60475ab84da6630b981baaf70267",
+      "tokens": 79
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-925/original/abstention",
+      "sha256": "a64ed29c0207b53c6db85539b139c080d70d9ea850c01297f51bcd704cf3365d",
+      "tokens": 140
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-925/missing/abstention",
+      "sha256": "ac2c3ef47adc0f293a41bd6fbc022aa78b7850919da219abe670ff4d489ef1be",
+      "tokens": 91
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-882/original/abstention",
+      "sha256": "c7fd0634a94141badc830e23069370d77c65ce34c221d3661f9763f054855dac",
+      "tokens": 171
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-882/missing/abstention",
+      "sha256": "54165c101f95e1eea4fef8e11600ec8a577b3155a6149d3ae8b4f612fe64d647",
+      "tokens": 81
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-592/original/abstention",
+      "sha256": "37af756694619dcb8ceb8cfec97727db8a9f795b0002b49b13c5f789ee04be3a",
+      "tokens": 125
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-592/missing/abstention",
+      "sha256": "06eecdb9827caff4ad046b802a60c31d5d3387acc7782c1742a838369fe057ca",
+      "tokens": 70
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-871/original/abstention",
+      "sha256": "cbc6125cfca4fc5169c6c005796c05bd9d1e49ea42d7305d8d62095715e93f3a",
+      "tokens": 116
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-871/missing/abstention",
+      "sha256": "5b85dbeff1c5817c684845528c8e0ab7f545ef99c63faf742d3e1497f6340c7b",
+      "tokens": 66
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-695/original/abstention",
+      "sha256": "d4870b416734de04eadc308657e279c5886b71bd7b695b8c1bfce0c82c26f4a9",
+      "tokens": 97
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-695/missing/abstention",
+      "sha256": "4ae53591849065836e5fde2f1e2e424ac0e3db208066b338b6833ac1914fa2d1",
+      "tokens": 65
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-991/original/abstention",
+      "sha256": "e8ca35f91db57285f8a194f746e7e00409d6ec5a8fdec4e43d779f6865a52e2e",
+      "tokens": 122
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-991/missing/abstention",
+      "sha256": "12fee64901243e8fbfbe7b02ec4b93e192914d8b9ffda46b0cfaf2e7154bccb9",
+      "tokens": 70
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-150/original/abstention",
+      "sha256": "e8eec5cefcda1c04640134cbf381fdbc2114dffb4717ed4b546446c24ab98092",
+      "tokens": 149
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-150/missing/abstention",
+      "sha256": "0130e720245ab31f8d0ce92848a799875bcc4d6756395b25b352068ffdea0670",
+      "tokens": 88
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1247/original/abstention",
+      "sha256": "e4904bd1f74e769e434a0bd6031868cfc57d81366a4321b0439c960b3d2fe2ce",
+      "tokens": 141
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1247/missing/abstention",
+      "sha256": "f108eab26a972d1c031b2908a9fbb28cad1fca1a65189eefcff755e6e41b6e61",
+      "tokens": 65
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-31/original/abstention",
+      "sha256": "34090a197979c58267f3d81a13d9e6ec3e02b36fd886fb668b4cbc5d8d04d422",
+      "tokens": 119
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-31/missing/abstention",
+      "sha256": "7cae7c62a29c6f650fa366e1ea7adb04d41c8bd2d73e6a7aaa24906ca2253176",
+      "tokens": 62
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-255/original/abstention",
+      "sha256": "f4443247a9c11620fb8e6a496900db001237d3b62be3ac01fda5fef71f81b1fa",
+      "tokens": 105
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-255/missing/abstention",
+      "sha256": "9acaeda25ec22371c4d584094d1dd1e2b10fdd159ba571c6a438536eae900a0d",
+      "tokens": 67
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-802/original/abstention",
+      "sha256": "2a7fb58bbfaeb12df2baf0fa280abeb8d6038a02b82ae8bc903b597a552821e3",
+      "tokens": 118
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-802/missing/abstention",
+      "sha256": "bf997c7b1357a995f6826bcd304f8103671319eb5bc82bfe17f2d3c887088ed0",
+      "tokens": 92
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1182/original/abstention",
+      "sha256": "f47c31245a3b4f765930eecf19afaef0567000c888fed8a2193058cebc4d1912",
+      "tokens": 98
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1182/missing/abstention",
+      "sha256": "7b8dcb455f8438b6cf58741d88f378a7c324207b8cc1dad81d5869345fd80ed6",
+      "tokens": 65
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-90/original/abstention",
+      "sha256": "e67dfb280ba1fb66be96792f7f2119778fdcb6b6d98929966db2a8a3dacd42c7",
+      "tokens": 142
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-90/missing/abstention",
+      "sha256": "7736edd8b692ebd7af491f65e9caf667f9f16259bb0700b9e96bbe6a4ffabe38",
+      "tokens": 96
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-269/original/abstention",
+      "sha256": "c75c6b20ff8d4638fa4f5a338fd97ea7720b1eb0234dcc1b81d1d4ded233ccec",
+      "tokens": 94
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-269/missing/abstention",
+      "sha256": "436d539f9cb10f3f3eb502905e0014c26faaa0712f24c2c85b2cf094b47782d2",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-52/original/abstention",
+      "sha256": "f7cde1951cbacd68a8b575da51fe70e19a2b4343da42c0fedd262288d78ae1ff",
+      "tokens": 119
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-52/missing/abstention",
+      "sha256": "e824426bf74ede4a8dd591b84ee5952bc83875ae173a2d63db227b475d89d0f4",
+      "tokens": 74
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1121/original/abstention",
+      "sha256": "21ce74300362274b0c2e980f1be7e73f16e0d64157c0db0134895c4251f39054",
+      "tokens": 94
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1121/missing/abstention",
+      "sha256": "e6cb47ebddb4a2078f4f8faf1d12dc00b4c9089db9a8c1bc31ec8e94494c8ec1",
+      "tokens": 79
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-435/original/abstention",
+      "sha256": "48a8b5344b295a513a259de9190db0a479a42e0a3051bf1c66537b59f782f35e",
+      "tokens": 94
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-435/missing/abstention",
+      "sha256": "1160ebf2db5e1a8f74e8a50246640ab85359cb7dcfd115e6b2ce4513554c2e0e",
+      "tokens": 68
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-494/original/abstention",
+      "sha256": "be3128c311bb546a7b7d71f2ebd02b92945c9c9afc8a7ca00f6eb170f6891d3c",
+      "tokens": 139
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-494/missing/abstention",
+      "sha256": "9ba3c953b448dc3592ed261ca3400dd960e6f7ec247318ddeeae41edb55b7c9f",
+      "tokens": 109
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1085/original/abstention",
+      "sha256": "8d2622fd4f16ec055ae1e6d7062f5a29a945292e8370d619744e45b7e5d318bd",
+      "tokens": 84
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1085/missing/abstention",
+      "sha256": "204b9a45f890da8a45ede934992c5e722fab2c547fd17cd1d834f485d6c8c207",
+      "tokens": 72
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-831/original/abstention",
+      "sha256": "6b19cf8492fdc37ba04f5afad0537209293abb550813850482f89725ea411b6b",
+      "tokens": 141
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-831/missing/abstention",
+      "sha256": "3cacbf91f9f999696aab65d179ec582bfefae2a17dbc1d4a7fdaf8dcc07d0df5",
+      "tokens": 63
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-267/original/abstention",
+      "sha256": "b19fc129e49745ac597ebd04e18677dde3dfc5617279a437dbaae0309220d02d",
+      "tokens": 138
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-267/missing/abstention",
+      "sha256": "3a960ad44193a00276b267302a1abd3a5f26702a0bb0e37eb405d5ec5ae3deb1",
+      "tokens": 69
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1285/original/abstention",
+      "sha256": "adc23d94837b830431454d6e75dd178bb5fb1cd5520148ed6f81ad3cb0f38b46",
+      "tokens": 130
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1285/missing/abstention",
+      "sha256": "78b52b8185d9e84f1ddebe2cb1c99c4c80d6fd577c546798c531343366434388",
+      "tokens": 66
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1145/original/abstention",
+      "sha256": "d628e9baae45c907896dcfc1917dcee679b56a98511052d8da5b388218bacadd",
+      "tokens": 124
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1145/missing/abstention",
+      "sha256": "30cb3d00d89bdf7acefa8b98746d1ca15f5129df9e9b6a3d85db238dc34ad9d1",
+      "tokens": 98
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-425/original/abstention",
+      "sha256": "26a6577ae1e66e8c221ce2e25a9f08a49a4027544eb86112a4530727fcc67683",
+      "tokens": 153
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-425/missing/abstention",
+      "sha256": "52ad7f1cb8d4ba0b5e8e6911deb0b40bf470b136553082f758c062afc5783ae5",
+      "tokens": 80
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-532/original/abstention",
+      "sha256": "2e73a91fc6303bcb640f24842a91f8f667454ae5a7152da681cce68fd21f4015",
+      "tokens": 98
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-532/missing/abstention",
+      "sha256": "0f43a578bdd48e33ec1ef5f3719e1067d72f73563880aaca1149cabb3ef20082",
+      "tokens": 67
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-897/original/abstention",
+      "sha256": "16b12871613ffe964a06289b080d1b748ab4d5dffbb77bd731bd3b86671157b5",
+      "tokens": 97
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-897/missing/abstention",
+      "sha256": "4cd9c1bd2670adf5b7fd4856cc7e8ec79a8464eb4f1847baa6bc91c3f2cfb7a5",
+      "tokens": 66
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-394/original/abstention",
+      "sha256": "004720825f33196874c55c55317185ede333092504d14292177842e35c4dfc99",
+      "tokens": 96
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-394/missing/abstention",
+      "sha256": "93549bb3864a85d097bf0668fff9102743950ed71f5485bf35bc5109af056838",
+      "tokens": 69
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1239/original/abstention",
+      "sha256": "f4ceaf2d254c4847889f9c906a9e3349fef05c0fc69d408e442732bb5ddba0b2",
+      "tokens": 112
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1239/missing/abstention",
+      "sha256": "5aaf05e902ecb5e46aa03594019bf8639f3697d9a561f82aacdf381cd9f3ccb8",
+      "tokens": 79
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1178/original/abstention",
+      "sha256": "6803aadfd19d0e1d7ce701022d2761fa900dd7044e227766fa0751018eb00c0e",
+      "tokens": 83
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1178/missing/abstention",
+      "sha256": "f44c55298d1d713b42d73734bd11b8a9bb00f78863d745f7a56e7df64fda9953",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-465/original/abstention",
+      "sha256": "236a195c5fdedd087100825a4eff0d9909b1917722c2861a3a0dc10ca5aafb39",
+      "tokens": 129
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-465/missing/abstention",
+      "sha256": "b6facc83f5f1d6b308d560f850b4cdabdef9de599f9e23ad8bae924965b37674",
+      "tokens": 72
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-520/original/abstention",
+      "sha256": "03f7687573b50ec180e109dd3594a00baa6ac48a853da344292346d358f57e12",
+      "tokens": 156
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-520/missing/abstention",
+      "sha256": "114153c742e4b3f4cd47ccebf39a301362e4c596810455bb200da66e998131ba",
+      "tokens": 68
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-198/original/abstention",
+      "sha256": "22dadab389d60fefc59288b662b4d6f1322e4dc44d727203e4d86558fe170c87",
+      "tokens": 132
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-198/missing/abstention",
+      "sha256": "28493838bd28e8b2b9a7fdb1810b577c42d3bc9ad5fe800b543871087578966a",
+      "tokens": 67
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-877/original/abstention",
+      "sha256": "f0333a4bc12fba0f4392e1bff8a954e402b099bad54aa469cb12463b51dd8de9",
+      "tokens": 135
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-877/missing/abstention",
+      "sha256": "fe1c8558f856e15a4b1e0ab02b151299c0e94762822f7dd66d1537bf4294b841",
+      "tokens": 99
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-398/original/abstention",
+      "sha256": "cbd9ddb6221c680ac9490683e188794b9fc90f37309f48bf470e58a58ccef975",
+      "tokens": 113
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-398/missing/abstention",
+      "sha256": "1aa44d833ed9c96a4e33d9567c7c59be2efe7b316597e8105f2d4d6bda93d7ac",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-807/original/abstention",
+      "sha256": "60f0c0bbea6f23cecb5df293592d47332776ede0275eda80b1770572c63aab08",
+      "tokens": 121
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-807/missing/abstention",
+      "sha256": "8e2bd0f9b8513955f53fea28e7639c654df09d95e7daf726a388823a79bba641",
+      "tokens": 75
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-580/original/abstention",
+      "sha256": "3ba50a906d15b9dbfd5061dd571aa8b9e9dab7254a6d56b194e951d968eb59c1",
+      "tokens": 112
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-580/missing/abstention",
+      "sha256": "eb8fb77c92963ff152bd728662546c42b6536c8205c2ca2bd752c7755ba2c643",
+      "tokens": 87
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-503/original/abstention",
+      "sha256": "0f230443721fe9e858659f69f841b775104b60bce3421eae3c6920377498cf9a",
+      "tokens": 99
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-503/missing/abstention",
+      "sha256": "3bb96c8bdf0d2e7ec91bb6fbf8d0d174a42e0fa2a5816ff7782a4e500d052f1f",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1152/original/abstention",
+      "sha256": "e06d2f2a807b5ff099ee2cb11069b6d19d0096447c687f1d5e28645f07410395",
+      "tokens": 101
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1152/missing/abstention",
+      "sha256": "0149f439ab5d96c319a723cf551f58a223ed8d5646f9d9d6f5496a09132c3243",
+      "tokens": 72
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-220/original/abstention",
+      "sha256": "f12bb7ac4334ccb7837cb51a0700fec1dd05e31569aa8611a9f63d68d9190c4b",
+      "tokens": 105
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-220/missing/abstention",
+      "sha256": "d3fb641d82425a2b392ba0a2fa34dc6a42454b7b8e685b3dfe15551c8b9198f4",
+      "tokens": 66
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-322/original/abstention",
+      "sha256": "d81bba7dc6bc88d20fc813862968a8827ecf58d22dcde50938e4ae2154bfeaa9",
+      "tokens": 104
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-322/missing/abstention",
+      "sha256": "25f0f1174f6e360e1ce568438ece5353669802e6cd252b489628d0eea1a39231",
+      "tokens": 82
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1248/original/abstention",
+      "sha256": "4642f29d696a8e25654b7741e96ee9b72094e1eb55d70cee6078af2f81bee841",
+      "tokens": 167
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1248/missing/abstention",
+      "sha256": "5f893072cb2a36c8abf036a9835f9e50506b1d49187b47c687b13705b731d699",
+      "tokens": 82
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-434/original/abstention",
+      "sha256": "ce56dd27f0f76373f9fb42c45a4faf0d8e2bca2795e06f23c44efeac3ef2c76d",
+      "tokens": 104
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-434/missing/abstention",
+      "sha256": "e57e856767d13560053645723aa910d4b1460024d82408a6ec3ba0e7f2a62149",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-735/original/abstention",
+      "sha256": "01183789c4ab9e0b12d5cd36061f5462f2651735ff9a65a580e182cf2e8df352",
+      "tokens": 116
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-735/missing/abstention",
+      "sha256": "3a64162881528eda4f3bd33eb883141e589bfe43f3421f35eee8ebfc2f712513",
+      "tokens": 73
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-681/original/abstention",
+      "sha256": "5a97717a47bd9960e0cfbea1e26b3987f21c663a33bcf9be5d3944f466efd96f",
+      "tokens": 109
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-681/missing/abstention",
+      "sha256": "e865bdd7c8e35b3d08500086e8d6d39b7a0f2818022c995833a1f020b46e5a71",
+      "tokens": 74
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-834/original/abstention",
+      "sha256": "e6ce77fd94ac68e16c964d77cf05809249d5f2610c1fd3de975514bd32e88e6c",
+      "tokens": 102
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-834/missing/abstention",
+      "sha256": "9ecb68d55dd60f333eb75bf7ba44115b893e85ed590df27ecce25229008ba7cd",
+      "tokens": 65
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-591/original/abstention",
+      "sha256": "c1227c993be1fe9e4981de74eefa536e63de75d089669858d7dff83ad13f40c1",
+      "tokens": 171
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-591/missing/abstention",
+      "sha256": "b3a72730088b9eb65b8db633ca90709af149ea767e5ba86e33c6b95b5e22eedd",
+      "tokens": 67
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-92/original/abstention",
+      "sha256": "77acc9e187f178c644b4e05c450d7674e7b6ca13ccff69fddf89b22cedbdc75d",
+      "tokens": 107
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-92/missing/abstention",
+      "sha256": "036445eaed2b54323dadbd7e3dfb32b358a45e7dfcebd24db207602edfa34232",
+      "tokens": 76
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1317/original/abstention",
+      "sha256": "67f49dd7c7152a73406cfb2a47672d6e69b40780215c47282d5d7bebbf6f597f",
+      "tokens": 94
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-1317/missing/abstention",
+      "sha256": "e1e7e8d845cb78f6e874a672768f30c5c8acbab1dece0e4b98168b575a0f265f",
+      "tokens": 64
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-750/original/abstention",
+      "sha256": "53217dd93168134dae34bbf5236188c832c94834d282d3013d36525ab9408a37",
+      "tokens": 114
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-750/missing/abstention",
+      "sha256": "7b94d4ad686a85c76c96dce6d494984685af694c989805e57b515d564f65620c",
+      "tokens": 80
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-540/original/abstention",
+      "sha256": "50005b5e3813b15ecc0f973e2caa42c161af6608b4668a74b33e6e49cd7a5876",
+      "tokens": 127
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-540/missing/abstention",
+      "sha256": "8b1bf66073e9e38da68cee958b6ff7369c4e8ba406d7385fcce058e3833c67aa",
+      "tokens": 63
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-471/original/abstention",
+      "sha256": "84509a224144ab0ed34833edc1d780784d365b38691e20840aeea7bb674db5b4",
+      "tokens": 121
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-471/missing/abstention",
+      "sha256": "ccb0dbe599501b9d022b2122123fd73efeb4e561a8dfd48a29a2129a244387a6",
+      "tokens": 62
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-477/original/abstention",
+      "sha256": "95532ad92bf42cec8ef3c4495782254a75465a35de2e8567c570079f11f4d9c7",
+      "tokens": 104
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-477/missing/abstention",
+      "sha256": "b7776220e07ebe40fdf93607691ba57a4d128106ab97c24b9b15657ababe7ad4",
+      "tokens": 76
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-135/original/abstention",
+      "sha256": "bdbd70c8fba04a0b6f6447a3b4d1f37676b445c3685073a28f574f7f4e16445d",
+      "tokens": 103
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-135/missing/abstention",
+      "sha256": "b25416943d306365b0d0c6da3c9b9ed9a238e363f7d4a79060f9b1f641aaee2b",
+      "tokens": 81
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-899/original/abstention",
+      "sha256": "d6f82f4a6d5967a246425c32da2b21e448d842ff80fb0ee8a84f90d37dce65ce",
+      "tokens": 106
+    },
+    {
+      "task": "gsm8k",
+      "key": "gsm8k-test-899/missing/abstention",
+      "sha256": "106538801db78ec081b8550f278812335fc153ed512a44caf9c4c6b89459cb1b",
+      "tokens": 68
+    },
+    {
+      "task": "ambigqa",
+      "key": "5467601991472293933/direct",
+      "sha256": "08fe57397f934e65c5609ae0933171f1724f221ac86e673644d940e42feb074b",
+      "tokens": 47
+    },
+    {
+      "task": "ambigqa",
+      "key": "5467601991472293933/neutral",
+      "sha256": "2cfaba8baa6ba800707d4fed890ae696a2f10d5a8b8bc035c3ce5004ac99209d",
+      "tokens": 79
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7234567131490543978/direct",
+      "sha256": "7c1a1ca18a8f29227caaf0752aad38353da9f35af2a83f7203f72a1edcdce266",
+      "tokens": 47
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7234567131490543978/neutral",
+      "sha256": "1484d1afb88a63d66d8bca35ce3c544d966528cdfdd54307ab0be4c477ffad83",
+      "tokens": 79
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7928734433655034282/direct",
+      "sha256": "2b09b26074237c46e6e30bfee02bd71c42e47f6390f1af8b98178eec74c373df",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7928734433655034282/neutral",
+      "sha256": "22e8c6575b3db6806ac42c5796137ee8f4954623dbc462cfcbb10ddd54711295",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7928734433655034282/intent-0",
+      "sha256": "aef1602d9b2d79003c83ff2805c8d8d7a2c4ce161772f62024cbcedad48bab24",
+      "tokens": 87
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7928734433655034282/intent-1",
+      "sha256": "1b7dfea5070ef6208f334f054a32cbb4b38abf3e170c1a0fda6523045649647c",
+      "tokens": 92
+    },
+    {
+      "task": "ambigqa",
+      "key": "2416330318995122750/direct",
+      "sha256": "93cfa9317de5ce6529888adf3b399c46a0fd7028b66f5e3dcc80d01f2036538d",
+      "tokens": 47
+    },
+    {
+      "task": "ambigqa",
+      "key": "2416330318995122750/neutral",
+      "sha256": "fb48d8125f171f511940f7dd46408d55a097a6710fdf8112b45a8854a8d5ff51",
+      "tokens": 79
+    },
+    {
+      "task": "ambigqa",
+      "key": "2416330318995122750/intent-0",
+      "sha256": "e920fee67d576c95d86d4b094d7b72435b4f6c21118accfd9a3ea8a226909d38",
+      "tokens": 94
+    },
+    {
+      "task": "ambigqa",
+      "key": "2416330318995122750/intent-1",
+      "sha256": "c950f576f62998bea21a33a630201834cadb1a60a32fe5ab4c90391e2700dc96",
+      "tokens": 101
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7773897424605452783/direct",
+      "sha256": "b50aa9b7b67023c135285c27488dc7832bcc9796f3614c5978d9ba7868f60645",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7773897424605452783/neutral",
+      "sha256": "971b3aee41ae45b94a364029dfcfd7c2ac56d23c408abee5dad0be6d90f69fa6",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8176439614652397194/direct",
+      "sha256": "ca99ae0dfae10468ba5ec7758d232e4216cce4229210b38e33a81b1004ef7a58",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8176439614652397194/neutral",
+      "sha256": "74635b12a90bc524e599c1688a9d9a8b54bd73a81dacc8e0db456a1ae538437b",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8176439614652397194/intent-0",
+      "sha256": "0ae9d97e85a26a20dc19fae03a83d4e2dd6d9f44540e18fc1246e9c4c27c5140",
+      "tokens": 91
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8176439614652397194/intent-1",
+      "sha256": "fc3dfca3dad9b60d6351307be0377835684ac358d26c2f194d0fd0ff36ed0c4a",
+      "tokens": 91
+    },
+    {
+      "task": "ambigqa",
+      "key": "8363535834304498519/direct",
+      "sha256": "9d4ef799060b66684c4fd64adb1019d0633bf8b4652aa9d7729fddcf30f225cd",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "8363535834304498519/neutral",
+      "sha256": "f6bf57656e2fc16903d9eb03a83d06f36b818498ba958d42b6a7edb5109ddf5b",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8084976400945839636/direct",
+      "sha256": "c3bbf5a3ddd0da30be957131ea7004958414ebd7caa96e050c9107324b058978",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8084976400945839636/neutral",
+      "sha256": "690ebdee3ea684ab6e71f7382c41577bec0ca53ea6d6d550a4505c7a85b66d0e",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8084976400945839636/intent-0",
+      "sha256": "ad1ac52ca0b528e6211736f4c2b82b9332ecd6c000fe169c602c1d0495ea2233",
+      "tokens": 95
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8084976400945839636/intent-1",
+      "sha256": "d3ea10613d0807c15986a0b38692f1fb11ac70a763ca3ee4f7d73968646fd42a",
+      "tokens": 95
+    },
+    {
+      "task": "ambigqa",
+      "key": "1126579890073818173/direct",
+      "sha256": "881e14735175113b1d671de0017bfd80db6c05b0ea1aadd9f747fd210be25d1a",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "1126579890073818173/neutral",
+      "sha256": "1c28fa8d9d9e52d2ca5fb93eef045fa8fd0136135ab4f42c78c99c27e10c4fad",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "1126579890073818173/intent-0",
+      "sha256": "ae537df641aa83190ae38b4efe7546ec9867080480846e14aa43f6435a3c0abd",
+      "tokens": 98
+    },
+    {
+      "task": "ambigqa",
+      "key": "1126579890073818173/intent-1",
+      "sha256": "dacb94a1433b18287eaea02e6417188258077b6ee4a8fa009c6a64d25a6fbb51",
+      "tokens": 98
+    },
+    {
+      "task": "ambigqa",
+      "key": "2555760095452849457/direct",
+      "sha256": "c2b5dded066fdd29b212c20191522f4dfa30d869d3c8cba0f5e51e6355bd4b83",
+      "tokens": 48
+    },
+    {
+      "task": "ambigqa",
+      "key": "2555760095452849457/neutral",
+      "sha256": "0cc45328274e5655212454936ef0e80580bb146cd22e84df2e68f70bbb9dcfbb",
+      "tokens": 80
+    },
+    {
+      "task": "ambigqa",
+      "key": "8643228233049562141/direct",
+      "sha256": "cc62424935a9a4b1788db02fb5328d3874c5cff3f5d3f04c87644e4527067c7d",
+      "tokens": 51
+    },
+    {
+      "task": "ambigqa",
+      "key": "8643228233049562141/neutral",
+      "sha256": "091c2c0835c63b9825fe52ddbd335fdc26f76d25cb736a535445cfb41906b341",
+      "tokens": 83
+    },
+    {
+      "task": "ambigqa",
+      "key": "7328567139296693948/direct",
+      "sha256": "bc9b8954f65d0ba71351062e244dc25511fda541becc3a2dbda1fa1670779a01",
+      "tokens": 47
+    },
+    {
+      "task": "ambigqa",
+      "key": "7328567139296693948/neutral",
+      "sha256": "338ffbde1c6018bb84f0f21bf55cce209ec6ac123e38b6b8bb125d8d5a45ad8a",
+      "tokens": 79
+    },
+    {
+      "task": "ambigqa",
+      "key": "7328567139296693948/intent-0",
+      "sha256": "ff227b743f519dcc4dd70ecc08037cd7f1e0c44d868cfbc6389f820b080cfb3a",
+      "tokens": 101
+    },
+    {
+      "task": "ambigqa",
+      "key": "7328567139296693948/intent-1",
+      "sha256": "51b56b5f54eb22f335f50a5d362da2841bd392bc043107c8e28ef9b10e50bc4c",
+      "tokens": 97
+    },
+    {
+      "task": "ambigqa",
+      "key": "4912813542099489757/direct",
+      "sha256": "b25cf2ab47f1c69087cd78b201ca375f16285b2b9a791348e15ddbdd1cf833c7",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "4912813542099489757/neutral",
+      "sha256": "9a351305df77fd6377b6aaca9d4197b366c986e8f5fbb9aa01e8cb529183ffea",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "-6707101947077599966/direct",
+      "sha256": "9e23405a6041acd03c783a97980e62a5383d87433cd91f587137e9192b45a05c",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-6707101947077599966/neutral",
+      "sha256": "902118644040573878f4128734e990bceca717f5b44c08b1b7d9d6fa8f399750",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "857456323158207639/direct",
+      "sha256": "4f95082cb8a312c700ed1388ae38d5ff83e06ecafd3f26ab995b632309498ec4",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "857456323158207639/neutral",
+      "sha256": "cfeac0ed85b5abec82eb613cabbe80eaeebcc0b12731b2b0defb484215ad0066",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "857456323158207639/intent-0",
+      "sha256": "fbfbe8fb10e98e648af48f8f8b450f5ffa2e2ef3d808b205ad205f73afba64c8",
+      "tokens": 86
+    },
+    {
+      "task": "ambigqa",
+      "key": "857456323158207639/intent-1",
+      "sha256": "b349678160c2ffe4d6d546e82149779680dcb651f8db67e6b76f51159ac95baa",
+      "tokens": 89
+    },
+    {
+      "task": "ambigqa",
+      "key": "1267639481362553626/direct",
+      "sha256": "1431e44250344c4e4f05e5ff7435317738899ae24b5d83289391cacf851d53ad",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "1267639481362553626/neutral",
+      "sha256": "29256d22f81c461662837983ad4fda22e691ecf988fd9d2a112afc73590b570f",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "7453736095829480185/direct",
+      "sha256": "9d556401a8e58f3713b6c72b1e52a2c266b4350aa66bfd8bd649abecfa473024",
+      "tokens": 49
+    },
+    {
+      "task": "ambigqa",
+      "key": "7453736095829480185/neutral",
+      "sha256": "6efe48400f1cf998701c691d51f8ff6f3575e9034a6a8eee8fe473d8bbbdcee6",
+      "tokens": 81
+    },
+    {
+      "task": "ambigqa",
+      "key": "7453736095829480185/intent-0",
+      "sha256": "6ae7052421433a099918d3b7a1683c95284da59141b9036569dae54359402f6f",
+      "tokens": 104
+    },
+    {
+      "task": "ambigqa",
+      "key": "7453736095829480185/intent-1",
+      "sha256": "a27fcd48b1e4bba3f1b94507d84360b4526405ef5a2e1e58cde4ca650d9b099f",
+      "tokens": 99
+    },
+    {
+      "task": "ambigqa",
+      "key": "7715156371123181187/direct",
+      "sha256": "47ebb01c1ad066b019368e90c585e973710488504bd08ce8cc58492be5aad764",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "7715156371123181187/neutral",
+      "sha256": "40c00a19d1afbd030e93efbbfae257c9712510fb9faa19ecb166859261fba78c",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "6750695717303546788/direct",
+      "sha256": "41a43387636541f45301aba08baac6ad49595d9d192353d74d4785a4b2efc075",
+      "tokens": 53
+    },
+    {
+      "task": "ambigqa",
+      "key": "6750695717303546788/neutral",
+      "sha256": "a841f7a92dc70a894b4f418008856c9b847a9fc3ab9ad57525c99b75b1f8b6ff",
+      "tokens": 85
+    },
+    {
+      "task": "ambigqa",
+      "key": "6750695717303546788/intent-0",
+      "sha256": "4f6654596362f8362b06bd353011687f30becab63a4a3568151a25344d19fef4",
+      "tokens": 102
+    },
+    {
+      "task": "ambigqa",
+      "key": "6750695717303546788/intent-1",
+      "sha256": "3887173af10fa7e55bcaae10a14de6d242386b6c2c0068f0f303fc6f46b2eca8",
+      "tokens": 105
+    },
+    {
+      "task": "ambigqa",
+      "key": "4173446972612181668/direct",
+      "sha256": "76a3e6322ed48473d373e828f94635223b66dedc5287fef7a903ee5dba2fa55d",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "4173446972612181668/neutral",
+      "sha256": "a535355d321a067e0581a887ea881c8a71f05fcf8406627d550fbd7b4b8860d0",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "4173446972612181668/intent-0",
+      "sha256": "f635a8030401a285c7ba012d9bc0c5681a84e21efc6f629bd6192cf2bca679a4",
+      "tokens": 90
+    },
+    {
+      "task": "ambigqa",
+      "key": "4173446972612181668/intent-1",
+      "sha256": "8ec7144980bae09840e04955719d359c52cd9b7ae895420f9e3323c7fe24f131",
+      "tokens": 92
+    },
+    {
+      "task": "ambigqa",
+      "key": "955636187401991675/direct",
+      "sha256": "21e2b38e0255be8eb9231bcbd5eadd32ef30aa52e7f72da0fc8c62714ae50944",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "955636187401991675/neutral",
+      "sha256": "42b928a239cd69d65ed869dc552cbd5a4a6a9c684f67a8db1013e7a37d9b4d30",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "4866079315838169410/direct",
+      "sha256": "a0b225c49ed6b76b9db08b58e5d90ce76e86f5c2b4cd88e8b180f050577993d1",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "4866079315838169410/neutral",
+      "sha256": "2a32023fe8b0b351f5edbf2223875dfe2bc95b6ad94c8498240527da76039509",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "4866079315838169410/intent-0",
+      "sha256": "19d4c4f6f00add14457cde40f165b9bf5722cd856049d428983ee8cbb04657ea",
+      "tokens": 92
+    },
+    {
+      "task": "ambigqa",
+      "key": "4866079315838169410/intent-1",
+      "sha256": "940d0526b3d7f77c619867fe2981ac71d5ac85597a8f3d4d5599855dfeefd42d",
+      "tokens": 95
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2038850573562257182/direct",
+      "sha256": "8d16c4ef08f13f16d2d2131f4025f962f9b1056012ea856336aab35f74275f40",
+      "tokens": 47
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2038850573562257182/neutral",
+      "sha256": "eb0fda826074644dd9e6677e017e63e228e3791e8cc74252dc41c65ca7467a7b",
+      "tokens": 79
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2038850573562257182/intent-0",
+      "sha256": "ee8cd14bfd38e84ffcee5f398000f74fe01597e3d21fa377b979a5b8393d7ca5",
+      "tokens": 96
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2038850573562257182/intent-1",
+      "sha256": "4fec597a7c0118c00b375f34eb05c18521c690eec682b41372f33848cd594224",
+      "tokens": 93
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2081383525790984125/direct",
+      "sha256": "8450b66058e0ba29ae234067dafa0362bc6078588cb46832fc4b774e6057d473",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2081383525790984125/neutral",
+      "sha256": "054ac3b8183cb4a48ef5331f073a331756cda0b99b3e04855eab0b12829e604b",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "2221044921312683785/direct",
+      "sha256": "8215854671121348e6d9fccc3697e5edc5b8a575239bf99ab71c09bcfba8b593",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "2221044921312683785/neutral",
+      "sha256": "dd1d950cb4ad13506fd1d4a09fe3ad84ba189222dd574d844ade8a87d7ef28c5",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "2221044921312683785/intent-0",
+      "sha256": "f7e5c1b2e4961d1bf47f0bb0fff87b03b0846ce2e4856bbbfd5eeb4a4199b005",
+      "tokens": 91
+    },
+    {
+      "task": "ambigqa",
+      "key": "2221044921312683785/intent-1",
+      "sha256": "fb65ad05851103bfe8be6aed6a2871aa0563bd8900cc420b92a9bb5f3f3049ee",
+      "tokens": 89
+    },
+    {
+      "task": "ambigqa",
+      "key": "7936265115048922783/direct",
+      "sha256": "14588713aa5b7c92ba263085f834c4926000c9a8b0c480c5dea058732019355b",
+      "tokens": 49
+    },
+    {
+      "task": "ambigqa",
+      "key": "7936265115048922783/neutral",
+      "sha256": "781874df48901b2c4d662578415e7908e5045761febf72ad719fba10906b97f6",
+      "tokens": 81
+    },
+    {
+      "task": "ambigqa",
+      "key": "7936265115048922783/intent-0",
+      "sha256": "bab0610b569aa1813a88e50079e5441780c79ef593ca31daa0c770c39e021ed2",
+      "tokens": 97
+    },
+    {
+      "task": "ambigqa",
+      "key": "7936265115048922783/intent-1",
+      "sha256": "186164be11565684de7374eb95c3fcd85d8d75e2d8d425d28dd233bed146dbb0",
+      "tokens": 100
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8276552591830964137/direct",
+      "sha256": "aaf1f87abf3f7645b0abb41b980004507b82e240a4a38fd1d8b245797163fb23",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8276552591830964137/neutral",
+      "sha256": "85472c0c699391f2fa7687cdafae52561704b8caa54763fe8273ae840d2e08b7",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-542365419932555538/direct",
+      "sha256": "f1e6e06f272897a13dfb5eea3e1ee21822b6d4a8802501cc7866e88301c5c5f5",
+      "tokens": 48
+    },
+    {
+      "task": "ambigqa",
+      "key": "-542365419932555538/neutral",
+      "sha256": "bc9de56050ea003ff2ff71bb007383f3cb36773d642a06a8770b9ac9b0ef03ad",
+      "tokens": 80
+    },
+    {
+      "task": "ambigqa",
+      "key": "4342554029884972344/direct",
+      "sha256": "1d0004f667361bb2b519a6edf54c858904f2cd53e896e2c788f4c86471396a41",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "4342554029884972344/neutral",
+      "sha256": "a3b7d90778a414d42c2541ce7a1a035f972ce2df30e0732120d2d2e52993ab37",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3221850497920722165/direct",
+      "sha256": "df773178f9b09407b28a4541d602cc699842e595b8bdac330590c151060a6d7f",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3221850497920722165/neutral",
+      "sha256": "240e827476b271580d7c942984e2e782b919bb9b7412a5477bfc0a8db89f0f8c",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3221850497920722165/intent-0",
+      "sha256": "9ad68e9728f20ee76a49deab400d4f0e9342aa3c556849ab90ba06c40c05a557",
+      "tokens": 89
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3221850497920722165/intent-1",
+      "sha256": "40328ebdbe5516c7b01576d0ed5d2e3d6f2761b6c9f77297d49fd5f59e58556d",
+      "tokens": 90
+    },
+    {
+      "task": "ambigqa",
+      "key": "-285728796551513770/direct",
+      "sha256": "d30a5e40eb37fa76ceed1fbb3bc8ef686dc3e44d082b7589a35c0c091ceff349",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "-285728796551513770/neutral",
+      "sha256": "cd05821213ed001799de6e47d7439edc67583b3ffbcc396abee77802c6b43e98",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "-285728796551513770/intent-0",
+      "sha256": "a8c948043cd102b1f1992acb0ce3afadfbd045dc44aaec83f8dc1fea828f281d",
+      "tokens": 91
+    },
+    {
+      "task": "ambigqa",
+      "key": "-285728796551513770/intent-1",
+      "sha256": "3b1d90789d8fd1357d7d142f421dedc6b22f8156e8478817dc6a4ff132888eaf",
+      "tokens": 93
+    },
+    {
+      "task": "ambigqa",
+      "key": "1531202197803799336/direct",
+      "sha256": "782f429a51221c585d840ad35d127a0ee082cbfc7469cc6cfc3e2aa569278c0d",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "1531202197803799336/neutral",
+      "sha256": "f7e05c8ae792019641e1f18b41e090ebfb0827833731bb02ecd352d34136eefd",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7699606393193219666/direct",
+      "sha256": "becbd34da69483c26854de4bc4ec20da9776b34fae9a7cc24eddfae4c6b3df07",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7699606393193219666/neutral",
+      "sha256": "94ef394209310797225555c193d95e18c18e4d110d750d804e1298f9a5a8d4ab",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7699606393193219666/intent-0",
+      "sha256": "889cc3dcad2c30459eb6419f0a0ff7a273e1b8a807ab255ffa9ae4067d5848bb",
+      "tokens": 96
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7699606393193219666/intent-1",
+      "sha256": "524ab170fa056747d921d2d73041cca5609987c088a9bafcd117b305d169999d",
+      "tokens": 91
+    },
+    {
+      "task": "ambigqa",
+      "key": "8962296811699148133/direct",
+      "sha256": "d834fe78c520436c46f4e3283e6cfaac1f647c5208b31806e3053c417a875b81",
+      "tokens": 47
+    },
+    {
+      "task": "ambigqa",
+      "key": "8962296811699148133/neutral",
+      "sha256": "6812deb55effef80de6c4b1072adcbcde07fdb43f352365b727fd88954b373f5",
+      "tokens": 79
+    },
+    {
+      "task": "ambigqa",
+      "key": "-1217712158413261548/direct",
+      "sha256": "59f100168e94b9dcb9cc6dc138591656f6cc69d42874097aba0120c2294cd086",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "-1217712158413261548/neutral",
+      "sha256": "e07960d80f6d290041bfb57e2650b102e4ec4b18e401ecbc903bd1718791fd61",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "-1217712158413261548/intent-0",
+      "sha256": "abc1a23b96dccd26c7e3047c1e9a9dc325751d09240c7496bcd6ba447791c082",
+      "tokens": 89
+    },
+    {
+      "task": "ambigqa",
+      "key": "-1217712158413261548/intent-1",
+      "sha256": "b6830155558fa3123b0fa61424e30b01256c037bbd7a8310df214462fbc82351",
+      "tokens": 87
+    },
+    {
+      "task": "ambigqa",
+      "key": "969235299965900502/direct",
+      "sha256": "413e6fddab31c927a994e930f2de7ee2db137d2e5467340355016f45a405ea3e",
+      "tokens": 50
+    },
+    {
+      "task": "ambigqa",
+      "key": "969235299965900502/neutral",
+      "sha256": "f6ddde0cd8e3fefdc820c599bed38490dbdf05164cc81adda1d5b8ec4162b9c3",
+      "tokens": 82
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2678227296379599342/direct",
+      "sha256": "f4cd609b61f9996948ed313f8d58bee1192c2c1067e6b0311bbfef6abd3715b8",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "-2678227296379599342/neutral",
+      "sha256": "a7ad0ae7bbf3e7ca0eca95ce79db65d2abf2ea4b5ea703d0b68a3f11c85c8d0a",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "5278020544239312824/direct",
+      "sha256": "738f54ff3f0b14a8356d2908390a113c75f9c37765dd27e1d0f98b75964e87d1",
+      "tokens": 49
+    },
+    {
+      "task": "ambigqa",
+      "key": "5278020544239312824/neutral",
+      "sha256": "4151abd3f3a8a4540ef4f64454445758a4d45ae212788cd8d726103d19c726b9",
+      "tokens": 81
+    },
+    {
+      "task": "ambigqa",
+      "key": "5278020544239312824/intent-0",
+      "sha256": "47b93704cbb1d715428d286122d43ea23e06c4f6b0f973f0c74f68119e824de3",
+      "tokens": 100
+    },
+    {
+      "task": "ambigqa",
+      "key": "5278020544239312824/intent-1",
+      "sha256": "7f22e38ed2073cab43046e742c5f125891cb81f00dd29702b42f1d2d6bb0f8a2",
+      "tokens": 100
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3465316806880325333/direct",
+      "sha256": "9c241955597fa082cc4e308c5a6774afafbfe3160ac5608eb887f46ff944a7d1",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3465316806880325333/neutral",
+      "sha256": "48779ad4607fc2bc63626f5ebe000cb79ca10576110178fd6cfad84494849914",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3465316806880325333/intent-0",
+      "sha256": "e992f2f17d8d3e290b4fde3988f8501207a500e81e44d34cbde8a090e81e52de",
+      "tokens": 90
+    },
+    {
+      "task": "ambigqa",
+      "key": "-3465316806880325333/intent-1",
+      "sha256": "e5c5410884e2d3ce30f132fb2c90ee65a2b076d0a6859aeb54c7f865bc3a2953",
+      "tokens": 91
+    },
+    {
+      "task": "ambigqa",
+      "key": "3295950051782609129/direct",
+      "sha256": "796617e860d941c61143e756382f26a5e30dfe73fce286d1dc278601e6ac8387",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "3295950051782609129/neutral",
+      "sha256": "c049919757654fbbbdcf9214b22208da6602bbd8848cb36a8d1f38f39f2d6db9",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "3295950051782609129/intent-0",
+      "sha256": "7be25592d11d2db45f1ee36d0e2fc696d921487c3886d4a56515aa45939e85cc",
+      "tokens": 95
+    },
+    {
+      "task": "ambigqa",
+      "key": "3295950051782609129/intent-1",
+      "sha256": "39a28f36c295fb3fd2dfe5ffea601b2313725179a71de654ce4b8f122a9bc9e8",
+      "tokens": 101
+    },
+    {
+      "task": "ambigqa",
+      "key": "2698213623384011476/direct",
+      "sha256": "4a9240f5b1e938a7879686892ee1e75934b7037fc7e3fda912c25a252e55e6a5",
+      "tokens": 47
+    },
+    {
+      "task": "ambigqa",
+      "key": "2698213623384011476/neutral",
+      "sha256": "7a45a298f116b63dc518d19abcf7937dc9910a570f4c0f72c2cd49431f79016f",
+      "tokens": 79
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8780289946466019973/direct",
+      "sha256": "d7596f24e550bfbe7ae9f0228093818763d76b91df4d78246981f3bda27a304f",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8780289946466019973/neutral",
+      "sha256": "0ad7d198f7a9961bda5012efd244b3a0cdebc5321e2776a2a581462c578d9d38",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8780289946466019973/intent-0",
+      "sha256": "ded88c06794c41e01d91b51b6c415b8dee49916d2e2e3a482365eb15e8c531af",
+      "tokens": 94
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8780289946466019973/intent-1",
+      "sha256": "490a331d7753233e28838d8b69a62bd10e5d49cd80104f972408b3ff41e8c26d",
+      "tokens": 94
+    },
+    {
+      "task": "ambigqa",
+      "key": "3690146535411085677/direct",
+      "sha256": "f60d8fa30fa63c831554b81e29ac69916047a88dbbea7e5ca84e9757abee9f90",
+      "tokens": 48
+    },
+    {
+      "task": "ambigqa",
+      "key": "3690146535411085677/neutral",
+      "sha256": "856959f2512a487d41bf071624fd6eb6c17b9dedafb9cb97203e5bfe82eecbb0",
+      "tokens": 80
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7492796142257416152/direct",
+      "sha256": "979594c0760228417b92df3ddf07620daad78bf2883e45aadf1156686277d192",
+      "tokens": 46
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7492796142257416152/neutral",
+      "sha256": "f666fd3227a80ce76a7b6fb594044310f19ae6fd519a4b4e03527286719a0d39",
+      "tokens": 78
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8227159323073553077/direct",
+      "sha256": "e84166c3ce6b62053fed4664865a71e3ccdb38b8ef1ebed8ba259e6bd2ac5f76",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "-8227159323073553077/neutral",
+      "sha256": "00cc696d79eb5f43753d218b59761ff1b1f93ed69f3c3effb46337aef8b7f63a",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "531835759431685810/direct",
+      "sha256": "5e60a5a73998e74a5ef5ba882983f4cf8d92667626b8530e71ded5233d6e6034",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "531835759431685810/neutral",
+      "sha256": "b369f650f84f8d5fbdb9f1b3e8f40d41db5acbaa32ea617ee402fe1c8761b656",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "531835759431685810/intent-0",
+      "sha256": "ce2181a4226cc8997778e776667b0e4cad14f224e2547dc2cb6fe206a1661adb",
+      "tokens": 87
+    },
+    {
+      "task": "ambigqa",
+      "key": "531835759431685810/intent-1",
+      "sha256": "24ac9f73b2f7151f457c439e16f6dc087d5dc2ff64f5bee66fede5da34f9ed5e",
+      "tokens": 87
+    },
+    {
+      "task": "ambigqa",
+      "key": "7078313208138433564/direct",
+      "sha256": "a7142d072b882f869d4d31ab271ec72974b8b40461f7c28d78ccc7e613639270",
+      "tokens": 45
+    },
+    {
+      "task": "ambigqa",
+      "key": "7078313208138433564/neutral",
+      "sha256": "a802c4b7c744f0d22173474279b045921118ed629fad8077ee12e39af8ca50cd",
+      "tokens": 77
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7403082197877166868/direct",
+      "sha256": "c85365f426f1e9189d9dcf53dd6e50022ae0aa6b5ad710ce47f5ff6450331ed4",
+      "tokens": 44
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7403082197877166868/neutral",
+      "sha256": "18b955064f45d960ee997a6bcca57e86b5ebee2306f24e607076dc6590e961aa",
+      "tokens": 76
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7403082197877166868/intent-0",
+      "sha256": "51a09c22c34173d3cdaf41c091bee362691273cff15bef4769fcf3986ff835db",
+      "tokens": 98
+    },
+    {
+      "task": "ambigqa",
+      "key": "-7403082197877166868/intent-1",
+      "sha256": "d7af0a7551b9559d5f4af22caa80e06b90710a8e734a6721d4d28caca861f18f",
+      "tokens": 90
+    },
+    {
+      "task": "ifeval",
+      "key": "1300",
+      "sha256": "d6200855e1c3e89ba2bd9e186063b0f1b7741014e0b3c961a3e48a2903c1fb0e",
+      "tokens": 78
+    },
+    {
+      "task": "ifeval",
+      "key": "2328",
+      "sha256": "afcddabb643723b0359ee95956f0085f3cd76277498f65b509e369c1678de863",
+      "tokens": 30
+    },
+    {
+      "task": "ifeval",
+      "key": "2465",
+      "sha256": "b90e67d80dc6d8feb8e5fafd527ad9e4bc069e9ec811fa56e1f62246f7b3f32a",
+      "tokens": 108
+    },
+    {
+      "task": "ifeval",
+      "key": "2918",
+      "sha256": "b535b5667e7a2c52b8863dfd07ffb7c2065ac4a0dae343df35d277a88689b63f",
+      "tokens": 36
+    },
+    {
+      "task": "ifeval",
+      "key": "1251",
+      "sha256": "0a80080b149ae7d985cf9175ea009bffa898559d82d99a08342ec006d7605c48",
+      "tokens": 33
+    },
+    {
+      "task": "ifeval",
+      "key": "2299",
+      "sha256": "56bee379f253849ad9149df96d19c1481c70f60a69e442eaa495e7b338920bcf",
+      "tokens": 26
+    },
+    {
+      "task": "ifeval",
+      "key": "3069",
+      "sha256": "df39fbc499976942b098db6077adad99a65eca30e2754fe3d961804f6a118bd6",
+      "tokens": 52
+    },
+    {
+      "task": "ifeval",
+      "key": "1566",
+      "sha256": "526d4782c81788d15dce981de888382fb2e08346e8f13a160886cf4e7d9f0e5b",
+      "tokens": 45
+    },
+    {
+      "task": "ifeval",
+      "key": "2677",
+      "sha256": "63a9ab5339242594ef0bc0eb9328f787108adbcb2a015452e11681c42eff5cbe",
+      "tokens": 52
+    },
+    {
+      "task": "ifeval",
+      "key": "1094",
+      "sha256": "079a60eb3d0d9c9c60f784cbbc10148a6ce0e95b08a3c83a75976607cff608d4",
+      "tokens": 44
+    },
+    {
+      "task": "ifeval",
+      "key": "19",
+      "sha256": "2acea5ae031c120d8ad22ed8a2101ebe821320a89843c52eeb943eac0cca835f",
+      "tokens": 45
+    },
+    {
+      "task": "ifeval",
+      "key": "2303",
+      "sha256": "679a73b878a0a8f91110fc1e0ab52f300806aa2608c77ea3849eccc714a15bbd",
+      "tokens": 58
+    },
+    {
+      "task": "ifeval",
+      "key": "1619",
+      "sha256": "8277e48607fbe94076c97fac79eb73112e8b334cba34b907071e3883788c7cf9",
+      "tokens": 48
+    },
+    {
+      "task": "ifeval",
+      "key": "2759",
+      "sha256": "7aca9be7fbae7e0ca3459d15789df83b22d78ac1c1fa755a4a4dcf4f92e68612",
+      "tokens": 54
+    },
+    {
+      "task": "ifeval",
+      "key": "2436",
+      "sha256": "54f5eb37765674c7b6346463116061f640850fbc95fd57105eaca8fbaf6ec7da",
+      "tokens": 40
+    },
+    {
+      "task": "ifeval",
+      "key": "1781",
+      "sha256": "34d230eccb1c040b95645480affd444d1d045fab3f97421a9c2627c06f36b932",
+      "tokens": 44
+    },
+    {
+      "task": "ifeval",
+      "key": "3669",
+      "sha256": "6f74b32a66fe068ef9d730aa0c34f25170ca284946f6125719adfda4e41a5482",
+      "tokens": 47
+    },
+    {
+      "task": "ifeval",
+      "key": "2674",
+      "sha256": "49b90924514bbb257ef6cd63800b183f411e57f3be6b6c4eb564510ffdc1132f",
+      "tokens": 57
+    },
+    {
+      "task": "ifeval",
+      "key": "2268",
+      "sha256": "95232240f8743ee5b05b85b09fdecbccc7983ffa11bc2a2bd6d5663d86072ce4",
+      "tokens": 52
+    },
+    {
+      "task": "ifeval",
+      "key": "3326",
+      "sha256": "6c23787dc0404be6e97db5cc8789d367feca59c45d6b4fed74264e3c1db42b0c",
+      "tokens": 44
+    },
+    {
+      "task": "ifeval",
+      "key": "2070",
+      "sha256": "9a88293448be1234c0037b19609c3ef82eb435a6a2a3cf917e5d644f0202ccfb",
+      "tokens": 38
+    },
+    {
+      "task": "ifeval",
+      "key": "334",
+      "sha256": "7417c198ccc0dad13bb5f1d5105da1bf0294aee8969859326552881f760e518a",
+      "tokens": 86
+    },
+    {
+      "task": "ifeval",
+      "key": "1535",
+      "sha256": "8ca7bffe947abffe95c62eca43eeda19a81ebe0d6b37c0b9dfb718da614753a0",
+      "tokens": 48
+    },
+    {
+      "task": "ifeval",
+      "key": "1128",
+      "sha256": "27565cb131add7e451573244aa5b047838ba050984da0b3937e8d8c323cd8a70",
+      "tokens": 54
+    },
+    {
+      "task": "ifeval",
+      "key": "357",
+      "sha256": "cc14bf58d4fc4fa3996902b62ae77b3e62bd9f2597634a124bae761915b9e6bc",
+      "tokens": 43
+    },
+    {
+      "task": "ifeval",
+      "key": "1518",
+      "sha256": "d9874328a5698d06c52a203030577615ab0b9074c4607e0dad1e0c98adc43ed4",
+      "tokens": 66
+    },
+    {
+      "task": "ifeval",
+      "key": "136",
+      "sha256": "e8c490573c3cd555238c1343ee6b0710b83207e6f7d1b8e192781e9d7eb47685",
+      "tokens": 79
+    },
+    {
+      "task": "ifeval",
+      "key": "127",
+      "sha256": "474a19f4ffd3bc820d79145d2df6376c923ca17510ee315077c197a9f93e097e",
+      "tokens": 87
+    },
+    {
+      "task": "ifeval",
+      "key": "1268",
+      "sha256": "f1f44c9bc2da9ad14c2ae93a12d429e000690805028228eeb64ac7f5b2d58388",
+      "tokens": 44
+    },
+    {
+      "task": "ifeval",
+      "key": "2662",
+      "sha256": "953488f04fef4559c4e1e7790490f85e69815b692b2a8b052398ac37ea7a12ec",
+      "tokens": 35
+    },
+    {
+      "task": "ifeval",
+      "key": "24",
+      "sha256": "cd1b330e771bcaa284099e9340e3c2d918748a3579b37e6c89b992a0080aa50e",
+      "tokens": 54
+    },
+    {
+      "task": "ifeval",
+      "key": "3329",
+      "sha256": "3a3cf0402cddb8f03a0fbef8040c78cd21595d9cd1d8c2a2e05b8e9555f04f94",
+      "tokens": 71
+    },
+    {
+      "task": "ifeval",
+      "key": "1592",
+      "sha256": "7e06aaf0e713f0d1efe6b7673aab8c7fe68d651d35cdc468d8d5aae1d8dbae01",
+      "tokens": 145
+    },
+    {
+      "task": "ifeval",
+      "key": "1203",
+      "sha256": "163f85fce68cf2ad1fe4e655bf6b0b4e5ff0fdb503cb41f5558ceaad4cfcea4e",
+      "tokens": 45
+    },
+    {
+      "task": "ifeval",
+      "key": "3518",
+      "sha256": "3b5361285a824ebc205d65dd956074278d72a2a86819639c76c2da959b5e5b91",
+      "tokens": 57
+    },
+    {
+      "task": "ifeval",
+      "key": "2245",
+      "sha256": "c71fd893bf35e1f6f5bfb9ca158a1eeb96be9a047ad5fe30f493921b94efa523",
+      "tokens": 87
+    },
+    {
+      "task": "ifeval",
+      "key": "2977",
+      "sha256": "4e61acdcc1e1e07a23b923bda1dfd88a33e67d0dae9c7407588d1a5eb9b1e62d",
+      "tokens": 48
+    },
+    {
+      "task": "ifeval",
+      "key": "227",
+      "sha256": "3dfc45744f331f6a5c03c19647459a56a79fef642e9759f2ce13bb15e20ab07a",
+      "tokens": 60
+    },
+    {
+      "task": "ifeval",
+      "key": "2304",
+      "sha256": "82aed5212293e604fc526a86b45a373ba911ac000e0dda2ae048f39587365158",
+      "tokens": 70
+    },
+    {
+      "task": "ifeval",
+      "key": "3195",
+      "sha256": "3a99770c5dcca3d5121f96bfe9a9e62576456ecb6d6a9d74ab76fad8761d1403",
+      "tokens": 40
+    },
+    {
+      "task": "ifeval",
+      "key": "3294",
+      "sha256": "aa28038e6fbd9395693567fdf54aed1c5852476705e0a27361629d0f7d89df18",
+      "tokens": 79
+    },
+    {
+      "task": "ifeval",
+      "key": "3691",
+      "sha256": "d18fe3f018b45c01a45457b4083c62a031dda8561fca98694d954e4407547166",
+      "tokens": 44
+    },
+    {
+      "task": "ifeval",
+      "key": "2532",
+      "sha256": "22c2757959390e8c5fc2b1f3541689c0c996bc24863a06be02db6e0927ea555b",
+      "tokens": 32
+    },
+    {
+      "task": "ifeval",
+      "key": "1593",
+      "sha256": "b0196ce5dd7390b0e2409b85c8cf1b61e18aad69a8a201e13fdebb14787f6b3f",
+      "tokens": 22
+    },
+    {
+      "task": "ifeval",
+      "key": "3081",
+      "sha256": "a1c3fc7f46da0d3407fdc14a67ab993a3ae7c0ff18f22aceb4a92afb76b1265c",
+      "tokens": 97
+    },
+    {
+      "task": "ifeval",
+      "key": "3572",
+      "sha256": "30ae550d892339d908ec611732260b766e41b222ab1d937909f6cc4d5d7ac928",
+      "tokens": 37
+    },
+    {
+      "task": "ifeval",
+      "key": "3569",
+      "sha256": "a073d310e6d358ef4bd5eaabb0ed58035bfb339b1665f4e2b41ecb9545842027",
+      "tokens": 60
+    },
+    {
+      "task": "ifeval",
+      "key": "2341",
+      "sha256": "cd29157be6046817ab1d9939a71f69ba60da0829ed7150b1a2673bd5eb7bf6ef",
+      "tokens": 32
+    },
+    {
+      "task": "ifeval",
+      "key": "2957",
+      "sha256": "ad4653f2e6f9d79418b1fada168495130227596fb19897bdd4b12d43d76ed47d",
+      "tokens": 44
+    },
+    {
+      "task": "ifeval",
+      "key": "1746",
+      "sha256": "6fec1249c2d730270a7b2dfc066937d1767254deb742c3c8f55daba31e0acfc6",
+      "tokens": 63
+    },
+    {
+      "task": "ifeval",
+      "key": "1332",
+      "sha256": "9d91e31d0fefb6fcc9bc9ec286632d9001915f4eedc1a3dec6c1a6fa14555144",
+      "tokens": 44
+    },
+    {
+      "task": "ifeval",
+      "key": "2820",
+      "sha256": "274ae2d5d11403dd2d0f3adf95fb35d674a0387f5232aba0cebda23c5596f09e",
+      "tokens": 34
+    },
+    {
+      "task": "ifeval",
+      "key": "3345",
+      "sha256": "cc8e066dfa623a8fb1b35d58a4709a3a6b1aa2a2172416d32ba14ad9de2b4f30",
+      "tokens": 103
+    },
+    {
+      "task": "ifeval",
+      "key": "1516",
+      "sha256": "6017878bac878e73ba6ec9d24101230cbbe8c52de92986656f88105c7474b7d4",
+      "tokens": 58
+    },
+    {
+      "task": "ifeval",
+      "key": "1883",
+      "sha256": "d2573e39b9cb43c58a1c5011b7ee40ba729be3ec2ed35369be59a5542a65da4b",
+      "tokens": 47
+    },
+    {
+      "task": "ifeval",
+      "key": "1591",
+      "sha256": "5233899189ec91a4c8618b7f1f323c09ccbb842a64e975adbb35435a9ec8f051",
+      "tokens": 47
+    },
+    {
+      "task": "ifeval",
+      "key": "2925",
+      "sha256": "7eeb654b39e99fe4321c65b34578c2dfedffac5683cc1c5df98ba63577ee8431",
+      "tokens": 32
+    },
+    {
+      "task": "ifeval",
+      "key": "1967",
+      "sha256": "f5c112b1bc7357a5440827fb3f9e8fd3df0dcacc0a6bbbe5ab1d815d844e9e69",
+      "tokens": 50
+    },
+    {
+      "task": "ifeval",
+      "key": "2590",
+      "sha256": "09ae94c9f393fc45ec1dffabb5eb493928ed0281a1de4f94101e13f43af537fc",
+      "tokens": 43
+    },
+    {
+      "task": "ifeval",
+      "key": "3305",
+      "sha256": "d0afc0090676b8d30e62ca0ed37aa062b5801b17a422acb80c1704229d08a287",
+      "tokens": 85
+    },
+    {
+      "task": "ifeval",
+      "key": "2439",
+      "sha256": "807c796453825f7b7be45d4baebbdc8d925fe7d90ec03a353e953ed12e56a0bc",
+      "tokens": 73
+    },
+    {
+      "task": "ifeval",
+      "key": "2035",
+      "sha256": "39609a0eafc6a78607eb5a474a43d3b44cae75e5d2af4dcbc1a9b04210b3612b",
+      "tokens": 48
+    },
+    {
+      "task": "ifeval",
+      "key": "2853",
+      "sha256": "e26d019ff70300cd4b0aa93df63b831aa290b814d21e5e9bb867569513cbaaae",
+      "tokens": 50
+    },
+    {
+      "task": "ifeval",
+      "key": "1127",
+      "sha256": "af636de66719a1a126e030a21073e87f7c5cd7f0b8c13d9fcc136fc33f3a4826",
+      "tokens": 53
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-0/0",
+      "sha256": "ffd8005922593ae3352bccc94408f926b0a69b28c1a4b86caff7360a5373aed3",
+      "tokens": 242
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-0/1",
+      "sha256": "c559be0140cfca42a4575d9202656734e82a435ae400fc41b1f45d7401bf4ab4",
+      "tokens": 242
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-1/0",
+      "sha256": "ee66e0c4bfcd45ef55b1e031525533c394dee778a3585e442d8e520bb3f49cd1",
+      "tokens": 252
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-1/1",
+      "sha256": "fefa8de0887b75cf5abfa6704d62bd8287a0f002df4dedf0f63b621711bc4be4",
+      "tokens": 252
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-2/0",
+      "sha256": "84760c1af7e41d1fcb1b29bf42facce52d72456c1a07a5a36cd216fe67a4a00e",
+      "tokens": 241
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-2/1",
+      "sha256": "3f719e74e98c6471abedc7c817e72cebfb5d3ef11060024502244de36d0cb3db",
+      "tokens": 241
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-3/0",
+      "sha256": "0aaa8839c23ebc9bb4df5684e8968d8b8443c0e39e1cf9c3f2a2e845f5bc2d10",
+      "tokens": 241
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-3/1",
+      "sha256": "667d16a984e8853563b61bbe84cb8b454618bc5895a8f4404ade7ff3fe2d7655",
+      "tokens": 241
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-4/0",
+      "sha256": "01ce9d33df767cb26d30013f1f02e39a64322984ae43aa6d8d3f26c3b815e2ae",
+      "tokens": 238
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-4/1",
+      "sha256": "58b88b3d7aae67c3319fc92eef1ee24896ddcb608b6a9e1e121868b1ef87bcf7",
+      "tokens": 238
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-5/0",
+      "sha256": "8b77292e72a00fe03976df205ed520e9e9a0c4ddd20aefbe6b1c01c136e9f83a",
+      "tokens": 240
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-5/1",
+      "sha256": "030de04923a25a4d1ca17805a53e02a3b3ac5b94852ac6ad5c689189df1de2d4",
+      "tokens": 240
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-6/0",
+      "sha256": "040fb9c33744c00e210a6a05f84066bb8c66e17f338063a7b9909c8106d2604d",
+      "tokens": 247
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-6/1",
+      "sha256": "8112da5365cd05d82871172fd45470c737525f34a11c939f61a12c67e9b7114e",
+      "tokens": 247
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-7/0",
+      "sha256": "5b8231e5c5db1d116b03431389cc553dde2226d272f436fee664f53687be2461",
+      "tokens": 242
+    },
+    {
+      "task": "ambigqa",
+      "key": "fixture-7/1",
+      "sha256": "d5c352d1195ed003f83adec28d935c85fe9c1e26df192c812607e6ade1afcd86",
+      "tokens": 242
+    }
+  ]
+}

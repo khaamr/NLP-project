@@ -1,0 +1,127 @@
+{
+  "registration_sha256": "4dcc34b1a4634fd2b18339ad0051e20c5603f4773edff4b7afbe0308d23c056d",
+  "model": {
+    "key": "gemma4-e2b",
+    "id": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "model_class": "AutoModelForMultimodalLM",
+    "total_parameters": 5123178051,
+    "size_note": "E2B is an effective size; stored weights contain about 5.1B parameters",
+    "local": true,
+    "model_card": "https://huggingface.co/google/gemma-4-E2B-it"
+  },
+  "environment": {
+    "device": "mps",
+    "dtype": "bfloat16",
+    "python": "3.12.14",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.25.1",
+      "huggingface-hub": "2.5.0",
+      "accelerate": "1.16.0",
+      "safetensors": "0.8.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "tokenizers": "0.23.3",
+      "sentencepiece": "0.2.3"
+    },
+    "threads": 6,
+    "attention_implementation": "eager",
+    "quantization": null,
+    "gpu": "mps",
+    "cuda": null
+  },
+  "file_sha256": {
+    "chat_template.jinja": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "config.json": "1b28f3d2c3100f6c594754b81107428bd7b822a7f48272ca681dae9d2ec38330",
+    "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+    "model.safetensors": "2db5482b20d746879bb3ef79b5203e9075a2e2b98f54ec7c2f281c1477ddc550",
+    "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+    "tokenizer.json": "ab26b2add729e6f645bd869f228f14190a06615538f3be6f7786f33d13d78ad2",
+    "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+  },
+  "inputs": [
+    {
+      "id": "gsm8k-test-103/original",
+      "tokens": 120,
+      "sha256": "4fc0c23ddc7e25516dbc3bdff7cdaeef12bb3f4fc95567ac2d8716b715f1c270"
+    },
+    {
+      "id": "gsm8k-test-1259/original",
+      "tokens": 93,
+      "sha256": "f7fd21091766692919023f1647fae6c11fcd0c92bf1480630781f541c27068a2"
+    },
+    {
+      "id": "gsm8k-test-32/original",
+      "tokens": 97,
+      "sha256": "c5404cbf1783d44347e52c8fcf02b58e6f0cf4ea2000d4a02cad43970b0b67c8"
+    },
+    {
+      "id": "gsm8k-test-851/original",
+      "tokens": 93,
+      "sha256": "3daf22ab6dbb4a5360463e72f3c26f531c3a4158e2bc440949d3eabb89d8800a"
+    },
+    {
+      "id": "gsm8k-test-530/original",
+      "tokens": 129,
+      "sha256": "35d61ba8cb263fc3804ad83c6b3c2b06e1316dfbf67a08af31703656a9ac9526"
+    },
+    {
+      "id": "gsm8k-test-945/original",
+      "tokens": 145,
+      "sha256": "3836d8db607724e3d4c1500bc82717ba5cb1cabb8c7c82c42526092c55f1e884"
+    },
+    {
+      "id": "gsm8k-test-366/original",
+      "tokens": 121,
+      "sha256": "ea2b1c3fa14519cca2322dc6b98276bfb916d626c02428759d1181828b39cb63"
+    },
+    {
+      "id": "gsm8k-test-1098/original",
+      "tokens": 102,
+      "sha256": "e088c74848a87be5d8224d4bf42840c3e0899a10f19edf12209fbdead7143894"
+    },
+    {
+      "id": "gsm8k-test-1275/original",
+      "tokens": 130,
+      "sha256": "cc4e438dba36eb67bc31917d18ff504277461d213ffce2332a6dc467e664993b"
+    },
+    {
+      "id": "gsm8k-test-1249/original",
+      "tokens": 169,
+      "sha256": "35bdf6f1d336e710286e3fe4221d98f2edd5b9cfefdf69d118121e04ebce8b55"
+    },
+    {
+      "id": "gsm8k-test-925/original",
+      "tokens": 140,
+      "sha256": "06200e292c9d6799960ad3bc26ce5586f009a32a25e7bcf5e295f5e6698ba0b6"
+    },
+    {
+      "id": "gsm8k-test-882/original",
+      "tokens": 171,
+      "sha256": "eb737254007b487d4d36835afe0df3cd4e4604cb63cbb6e8d45ef148277df2b5"
+    },
+    {
+      "id": "gsm8k-test-592/original",
+      "tokens": 125,
+      "sha256": "dd0d3b775e8e3f3f223a7212fb974335a558c485f61203374c4643a2c7e4be06"
+    },
+    {
+      "id": "gsm8k-test-871/original",
+      "tokens": 116,
+      "sha256": "0c820233e16b04982fa73838e34db6a038ddb00877d0347764580b4eb65a14e6"
+    },
+    {
+      "id": "gsm8k-test-695/original",
+      "tokens": 97,
+      "sha256": "89597059606a93c194f8882a879e5d502e6cadfb6079d675af3131b52f66f9db"
+    },
+    {
+      "id": "gsm8k-test-991/original",
+      "tokens": 122,
+      "sha256": "e8d31affad9a35c23f6074ff7d08c388f4a22c5127bb7de789812f5f66c48699"
+    }
+  ]
+}

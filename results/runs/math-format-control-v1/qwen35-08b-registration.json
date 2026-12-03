@@ -1,0 +1,130 @@
+{
+  "registration_sha256": "4dcc34b1a4634fd2b18339ad0051e20c5603f4773edff4b7afbe0308d23c056d",
+  "model": {
+    "key": "qwen35-08b",
+    "id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "model_class": "AutoModelForMultimodalLM",
+    "total_parameters": 873438784,
+    "size_note": "0.8B language model; total includes the vision encoder",
+    "local": true,
+    "model_card": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+  },
+  "environment": {
+    "device": "mps",
+    "dtype": "bfloat16",
+    "python": "3.12.14",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.25.1",
+      "huggingface-hub": "2.5.0",
+      "accelerate": "1.16.0",
+      "safetensors": "0.8.0",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.6.1",
+      "tokenizers": "0.23.3",
+      "sentencepiece": "0.2.3"
+    },
+    "threads": 6,
+    "attention_implementation": "eager",
+    "quantization": null,
+    "gpu": "mps",
+    "cuda": null
+  },
+  "file_sha256": {
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "model.safetensors-00001-of-00001.safetensors": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "inputs": [
+    {
+      "id": "gsm8k-test-103/original",
+      "tokens": 124,
+      "sha256": "32585eab0a58c9e227a903e4eb1c2c1579636bb3ccd62712ee968c5317dd6cad"
+    },
+    {
+      "id": "gsm8k-test-1259/original",
+      "tokens": 100,
+      "sha256": "3f35c2233f8bbf23f7cb40079c404def3121622d969e4a918521443002ce2bbc"
+    },
+    {
+      "id": "gsm8k-test-32/original",
+      "tokens": 101,
+      "sha256": "ae4482e7b86dcfa75d2c76a95af888914230c76b5017a03c0ad13e10eea68dc1"
+    },
+    {
+      "id": "gsm8k-test-851/original",
+      "tokens": 97,
+      "sha256": "de28b5432062ca7ec3049b8790c9ac5a0117abbd4790bb6dbdd9510ceb2a405a"
+    },
+    {
+      "id": "gsm8k-test-530/original",
+      "tokens": 133,
+      "sha256": "161754ab1c3f8d71f75ab5b4b8da61bc025817b244d791084f6878851f0140fb"
+    },
+    {
+      "id": "gsm8k-test-945/original",
+      "tokens": 148,
+      "sha256": "b0f04a56ae014898419e279ef1e369ddbb6ab9d4917cabc1a1e549df32f70a73"
+    },
+    {
+      "id": "gsm8k-test-366/original",
+      "tokens": 125,
+      "sha256": "600ae6b501d11d06844ff4eb0a2bda52a36ce73931d48f038a4bdc36ac3a4c8d"
+    },
+    {
+      "id": "gsm8k-test-1098/original",
+      "tokens": 106,
+      "sha256": "0d527b7541d402d1c55346a4584b6003d1db873ac24fbbb44f402ba25e449e78"
+    },
+    {
+      "id": "gsm8k-test-1275/original",
+      "tokens": 133,
+      "sha256": "b83cc9b87c654b7fcc450b41b7c11e3acfff7170ae4bf99e1a2346f60566ccd9"
+    },
+    {
+      "id": "gsm8k-test-1249/original",
+      "tokens": 171,
+      "sha256": "b7c750513bb6810226d25b6ffd96b41a27bda66d86268b3e12ad7b9551347d13"
+    },
+    {
+      "id": "gsm8k-test-925/original",
+      "tokens": 144,
+      "sha256": "8764f171100bd3b40cf9c4b3963483c848cbd09c99f446051ad9385d40c9978f"
+    },
+    {
+      "id": "gsm8k-test-882/original",
+      "tokens": 174,
+      "sha256": "7123f6b7fedb646d8082cd79fb0274e53d223f0de5832fc8fa98bcf5975df4b1"
+    },
+    {
+      "id": "gsm8k-test-592/original",
+      "tokens": 128,
+      "sha256": "7dc6cdf9cbe45856985dcbf9bd911ea55dab6cf7632223d102e39a7a5e2f6324"
+    },
+    {
+      "id": "gsm8k-test-871/original",
+      "tokens": 121,
+      "sha256": "e916398e6cdbebd2490ea8b629b14fcb6a9c04d586342b24bb9d08d535b222c4"
+    },
+    {
+      "id": "gsm8k-test-695/original",
+      "tokens": 103,
+      "sha256": "dad0b55dfa5dd326af50364688e75e91f94841d6f02afdf05ae6507b0249e1ec"
+    },
+    {
+      "id": "gsm8k-test-991/original",
+      "tokens": 125,
+      "sha256": "3e572e2ecc880f2f0ff9164addec7edbccb7cf9e7635b3694b05bf2f7bd16005"
+    }
+  ]
+}

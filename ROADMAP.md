@@ -142,3 +142,14 @@ GitHub collaborator `avv524` has write access. The format change was merged in P
 - [x] Complete all five small-model runs on the Mac: 2,560 predictions with strict source replay, paired group intervals and the [results report](reports/multimodel_results.md). The team selected Llama3.2-3B for local execution; Llama4 is outside this comparison.
 
 Keep the reused questions, unequal model sizes and different runtime explicit. This extension tests model dependence of prompting behavior, not transfer of the LoRA effect or automatic clarification quality.
+
+
+## December 3: evaluations beyond extractive QA
+
+- [x] Freeze 64 GSM8K original/missing-context pairs, preserve an input-only audit, and collect both response policies for all five models. This is a numeric-output adaptation, with invalid outputs retained.
+- [x] Repeat the same 48-query AmbigQA study across all five models, including six samples per query, contextual judge fixtures, equal inquiry budgets, EM/F1 and paired intervals.
+- [x] Run a separate 64-prompt IFEval diagnostic covering all 25 instruction types, with the unmodified official strict and loose checks and an appropriate longer output budget.
+- [x] Preserve the math format failures and run a separately registered 16-problem control for all five models; disclose that prompt, cap and extraction change together and the questions were already evaluated.
+- [x] Decode every stored token sequence, replay scores and journals, re-render all static and dynamic judge prompts, and validate both notebooks in fresh kernels. [Results](reports/benchmark_extensions_results.md) · [Template execution note](planning/chat_template_execution_note.md)
+
+These additions broaden the evidence without converting the small diagnostic slices into official full-benchmark scores or completing the pending independent human review.

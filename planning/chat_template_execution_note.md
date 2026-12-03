@@ -1,0 +1,13 @@
+# Native templates and deterministic date replay
+
+We inspected the actual rendered SmolLM3 prompt after its numeric-only math outputs failed the contract. The custom system instruction is present, and the template records `/no_think`; the instruction was not dropped by our adapter. The pinned native no-tools template transitions from the system content to the user header without an intervening system-end token. We retain that delimiter behavior. We have not run a repaired-template comparison and cannot identify its effect from these data. The result describes the supplied checkpoint and template together.
+
+[Native template at the pinned revision](https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/a07cc9a04f16550a088caea529712d1d335b0ac1/chat_template.jinja) · [Checkpoint identities](multimodel_v1.json)
+
+The inspection also found a replay issue: SmolLM3 calls `strftime_now("%d %B %Y")` directly. Passing `date_string` does not replace that call. The collected primary prompts use 03 December 2026, the registered experiment date, but a naive re-render on a later day would change the input hashes. The original source files and recorded outputs remain unchanged.
+
+`abstention_chat_clock.py` replaces only supported literal provider-clock calls with the registered date. It preserves custom instructions, reasoning flags and every native delimiter. On the recorded day, native and fixed-clock rendering produce identical text and token IDs for all five tokenizers. The full evidence audit checks every registered static input and dynamic judge input with the fixed-clock renderer. Unknown clock formats fail explicitly rather than silently changing the prompt.
+
+Use `scripts/run_frozen_chat.py benchmark ...` for new primary generations or later-day resumption, and `scripts/run_frozen_chat.py control ...` for the follow-up. These wrappers retain the original registered runner files and pin the in-memory template clock. A `clock-wrapper.json` sidecar records the wrapper source hashes and parent registration before generation. Before control generation, we preserved its original preflight registration and added an execution record linking the two clock-wrapper source hashes. The control uses this wrapper from its first generation; its prompt, budget, selection and extraction rules are unchanged. Score replay from stored responses does not need a tokenizer or a current-date template render.
+
+This is a deterministic replay correction, not an experiment that repairs or retunes the native model prompt. The earlier byte hashes, failures and primary metrics are preserved. No additional generation retries are selected by answer quality.
