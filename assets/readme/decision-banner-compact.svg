@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="222" viewBox="0 0 400 222" role="img" aria-labelledby="title desc">
+  <title id="title">Answer, abstain or ask?</title>
+  <desc id="desc">Compact version of the conceptual answer, abstain and clarify diagram. All choices remain visible, including when reduced motion is enabled.</desc>
+  <style>
+:root { color-scheme:light dark; --paper:#f6f9fb; --border:#cfdae3; --ink:#162c42; --soft:#526579; --accent:#285b82; --track:#b5c7d6; }
+@media (prefers-color-scheme:dark) { :root { --paper:#111b27; --border:#2b4056; --ink:#e4edf5; --soft:#b0c1d1; --accent:#93b7d6; --track:#49647c; } }
+text { font-family:Arial,Helvetica,sans-serif; fill:var(--ink); }
+.line { fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+.track { fill:none; stroke:var(--track); stroke-width:1.8; stroke-linecap:round; }
+.trace { fill:none; stroke:var(--accent); stroke-width:2.3; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .trace { animation:route 2.8s cubic-bezier(.16,1,.3,1) both; }
+  .route-2 { animation-delay:.35s; }
+  .route-3 { animation-delay:.7s; }
+}
+@keyframes route { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+@media (prefers-reduced-motion:reduce) { .trace { animation:none; stroke-dashoffset:0; } }
+</style>
+  <rect x=".5" y=".5" width="399" height="221" rx="8" fill="var(--paper)" stroke="var(--border)"/>
+  <text x="200" y="36" text-anchor="middle" style="font-family:Georgia,serif;font-size:25px">Answer, abstain or ask?</text>
+  <path class="track" d="M200 94V108C200 121 74 113 74 136"/>
+  <path class="trace route-1" pathLength="100" d="M200 94V108C200 121 74 113 74 136"/>
+  <path class="track" d="M200 94V136"/>
+  <path class="trace route-2" pathLength="100" d="M200 94V136"/>
+  <path class="track" d="M200 94V108C200 121 326 113 326 136"/>
+  <path class="trace route-3" pathLength="100" d="M200 94V108C200 121 326 113 326 136"/>  <g transform="translate(200 77)"><g class="line"><rect x="-16" y="-17" width="32" height="34" rx="3"/><path d="M-8-7H8M-8 0H8M-8 7H3"/></g></g>
+  <g transform="translate(74 151)"><g class="line"><rect x="-17" y="-15" width="34" height="30" rx="3"/><path d="m-8 0 5 5 11-12"/></g></g>
+  <g transform="translate(200 151)"><g class="line"><rect x="-17" y="-15" width="34" height="30" rx="3"/><path d="M-5-7V7M5-7V7"/></g></g>
+  <g transform="translate(326 151)"><g class="line"><path d="M-17-14H17V10H1L-10 18V10H-17zM-9-6H9M-9 1H3"/></g></g>
+  <text x="74" y="198" text-anchor="middle" style="font-size:17px">answer</text>
+  <text x="200" y="198" text-anchor="middle" style="font-size:17px">abstain</text>
+  <text x="326" y="198" text-anchor="middle" style="font-size:17px">clarify</text>
+</svg>

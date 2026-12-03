@@ -2,9 +2,21 @@
 
 A student NLP project by Amira, Victoria and Vlad.
 
+<p>
+  <a href="requirements.txt"><img src="assets/readme/python.svg" alt="Python 3.12" width="142" height="32"></a>
+  <a href="requirements-multimodel.txt"><img src="assets/readme/pytorch.svg" alt="PyTorch" width="124" height="32"></a>
+  <a href="#models-and-how-we-used-them"><img src="assets/readme/huggingface.svg" alt="Hugging Face models" width="159" height="32"></a>
+  <a href="planning/multimodel_v1.json"><img src="assets/readme/models.svg" alt="7 evaluated models" width="116" height="32"></a>
+</p>
+
 We started with a simple question: can a small language model recognise when it lacks enough information to answer? We compared prompting, LoRA and confidence-based abstention on SQuAD 2.0 and BBH Disambiguation, then tested clarification and five additional models. The useful part of this work was learning to separate a correct answer, a sensible decision to answer, and a response that merely follows the required format.
 
-## What we found
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/readme/decision-banner-compact.svg">
+  <img src="assets/readme/decision-banner.svg" alt="A conceptual diagram of the three actions studied: answer, abstain and clarify." width="960">
+</picture>
+
+## <img src="assets/readme/findings.svg" alt="" width="24" height="24" align="absmiddle"> What we found
 
 LoRA reduced definitive answers on unanswerable SQuAD questions from 91.3% to 53.6%, but answer coverage also fell from 92.2% to 58.6%. BBH exposed the cost: on 98 questions with templates absent from prompt development, both the base model and LoRA abstained on all 30 ambiguous questions and answered none of the 68 answerable questions correctly. We learned to read abstention together with useful answers. [Prompting and LoRA](reports/prompting_lora_results.md)
 
@@ -14,7 +26,7 @@ Clarification was harder than producing a question. None of the optional questio
 
 The extra models answered more BBH questions correctly but also answered more ambiguous ones. Our math follow-up showed another limitation: allowing calculations, a longer response and final-number extraction changed scores from 0–1 to 10–15 correct on the same 16 problems. Those changes were tested together after inspecting the first run. [Model comparison](reports/multimodel_results.md) and [math, AmbigQA and IFEval](reports/benchmark_extensions_results.md)
 
-## Models and how we used them
+## <img src="assets/readme/checkpoints.svg" alt="" width="24" height="24" align="absmiddle"> Models and how we used them
 
 | Hugging Face model | Use in our project |
 |---|---|
@@ -28,7 +40,7 @@ The extra models answered more BBH questions correctly but also answered more am
 
 We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples; only the original 0.5B model received LoRA training.
 
-## Read and reproduce
+## <img src="assets/readme/reproduce.svg" alt="" width="24" height="24" align="absmiddle"> Read and reproduce
 
 Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf). The [submission guide](SUBMISSION.md) maps the deliverables; the [defense guide](reports/defense_guide.md) covers our main findings.
 
