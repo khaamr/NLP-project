@@ -2,7 +2,7 @@
 
 - **Project:** Detecting Ambiguity and Unanswerable Questions with LLMs
 - **Updated:** December 3, 2026
-- **Status:** the core experiments and supplementary evaluation are published on `main`. Named submission materials are prepared; exact course-rubric verification and the course hand-in remain pending.
+- **Status:** the core experiments, supplementary evaluation and five-model comparison are published on `main`. Named submission materials are prepared; exact course-rubric verification and the course hand-in remain pending.
 
 The completed milestones below link to the experimental evidence. See [Submission checklist](#5-prepare-the-final-defense-and-release) and [Optional research extensions](#optional-research-extensions) for the remaining items.
 
@@ -135,3 +135,10 @@ GitHub collaborator `avv524` has write access. The format change was merged in P
 - [x] Integrate the [analysis report](reports/evaluation_metrics_results.md), saved diagnostics and notebook figures.
 - [x] Prepare two blank, condition-blinded CLAMBER question-quality review sheets and a checked agreement calculator.
 - [ ] Obtain two independent human ratings and report agreement before adjudication. Preparing the sheets does not complete this evaluation. [Review protocol](planning/independent_clarification_review.md)
+
+## December 3: model-family comparison
+
+- [x] Freeze five new model identities and the same-question prompting protocol; add checked generation, strict replay and resume support. [Protocol](planning/multimodel_v1.md)
+- [x] Complete all five small-model runs on the Mac: 2,560 predictions with strict source replay, paired group intervals and the [results report](reports/multimodel_results.md). The team selected Llama3.2-3B for local execution; Llama4 is outside this comparison.
+
+Keep the reused questions, unequal model sizes and different runtime explicit. This extension tests model dependence of prompting behavior, not transfer of the LoRA effect or automatic clarification quality.

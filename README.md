@@ -14,6 +14,7 @@ We had to be careful about what counted as an improvement. Fewer unsupported ans
 - We checked what the clarifying questions actually asked. On the CLAMBER sample, none of the optional clarifications resolved the ambiguity in the qualitative review. On AmbigQA, all three selection strategies scored 2.08% exact match at 12 clarifications out of 48 questions. There were too few exact-match gains to tell the strategies apart. [Public-question results](reports/public_clarification_results.md)
 - Output formatting mattered too. A supplementary BBH check recovered ten correct bare `B` outputs from the 1.5B model, taking correct answers from 19 to 29 out of 89 answerable questions. We keep strict scoring as the primary result. At the same AmbigQA budget, token F1 exposed small differences, but the paired interval did not establish a semantic-entropy advantage. [Evaluation diagnostics](reports/evaluation_metrics_results.md)
 - We also checked an always-abstain baseline. It scored 53.9% on SQuAD's combined system accuracy, versus 42.2% for LoRA with abstention prompting. The action metrics and baselines help us see the cost of withholding useful answers. [Baselines and balanced action accuracy](reports/evaluation_metrics_results.md#action-selection-and-trivial-baselines)
+- The five-model extension changes the BBH trade-off. With abstention prompting, the new checkpoints give 58 to 75 correct answers on 89 answerable items, versus 2 for the original base model, but also answer 25 to 39 of the 39 ambiguous items, versus 0. We keep answer quality and abstention decisions separate. [Model-family comparison](reports/multimodel_results.md)
 
 ## Roadmap
 
@@ -86,6 +87,22 @@ $large = 'path/to/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306'
 
 In the [follow-up summary](results/runs/qwen-size-bbh-v1/summary.json), 1.5B has better forced accuracy and option-order stability, but fewer correct abstentions under the abstention prompt. We saved both raw prediction files, the registration, and paired sentence-template intervals alongside the summary. We reused previously evaluated BBH questions here, so we treat this as an exploratory follow-up.
 
+### Compare newer models and other families
+
+We extend the same SQuAD and BBH comparison to Qwen3.5-0.8B, Gemma4-E2B-it, Phi-4-mini-instruct, SmolLM3-3B and Llama3.2-3B-Instruct. The [model manifest](planning/multimodel_v1.json) pins exact revisions and records total parameter counts. Gemma's E2B label, for example, describes an effective size while its stored weights contain about 5.1B parameters. The [results report](reports/multimodel_results.md) separates answer quality, action decisions and output failures.
+
+Each completed model sees all 128 questions per dataset under both existing prompts, using its supplied chat template with extended thinking disabled. We keep the original short-answer budgets and strict scoring, retain failures in the denominator, and report paired intervals. These are exploratory checks on previously examined questions. Model size, training, precision and hardware differ; this comparison does not isolate an architecture effect or extend the LoRA finding.
+
+Use the separate [model environment and replay commands](planning/multimodel_v1.md#running-locally). All five models run one at a time through native macOS MPS. Llama uses a public Unsloth mirror whose weight shards match Meta's official SHA-256 values; its mirror configuration and tokenizer are separately pinned. We chose the smaller Llama to fit this Mac, and the runner starts no hosted API calls.
+
+From the project directory on macOS, create the inference environment outside the checkout, then use it for the generation commands in the protocol:
+
+```sh
+.venv/bin/python -m venv ../nlp-model-runtime/.venv
+../nlp-model-runtime/.venv/bin/python -m pip install -r requirements-multimodel.txt
+source ../nlp-model-runtime/.venv/bin/activate
+```
+
 ### One-turn clarification
 
 For the [clarification study](reports/clarification_results.md), we compare answering, abstaining, and asking one free-text clarification on 24 new controlled sheets (96 distinct cases). We test both hidden intents of each ambiguous case. The simulator supplies the selected scope, and the model still has to find the answer in the note. See the [protocol](planning/clarification_protocol_v1.md) and [three-person contribution summary](reports/README.md#team-contributions).
@@ -147,7 +164,7 @@ With TeX Live and latexmk installed, run `latexmk -pdf -interaction=nonstopmode 
 
 ## Proof-checking and limits
 
-We checked the implementation as well as the results. The current project passed 112 automated tests, and we ran both notebooks in fresh Python 3.12 Jupyter kernels with model execution disabled (28 assignment cells and four policy-diagnostics cells). Our earlier scoring check matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) separates those historical checks from the current source, scoring-replay and notebook checks.
+We checked the implementation as well as the results. The current project passed 122 automated tests, and we ran both notebooks in fresh Python 3.12 Jupyter kernels with model execution disabled (30 assignment cells and four policy-diagnostics cells). Our earlier scoring check matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) separates those historical checks from the current source, scoring-replay and notebook checks.
 
 Our fixed comparison uses 128 questions per dataset, one checkpoint family and one LoRA seed. We include paired context-group intervals and an error review, but broader benchmarking, training variability, and clarification quality remain open research questions.
 
