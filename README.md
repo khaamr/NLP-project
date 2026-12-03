@@ -1,19 +1,17 @@
 # When should a language model answer, abstain or ask?
 
-A student NLP project by Amira, Victoria and Vlad.
+<img src="assets/readme/research-banner.svg" alt="Conceptual diagram: query, model, answer, abstain or ask." width="850">
+
+<p>
+  <a href="#read-and-reproduce"><img src="assets/readme/python-badge.svg" alt="Python 3.12: reproduction instructions" width="138" height="36"></a>
+  <a href="requirements-multimodel.txt"><img src="assets/readme/pytorch-badge.svg" alt="PyTorch: model environment requirements" width="119" height="36"></a>
+  <a href="#models-and-how-we-used-them"><img src="assets/readme/hugging-face-badge.svg" alt="Hugging Face: model links" width="155" height="36"></a>
+  <a href="planning/multimodel_v1.json"><img src="assets/readme/models-badge.svg" alt="Models: pinned checkpoint manifest" width="115" height="36"></a>
+</p>
 
 We started with a simple question: can a small language model recognise when it lacks enough information to answer? We compared prompting, LoRA and confidence-based abstention on SQuAD 2.0 and BBH Disambiguation, then tested clarification and five additional models. The useful part of this work was learning to separate a correct answer, a sensible decision to answer, and a response that merely follows the required format.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/readme/research-banner-compact.svg">
-  <img src="assets/readme/research-banner.svg" alt="Conceptual diagram: query, model, answer, abstain or ask." width="850">
-</picture>
-
-<p align="center">
-  <img src="assets/readme/findings-section.svg" alt="" width="460">
-</p>
-
-## What we found
+## <img src="assets/readme/section-line-left.svg" alt="" width="15%" align="absmiddle"> What we found <img src="assets/readme/section-line-right.svg" alt="" width="15%" align="absmiddle">
 
 LoRA reduced definitive answers on unanswerable SQuAD questions from 91.3% to 53.6%, but answer coverage also fell from 92.2% to 58.6%. BBH exposed the cost: on 98 questions with templates absent from prompt development, both the base model and LoRA abstained on all 30 ambiguous questions and answered none of the 68 answerable questions correctly. We learned to read abstention together with useful answers. [Prompting and LoRA](reports/prompting_lora_results.md)
 
@@ -23,11 +21,7 @@ Clarification was harder than producing a question. None of the optional questio
 
 The extra models answered more BBH questions correctly but also answered more ambiguous ones. Our math follow-up showed another limitation: allowing calculations, a longer response and final-number extraction changed scores from 0–1 to 10–15 correct on the same 16 problems. Those changes were tested together after inspecting the first run. [Model comparison](reports/multimodel_results.md) and [math, AmbigQA and IFEval](reports/benchmark_extensions_results.md)
 
-<p align="center">
-  <img src="assets/readme/models-section.svg" alt="" width="460">
-</p>
-
-## Models and how we used them
+## <img src="assets/readme/section-line-left.svg" alt="" width="15%" align="absmiddle"> Models and how we used them <img src="assets/readme/section-line-right.svg" alt="" width="15%" align="absmiddle">
 
 | Hugging Face model | Use in our project |
 |---|---|
@@ -41,13 +35,9 @@ The extra models answered more BBH questions correctly but also answered more am
 
 We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples; only the original 0.5B model received LoRA training.
 
-<p align="center">
-  <img src="assets/readme/reproduce-section.svg" alt="" width="460">
-</p>
+## <img src="assets/readme/section-line-left.svg" alt="" width="15%" align="absmiddle"> Read and reproduce <img src="assets/readme/section-line-right.svg" alt="" width="15%" align="absmiddle">
 
-## Read and reproduce
-
-Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf). The [submission guide](SUBMISSION.md) maps the deliverables; the [defense guide](reports/defense_guide.md) covers our main findings.
+<img src="assets/readme/reproduce-icon.svg" alt="" width="20" height="20" align="absmiddle"> Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf). The [submission guide](SUBMISSION.md) maps the deliverables; the [defense guide](reports/defense_guide.md) covers our main findings.
 
 For checks without model downloads, use Python 3.12:
 
