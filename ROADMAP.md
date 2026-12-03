@@ -2,7 +2,7 @@
 
 - **Project:** Detecting Ambiguity and Unanswerable Questions with LLMs
 - **Updated:** December 3, 2026
-- **Status:** the core experiments, controlled dialogues, and public-question follow-up are complete locally. The submission checklist remains open.
+- **Status:** the core experiments and supplementary evaluation are published on `main`. Named submission materials are prepared; exact course-rubric verification and the course hand-in remain pending.
 
 The completed milestones below link to the experimental evidence. See [Submission checklist](#5-prepare-the-final-defense-and-release) and [Optional research extensions](#optional-research-extensions) for the remaining items.
 
@@ -65,9 +65,12 @@ November 21: The separate 32-question AmbigQA pilot is complete, with source che
 
 - [x] Update the notebook's explanations and empirical results to match executed runs.
 - [x] Prepare the [literature-review PDF](reports/literature_review.pdf), [experiment reports](reports/README.md), and [defense slides](reports/project5_defense.pptx). The [proof-check record](PROOF_CHECK.md#literature-review-and-pdf) documents the literature review checks.
-- [ ] Add author names when supplied.
+- [x] Add the supplied author names: Amira, Victoria and Vlad. The literature-review title page, defense deck and contribution record use these names.
 - [x] Execute the notebooks from fresh project kernels and rerun the relevant checks.
-- [ ] Commit the final notebooks, reports, slides, and experiment records for submission.
+- [x] Commit and publish the notebooks, reports, slides and experiment records on `main`. The research releases are recorded by commits `89bcdcd` and `4621605`.
+- [x] Prepare the [deliverable map](SUBMISSION.md) and [three-finding defense guide](reports/defense_guide.md).
+- [ ] Verify every requirement against the actual course rubric, which has not been supplied.
+- [ ] Complete the course hand-in using the required format, identifiers, destination and deadline. Publishing to GitHub does not establish course submission.
 
 **Completion evidence:** every reported result traceable to a saved run, every important literature claim cited, and no unresolved correctness defect. Improvement is not a required result: a well-supported negative finding can complete the research question.
 
