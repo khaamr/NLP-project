@@ -12,6 +12,8 @@ The answerability experiment compares a direct judgment with token confidence at
 
 The [supplementary evaluation study](evaluation_metrics_results.md) adds strict/relaxed BBH scoring, trivial baselines, balanced action metrics and token F1 at equal AmbigQA inquiry budgets. These analyses reuse the saved generations. A [two-person clarification review](../planning/independent_clarification_review.md) is prepared; independent human ratings are still pending.
 
+The [model-family comparison](multimodel_results.md) extends the same short-answer and abstention prompts to Qwen3.5, Gemma4, Phi4-mini, SmolLM3 and Llama3.2 checkpoints. These runs test the limits of the original findings across models; they do not repeat LoRA training or clarification.
+
 ## Team contributions
 
 - **Amira — original project:** the repository foundation, literature review, original notebook, dataset and evaluation code, fixed split preparation, and the exploratory experiments already present at the start of this phase. See the history through `285933f` and the original entries in [PROOF_CHECK.md](../PROOF_CHECK.md).

@@ -1,0 +1,62 @@
+{
+  "study": "multimodel-v1",
+  "purpose": "Exploratory comparison on previously evaluated SQuAD and BBH questions",
+  "models": [
+    {
+      "key": "qwen35-08b",
+      "id": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "model_class": "AutoModelForMultimodalLM",
+      "total_parameters": 873438784,
+      "size_note": "0.8B language model; total includes the vision encoder",
+      "local": true,
+      "model_card": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+    },
+    {
+      "key": "gemma4-e2b",
+      "id": "google/gemma-4-E2B-it",
+      "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "model_class": "AutoModelForMultimodalLM",
+      "total_parameters": 5123178051,
+      "size_note": "E2B is an effective size; stored weights contain about 5.1B parameters",
+      "local": true,
+      "model_card": "https://huggingface.co/google/gemma-4-E2B-it"
+    },
+    {
+      "key": "phi4-mini",
+      "id": "microsoft/Phi-4-mini-instruct",
+      "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "model_class": "AutoModelForCausalLM",
+      "total_parameters": 3836021760,
+      "size_note": "3.8B instruction model",
+      "local": true,
+      "model_card": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+    },
+    {
+      "key": "smollm3-3b",
+      "id": "HuggingFaceTB/SmolLM3-3B",
+      "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "model_class": "AutoModelForCausalLM",
+      "total_parameters": 3075098624,
+      "size_note": "3B language model with extended thinking disabled",
+      "local": true,
+      "model_card": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
+    },
+    {
+      "key": "llama32-3b",
+      "id": "unsloth/Llama-3.2-3B-Instruct",
+      "revision": "006f5dcd1393c3add266de40994ba96225e9689d",
+      "model_class": "AutoModelForCausalLM",
+      "total_parameters": 3212749824,
+      "size_note": "3.2B; public mirror with byte-identical official weight shards and separately frozen mirror configuration",
+      "local": true,
+      "model_card": "https://huggingface.co/unsloth/Llama-3.2-3B-Instruct",
+      "upstream_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "upstream_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "upstream_weight_sha256": {
+        "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+        "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c"
+      }
+    }
+  ]
+}
