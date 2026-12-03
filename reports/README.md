@@ -10,6 +10,8 @@ The clarification reports cover the controlled dialogues and a public-question f
 
 The answerability experiment compares a direct judgment with token confidence at equal coverage, on fresh SQuAD passages and BBH templates. [Answerability results](answerability_probe_results.md)
 
+The [supplementary evaluation study](evaluation_metrics_results.md) adds strict/relaxed BBH scoring, trivial baselines, balanced action metrics and token F1 at equal AmbigQA inquiry budgets. These analyses reuse the saved generations. A [two-person clarification review](../planning/independent_clarification_review.md) is prepared; independent human ratings are still pending.
+
 ## Team contributions
 
 - **Participant 0 — original project:** the repository foundation, literature review, original notebook, dataset and evaluation code, fixed split preparation, and the exploratory experiments already present at the start of this phase. See the history through `285933f` and the original entries in [PROOF_CHECK.md](../PROOF_CHECK.md).
