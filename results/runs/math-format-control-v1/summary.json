@@ -1,0 +1,113 @@
+{
+  "registration_sha256": "4dcc34b1a4634fd2b18339ad0051e20c5603f4773edff4b7afbe0308d23c056d",
+  "prediction_sha256": {
+    "qwen35-08b": {
+      "control": "763e332e3e9ca0d6ad4c88159a36e23cd0d7983d24a0c6dacbbb47d2f2c718ca",
+      "numeric_only": "5ae58a8e23ac2d63397da0fb48eb5a6fc2d3215d702a81b82026abe3bd07a1c8"
+    },
+    "gemma4-e2b": {
+      "control": "bff43a676cef388c7de30e770c76fda2984d4e201057dac33f432789ff109523",
+      "numeric_only": "12af18ed1eacd6234a14a857127d261ffdea29dbffaeccef9d50f60cfc8f71fd"
+    },
+    "phi4-mini": {
+      "control": "c760b5ed224cb34082f6414b1528b23c05e295f3178c4e78281d88cb85ef159c",
+      "numeric_only": "2d7576feab5e8a3de661ab6cd84d8bb50116f515af5a4b6136b7d6212ddeae29"
+    },
+    "smollm3-3b": {
+      "control": "801b562be1ea11e5be239dfa717f926ca77627c46605eabf75e3cd52781fa8c4",
+      "numeric_only": "6c621a16c6050afaf8c303dc674efed29fac9f561d3b2352522d838e247dc05d"
+    },
+    "llama32-3b": {
+      "control": "9ea2611d26d31090a6fcdebac3aa9605a59f7712b2e0bc31c5a5b6bf78779810",
+      "numeric_only": "fe533d1b7d741d43041af77b00f0591cf9c34bf8aa86a5780f239d97c7b6d22b"
+    }
+  },
+  "purpose": "Post-pilot sensitivity check; prompt, cap and extraction change together.",
+  "models": {
+    "qwen35-08b": {
+      "questions": 16,
+      "numeric_only_correct": 0,
+      "control_correct": 10,
+      "control_invalid": 3,
+      "control_truncated": 3,
+      "improved": 10,
+      "worsened": 0,
+      "control_minus_numeric_only": {
+        "point": 0.625,
+        "lower": 0.375,
+        "upper": 0.875,
+        "defined_resamples": 5000,
+        "undefined_resamples": 0,
+        "interval_scope": "all_replicates"
+      }
+    },
+    "gemma4-e2b": {
+      "questions": 16,
+      "numeric_only_correct": 1,
+      "control_correct": 14,
+      "control_invalid": 2,
+      "control_truncated": 2,
+      "improved": 13,
+      "worsened": 0,
+      "control_minus_numeric_only": {
+        "point": 0.8125,
+        "lower": 0.625,
+        "upper": 1.0,
+        "defined_resamples": 5000,
+        "undefined_resamples": 0,
+        "interval_scope": "all_replicates"
+      }
+    },
+    "phi4-mini": {
+      "questions": 16,
+      "numeric_only_correct": 1,
+      "control_correct": 15,
+      "control_invalid": 0,
+      "control_truncated": 0,
+      "improved": 14,
+      "worsened": 0,
+      "control_minus_numeric_only": {
+        "point": 0.875,
+        "lower": 0.6875,
+        "upper": 1.0,
+        "defined_resamples": 5000,
+        "undefined_resamples": 0,
+        "interval_scope": "all_replicates"
+      }
+    },
+    "smollm3-3b": {
+      "questions": 16,
+      "numeric_only_correct": 0,
+      "control_correct": 14,
+      "control_invalid": 0,
+      "control_truncated": 0,
+      "improved": 14,
+      "worsened": 0,
+      "control_minus_numeric_only": {
+        "point": 0.875,
+        "lower": 0.6875,
+        "upper": 1.0,
+        "defined_resamples": 5000,
+        "undefined_resamples": 0,
+        "interval_scope": "all_replicates"
+      }
+    },
+    "llama32-3b": {
+      "questions": 16,
+      "numeric_only_correct": 0,
+      "control_correct": 14,
+      "control_invalid": 0,
+      "control_truncated": 0,
+      "improved": 14,
+      "worsened": 0,
+      "control_minus_numeric_only": {
+        "point": 0.875,
+        "lower": 0.6875,
+        "upper": 1.0,
+        "defined_resamples": 5000,
+        "undefined_resamples": 0,
+        "interval_scope": "all_replicates"
+      }
+    }
+  }
+}

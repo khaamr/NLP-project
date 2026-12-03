@@ -1,0 +1,11 @@
+# Math format and budget sensitivity control
+
+This follow-up is motivated by the observed Qwen3.5, Gemma4 and Phi4-mini numeric-only failures in `benchmark-extensions-v1`. It is registered after those failures were inspected and before collecting this control. It is exploratory, uses previously evaluated problems and is not a new holdout. The original protocol, outputs and scores remain unchanged.
+
+Use the first 16 complete problems in the existing 64-pair hash order, without selecting cases according to whether a model got them wrong. All five checkpoints see the same 16. Keep their pinned weights, native MPS, bfloat16, official chat templates, disabled extended thinking and greedy decoding. Allow visible calculations, request a final `#### number` line, and increase the output cap from 128 to 512 tokens (input cap stays 2,048).
+
+For complete outputs, use the last `####` segment if present, otherwise the final simple `\boxed{...}` payload, otherwise the response. Normalize a whole numeric payload (allow dollar or percent wrappers), falling back to its last numeric span. Explicit ABSTAIN, empty/no-number outputs, input-limit failures and truncated generations are invalid. This heuristic can select an incidental number; preserve every raw response and extraction method. Compare the extracted exact rational value with the original GSM8K numeric reference.
+
+Compare the old forced numeric-only score and the control on these same 16 problems. Report correct/16, invalid and truncated counts, paired improved/worsened counts and 5,000 shared problem-bootstrap draws with 95% percentile intervals, seed 42. The prompt, output budget and extraction procedure change together. This diagnoses sensitivity to their combined restriction; it does not isolate a reasoning, prompt or parsing effect, and is not an official full GSM8K score. It does not evaluate missing-information recognition under the longer reasoning prompt.
+
+Freeze the new code, selection, parent registration, complete checkpoint file hashes, runtime and rendered inputs. Save append-only journals and completed exports without overwriting earlier evidence. Keep this control separate from the primary 128-input math comparison and from IFEval. Elapsed times for resumed sessions are not comparative performance measurements.

@@ -18,6 +18,7 @@ This is a project coverage map, not a reconstruction of the course rubric. Match
 | Clarification | [Controlled study](reports/clarification_results.md), [public-query study](reports/public_clarification_results.md) | Action decisions, question quality, final answers and equal turn budgets |
 | Supplementary evaluation | [Metric study](reports/evaluation_metrics_results.md), [saved diagnostics](results/runs/evaluation-metrics-v1/summary.json) | Format sensitivity, trivial baselines and partial overlap, labeled post-hoc |
 | Model-family robustness | [Comparison report](reports/multimodel_results.md), [registered model identities](planning/multimodel_v1.json) | Five new models, 2,560 saved predictions and paired intervals on the same questions |
+| Beyond extractive QA | [Complementary evaluations](reports/benchmark_extensions_results.md), [frozen protocol](planning/benchmark_extensions_protocol_v1.md) | Five models on 64 math pairs, 48 AmbigQA queries and 64 IFEval prompts, plus a disclosed 16-problem math control |
 | Reproducibility | [README commands](README.md), [proof record](PROOF_CHECK.md), [artifact hashes](planning/artifact_checksums.json) | Automated tests, notebook execution, source checks and replay commands |
 | Presentation and team roles | [Defense deck](reports/project5_defense.pptx), [speaking guide](reports/defense_guide.md), [contributions](reports/README.md#team-contributions) | Three central findings, numerical evidence, limitations and named roles |
 

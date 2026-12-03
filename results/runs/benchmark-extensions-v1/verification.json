@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-12-03T17:58:52.261588+00:00",
+  "study": "benchmark-extensions-v1 with math-format-control-v1",
+  "completed_models": [
+    "qwen35-08b",
+    "gemma4-e2b",
+    "phi4-mini",
+    "smollm3-3b",
+    "llama32-3b"
+  ],
+  "actual_text_generations": 3840,
+  "stored_predictions_including_neutral_aliases": 3960,
+  "static_prompts_rerendered": 2480,
+  "source_files_verified": 21,
+  "fresh_source_preparation": "passed in an initially empty temporary directory",
+  "upstream_ifeval_tests_passed": 48,
+  "project_test_count": 139,
+  "notebooks": [
+    {
+      "notebook": "abstention_assignment.ipynb",
+      "executed_code_cells": 33,
+      "saved_errors": 0,
+      "fresh_kernel": "nlp-project"
+    },
+    {
+      "notebook": "policy_diagnostics.ipynb",
+      "executed_code_cells": 4,
+      "saved_errors": 0,
+      "fresh_kernel": "nlp-project"
+    }
+  ],
+  "model_execution_in_notebooks": false,
+  "downloads_in_notebooks": false,
+  "legacy_sources_rechecked": [
+    "dev-v2.0.json",
+    "disambiguation_qa.json"
+  ],
+  "legacy_training_data_audit": "not repeated; full training cache absent",
+  "limits": [
+    "Exploratory samples; unequal model sizes and training.",
+    "IFEval is a 64-prompt type-coverage slice, not all 541 prompts.",
+    "Math control is post-pilot, changes three factors and does not retest missing-context recognition.",
+    "Independent human clarification review remains pending."
+  ],
+  "judge_prompts_rerendered": 4948,
+  "sampled_answer_judge_prompts_rerendered": 4868,
+  "fixture_prompts_in_both_static_and_judge_counts": 80
+}

@@ -40,7 +40,7 @@ At the primary AmbigQA budget of 12 queries, all three selection strategies scor
 
 The BBH format analysis recovered ten correct bare `B` outputs, increasing 1.5B correct answers from 19 to 29 out of 89 answerable items under a narrow relaxation. This diagnoses output-format failure. It is post-hoc and supplements the strict score; it is not a new held-out model improvement. [Metric report](evaluation_metrics_results.md)
 
-The 112 automated tests and fresh notebook execution check implementation and reproducibility. They do not prove the scientific hypotheses. State the one-model-family, one-LoRA-seed and small-sample limitations before the final conclusion.
+The 139 automated tests and fresh notebook execution check implementation and reproducibility. They do not prove the scientific hypotheses. Keep the one-family and one-seed limits tied to the LoRA experiment. The newer checkpoint comparisons span unequal sizes and training and remain exploratory.
 
 **Closing:** The project demonstrates that abstention, answerability assessment and clarification need separate evaluation. The most useful outcome is understanding which errors decrease, which useful answers are lost, and where the evidence remains inconclusive.
 
@@ -51,3 +51,12 @@ The 112 automated tests and fresh notebook execution check implementation and re
 - **Vlad:** confidence and adaptive abstention, calibration, operating thresholds, transfer analysis, curves and feature comparison.
 
 These names replace the existing Participant 0/1/2 roles in the supplied order. The repository records the checkpoint-size, option-order and clarification studies as joint extensions. Keep this summary consistent with [the team record](README.md#team-contributions); do not infer sole authorship from the person presenting a result.
+
+
+## If asked about the broader model and dataset checks
+
+We ran all five newer checkpoints on 64 matched GSM8K problem pairs, the existing 48 AmbigQA queries and a 64-prompt IFEval diagnostic covering 25 instruction types. These are exploratory extensions, with different output budgets and separate correctness rules. [Results and complete evidence](benchmark_extensions_results.md)
+
+The strongest methodological lesson is the math response procedure. On the same 16 complete problems, numeric-only scoring credited 0–1 answers per model; a longer calculation-allowed control credited 10–15. Prompt, cap and extraction changed together, so we cannot isolate their effects. The control was planned after seeing failures and is not a new holdout. Neither table is a full official GSM8K or AbstentionBench score.
+
+At 12 AmbigQA clarifications, all five semantic-minus-token EM and F1 intervals include zero. That does not prove equivalence or that clarification never helps. IFEval strict prompt scores range from 56.25% to 79.69%; those are mechanical constraint checks, with truncation reported separately. We keep these findings alongside the three central findings above, without treating them as evidence that the LoRA effect transfers across model families.
