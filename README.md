@@ -1,5 +1,7 @@
 # Detecting Ambiguity and Unanswerable Questions with LLMs
 
+**Authors:** Amira, Victoria and Vlad. [Submission guide](SUBMISSION.md) · [Contributions](reports/README.md#team-contributions) · [Defense guide](reports/defense_guide.md)
+
 A programming assignment and evaluation of when small language models should answer, abstain, or ask a clarifying question. The main comparison tests prompting, confidence-based and adaptive abstention, and LoRA on SQuAD 2.0 and BBH Disambiguation, one AbstentionBench scenario. Follow-up studies evaluate clarification in controlled dialogues, on CLAMBER, and on AmbigQA.
 
 We compare answers against benchmark references using exact match or token F1. We report answer coverage alongside error among returned answers and the rate of definitive answers on items that require abstention. For clarification, we assess whether questions resolve the ambiguity and compare final answers at equal turn budgets.
@@ -21,7 +23,7 @@ See [ROADMAP.md](ROADMAP.md) for completed outcomes, remaining research, and acc
 
 - The [assignment notebook](notebooks/abstention_assignment.ipynb) contains exercises, theory, synthetic checks, and figures from the saved experiments. Model execution is opt-in.
 - The [literature review PDF](reports/literature_review.pdf) contains six pages with a title page, table of contents, and nine references.
-- `reports/literature_review/main.tex`: the complete LaTeX source. Author names have not been supplied and are left unspecified.
+- `reports/literature_review/main.tex`: the complete LaTeX source. The title page names Amira, Victoria and Vlad.
 - [Experiment reports and team contributions](reports/README.md) · [Defense slides](reports/project5_defense.pptx) · [Fixed comparison outputs](results/runs/prompting-lora-v1/summary.json).
 - `PROOF_CHECK.md` and `planning/verification.json`: checks actually performed and their limits.
 - `results/engineering_pilot.json`: raw outputs and checks from local inference and a two-update LoRA smoke test.
