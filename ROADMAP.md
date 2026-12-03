@@ -1,7 +1,7 @@
 # Project roadmap
 
 - **Project:** Detecting Ambiguity and Unanswerable Questions with LLMs
-- **Updated:** December 2, 2026
+- **Updated:** December 3, 2026
 - **Status:** the core experiments, controlled dialogues, and public-question follow-up are complete locally. The submission checklist remains open.
 
 The completed milestones below link to the experimental evidence. See [Submission checklist](#5-prepare-the-final-defense-and-release) and [Optional research extensions](#optional-research-extensions) for the remaining items.
@@ -123,3 +123,12 @@ GitHub collaborator `avv524` has write access. The format change was merged in P
 ## Direct answerability assessment
 
 - [x] Compare answerability judgments with token confidence on 128 new matched SQuAD passages and 19 questions from previously unused BBH templates. Report paired AUROC differences and errors at equal coverage for both Qwen checkpoints. [Results and replay](reports/answerability_probe_results.md)
+
+## December 3: supplementary evaluation metrics
+
+- [x] Source-replay strict BBH scoring and add a narrow, explicitly post-hoc bare-option sensitivity check for both checkpoints.
+- [x] Add action confusion tables, balanced action accuracy, action macro F1 and always-answer/always-abstain action baselines alongside answer correctness and coverage.
+- [x] Add token F1 at the existing AmbigQA inquiry budgets, with unchanged selections and paired stratified intervals.
+- [x] Integrate the [analysis report](reports/evaluation_metrics_results.md), saved diagnostics and notebook figures.
+- [x] Prepare two blank, condition-blinded CLAMBER question-quality review sheets and a checked agreement calculator.
+- [ ] Obtain two independent human ratings and report agreement before adjudication. Preparing the sheets does not complete this evaluation. [Review protocol](planning/independent_clarification_review.md)

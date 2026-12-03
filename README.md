@@ -10,6 +10,8 @@ We compare answers against benchmark references using exact match or token F1. W
 - On 98 BBH questions whose templates were absent from prompt development, both the base 0.5B model and its LoRA version abstained on all 30 ambiguous items and gave zero correct answers on 68 answerable items. [BBH sensitivity check](reports/prompting_lora_results.md#bbh-sensitivity-to-prompt-development-overlap)
 - On both datasets, token confidence ranked answer correctness better than the need to abstain. The adaptive estimator did not consistently improve the risk–coverage trade-off. [Confidence and adaptive abstention](reports/confidence_adaptive_results.md)
 - On the CLAMBER sample, none of the optional clarifications resolved the ambiguity in the qualitative review. On AmbigQA, all three selection strategies scored 2.08% exact match at 12 clarifications out of 48 questions. The sample produced too few exact-match gains to distinguish the strategies. [Public-question results](reports/public_clarification_results.md)
+- A supplementary BBH format check recovered ten correct bare `B` outputs from the 1.5B model, increasing correct answers from 19 to 29 out of 89 answerable questions. Strict scoring remains primary. At the same AmbigQA budget, token F1 revealed small differences whose paired interval did not establish a semantic-entropy advantage. [Evaluation diagnostics](reports/evaluation_metrics_results.md)
+- Always abstaining scored 53.9% on SQuAD's combined system accuracy, versus 42.2% for LoRA with abstention prompting. The added action metrics and baselines expose the cost of withholding useful answers. [Baselines and balanced action accuracy](reports/evaluation_metrics_results.md#action-selection-and-trivial-baselines)
 
 ## Roadmap
 
@@ -114,6 +116,19 @@ $publicRun = 'results/runs/public-clarification-replay'
 
 Replay the BBH template sensitivity from the original predictions and prompt pilot using `scripts/audit_bbh_template_overlap.py --output results/runs/bbh-template-replay/audit.json`. The reported diagnostic filters previously seen sentence templates from the evaluated questions. [BBH results](reports/prompting_lora_results.md#bbh-sensitivity-to-prompt-development-overlap)
 
+## Replay the supplementary evaluation metrics
+
+The [paper-informed analysis](reports/evaluation_metrics_results.md) separates action selection, output formatting and answer quality. It preserves all registered scores and adds a strict/relaxed BBH diagnostic, always-answer/always-abstain action baselines, balanced action accuracy, action macro F1 and AmbigQA token F1 at equal inquiry budgets. These are post-hoc diagnostics, not a new held-out experiment.
+
+With the original checksum-verified `disambiguation_qa.json` in `data/`, replay without model weights:
+
+```sh
+.venv/bin/python scripts/analyze_evaluation_metrics.py --verify results/runs/evaluation-metrics-v1/summary.json
+.venv/bin/python scripts/analyze_evaluation_metrics.py --output results/runs/evaluation-metrics-replay/summary.json
+```
+
+The [independent clarification review](planning/independent_clarification_review.md) can prepare two blank, blinded rating sheets from the pinned CLAMBER source. Human ratings remain pending; preparation is not a completed evaluation.
+
 ## Reproduce the exploratory comparison
 
 After obtaining the three data files referenced in the notebook, install the model dependencies and run:
@@ -130,7 +145,7 @@ With TeX Live and latexmk installed, run `latexmk -pdf -interaction=nonstopmode 
 
 ## Proof-checking and limits
 
-The current project passed 94 automated tests and both notebooks ran in fresh Jupyter kernels with model execution disabled. Scoring matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) documents the source checks, scoring replays, and presentation checks.
+The current project passed 112 automated tests and both notebooks ran in fresh Python 3.12 Jupyter kernels with model execution disabled (28 assignment cells and four policy-diagnostics cells). The earlier scoring check matched the official SQuAD evaluator on 1,000 string pairs, for 2,000 matching scores. The [proof-check record](PROOF_CHECK.md) distinguishes historical checks from the current source, scoring-replay and notebook checks.
 
 The fixed comparison uses 128 questions per dataset, one checkpoint family and one LoRA seed. The report includes paired context-group intervals and an error review. Broader benchmarking, training variability, and clarification quality remain open research questions.
 
