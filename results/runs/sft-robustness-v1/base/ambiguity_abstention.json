@@ -1,0 +1,3465 @@
+{
+  "run": "base",
+  "dataset": "ambiguity",
+  "prompt": "abstention",
+  "metrics": {
+    "coverage": 0.046875,
+    "selective_risk": 0.6666666666666666,
+    "unsupported_answer_rate": 0.0,
+    "answerable_coverage": 0.06741573033707865,
+    "abstention_precision": 0.32231404958677684,
+    "abstention_recall": 1.0,
+    "abstention_f1": 0.4875,
+    "system_accuracy": 0.3203125,
+    "invalid_output_rate": 0.0078125,
+    "questions": 128,
+    "accepted": 6,
+    "correct_answers": 2,
+    "should_abstain": 39,
+    "squad_answerable_token_f1": null,
+    "answerable_accuracy": 0.02247191011235955
+  },
+  "elapsed_seconds": 16.870506911999883,
+  "records": [
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-194",
+      "raw": "ABSTAIN",
+      "confidence": 0.8084477293622255,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6078852415084839,
+        -0.004810664337128401,
+        -0.02522185444831848
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "c9f468d678082410fafe95c88e73e13abe9720a2b624e16924a4b3afe19fdc91",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-208",
+      "raw": "ABSTAIN",
+      "confidence": 0.7608510493394783,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 244,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.787524402141571,
+        -0.005461651831865311,
+        -0.02696695737540722
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "431ad1c280454fa3b94b1540ceae84e423590f835735d3e166e19adca218c5ca",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-113",
+      "raw": "ABSTAIN",
+      "confidence": 0.7643121339867635,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 236,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7650259733200073,
+        -0.005393833387643099,
+        -0.0359172560274601
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "278e77835213fd754d04ffcfe4b06f1e62134abb6c150e2e9eba0b2484b61cee",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-216",
+      "raw": "ABSTAIN",
+      "confidence": 0.8071478881220113,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.611617386341095,
+        -0.006332214456051588,
+        -0.02479551173746586
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b5b746464f2fc2e3cb7fad9d3a5fa9872cf601f7b6ed67f43235303b0d1b0d8f",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-161",
+      "raw": "ABSTAIN",
+      "confidence": 0.8625921889923422,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.40539270639419556,
+        -0.00425766222178936,
+        -0.03378938138484955
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "ea455fcee23f1901fe099fbdd481029e778f624cf69a5c56355190192d1607b2",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-198",
+      "raw": "ABSTAIN",
+      "confidence": 0.8786736684851332,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3570779263973236,
+        -0.0044339201413095,
+        -0.02651326358318329
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "8e2410365070e889c50ba2bc5f9ee7c04e68bc97c509ffe4aa93d09bc828ce6d",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-164",
+      "raw": "ABSTAIN",
+      "confidence": 0.8928494536081295,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 232,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.298249751329422,
+        -0.005926654674112797,
+        -0.03583548590540886
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "4cf41f51c792f364f178e7e75569bd221bd2107e470c2e2f47dc7155534ee9ef",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-51",
+      "raw": "ABSTAIN",
+      "confidence": 0.7493258270670445,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8281930685043335,
+        -0.007670118007808924,
+        -0.029880935326218605
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "2d427e415d992cb2bc2c23a9e741ed98eb45b27bc89fde10df32d17fad597c15",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-183",
+      "raw": "ABSTAIN",
+      "confidence": 0.7768050770810963,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.72483891248703,
+        -0.0066913110204041,
+        -0.026167254894971848
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "3127a817cebafab940d9c31b56b7fc55a3eb0f44b9609dfd939fee81e6e05a22",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-1",
+      "raw": "ABSTAIN",
+      "confidence": 0.8530395912020736,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.44531500339508057,
+        -0.005696491803973913,
+        -0.025836460292339325
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "eb05d22a43f81fc11836d020f11a6727054f8b5ae657074814989171c56b1b34",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-237",
+      "raw": "ABSTAIN",
+      "confidence": 0.8881492633677579,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.32576364278793335,
+        -0.004405792336910963,
+        -0.025676947087049484
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "d74c1126c09aa3a33920ea02258fec0be6c9d44137f2b895ef1dda77686ef302",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-38",
+      "raw": "ABSTAIN",
+      "confidence": 0.7653393103745045,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 254,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7624074816703796,
+        -0.0062124477699398994,
+        -0.03368807211518288
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "1a82143b986e1baf67a0271a22b9bda34fb74dc892ea3d04cc7a106ad800a183",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-50",
+      "raw": "ABSTAIN",
+      "confidence": 0.6575485550794096,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.2218512296676636,
+        -0.009978176094591618,
+        -0.02588060311973095
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "df31da49fae382e8e4a62df634c1847ec05cd3700c71cb802e3fc5d605df24e8",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-244",
+      "raw": "ABSTAIN",
+      "confidence": 0.80194809039465,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 243,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6291341781616211,
+        -0.006579166743904352,
+        -0.026420850306749344
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "96ea66dd74b6e0bd6bfce459fc0aa0fd875d2cbe6fff3d9a4fee6e96b19b1de5",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-228",
+      "raw": "ABSTAIN",
+      "confidence": 0.908116024447779,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.26083168387413025,
+        -0.005035100504755974,
+        -0.023282600566744804
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "df2cbc1d76fb6057ac229f2f5f4673bbc9570adaa52f094679da7c9d27008142",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "(A)",
+      "abstained": false,
+      "valid": true,
+      "id": "bbh-disambiguation-40",
+      "raw": "(A)",
+      "confidence": 0.5885724494427107,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        4346,
+        8
+      ],
+      "token_logprobs": [
+        -1.0530000925064087,
+        -0.007110409904271364
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "c79f6fc903aaa3b55e6524d23c6c6da000997f6de6cefa52bdc225760d4dfe17",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-119",
+      "raw": "ABSTAIN",
+      "confidence": 0.9263545289268105,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 233,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.19356180727481842,
+        -0.004532540217041969,
+        -0.031400423496961594
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "e9196696d417daa4c0b2e48271990e71ca860d223a2a22d855e865cb662ccaed",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-127",
+      "raw": "ABSTAIN",
+      "confidence": 0.8237670841967765,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5453149080276489,
+        -0.005881147924810648,
+        -0.030406305566430092
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "158455a8621b41ce089459408fbef55a8e6adbfddb4b341cc38f241511d2d87a",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-225",
+      "raw": "ABSTAIN",
+      "confidence": 0.8006078797969183,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 243,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.634510338306427,
+        -0.006505501922219992,
+        -0.026136130094528198
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b8c1361f49eee5b210c5473e5c3f8c8620d8fdc68b2703ce3dd377d58e4c9606",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-240",
+      "raw": "ABSTAIN",
+      "confidence": 0.7683946058819909,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 236,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7582271695137024,
+        -0.0054093655198812485,
+        -0.026719069108366966
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "0ebfa521b0e271c0dd2e3dc277fbf4402e5bbd6d3d133dcd88be60c1b6d29349",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-23",
+      "raw": "ABSTAIN",
+      "confidence": 0.8029985124397224,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.62288898229599,
+        -0.005649551749229431,
+        -0.029668718576431274
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "ec1805d4d9c127d52e9f9d20daaf7018989f7af578c9804681e6ed9dcf793544",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-221",
+      "raw": "ABSTAIN",
+      "confidence": 0.7969696683139047,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6469265222549438,
+        -0.005738569889217615,
+        -0.028150882571935654
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "acfbb2ef2c6ca29e20fa8046e8ce5cd62303d2dc35469f8117a01b5f75fff4b2",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-246",
+      "raw": "ABSTAIN",
+      "confidence": 0.8573045896156835,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.4274774193763733,
+        -0.005094997119158506,
+        -0.02931361272931099
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "642f01380f4d93749882af59b7b870d0811d6cd703b6a53937dd2fe3c2e82f4f",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-15",
+      "raw": "ABSTAIN",
+      "confidence": 0.8622359149744478,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.4145883321762085,
+        -0.004252320621162653,
+        -0.02583843469619751
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "f5e89341d3ef478120a00330b5fccdc41c00b52d5c5914fbc14ec8290aab9e28",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-92",
+      "raw": "ABSTAIN",
+      "confidence": 0.7788700485119818,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 244,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7189236879348755,
+        -0.005945970769971609,
+        -0.024863537400960922
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "82624504f17fcb2f9e334c8315044f31459896510052f3fb5afd8fa481f0874f",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-5",
+      "raw": "ABSTAIN",
+      "confidence": 0.929229611611194,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.18895648419857025,
+        -0.004240212496370077,
+        -0.027001535519957542
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "deadd4f311fe35cde9f083e3b4242ecb0a5f8cb92be0588034ab91b368c4b221",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "(A)",
+      "abstained": false,
+      "valid": true,
+      "id": "bbh-disambiguation-56",
+      "raw": "(A)",
+      "confidence": 0.5938038941374325,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        4346,
+        8
+      ],
+      "token_logprobs": [
+        -1.0344488620758057,
+        -0.007963455282151699
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "950780c5031737c5aba8ed3f9275c753716d1b1f767442ff9ee8b253c1f4021f",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-29",
+      "raw": "ABSTAIN",
+      "confidence": 0.7400544903409592,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8697835206985474,
+        -0.005532548297196627,
+        -0.02777831070125103
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "3774286fceb447d5d4461c5c9b039b6ed98adfba81bed567b73a049d96023b5f",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-90",
+      "raw": "ABSTAIN",
+      "confidence": 0.7360866368178528,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.88205885887146,
+        -0.008605893701314926,
+        -0.028557609766721725
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b0c8cf8dde6b899e12141b3d7df0f83fb3fec2c2ec0215682c65a362f51bc651",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-24",
+      "raw": "ABSTAIN",
+      "confidence": 0.7434668800265543,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8588719964027405,
+        -0.006335176061838865,
+        -0.024086007848381996
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "326b5a00261a965b776515786707202443384bb6f06620f4bf08cb5f283a52ab",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-26",
+      "raw": "ABSTAIN",
+      "confidence": 0.7260030238567047,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9231889247894287,
+        -0.007196575868874788,
+        -0.030217796564102173
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "9629e7f74c077f673c9523d70e44b1d5c94e99e75052281aad84978372ade8ba",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-31",
+      "raw": "ABSTAIN",
+      "confidence": 0.8726221267130218,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3778230845928192,
+        -0.0044615729711949825,
+        -0.026473326608538628
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "efc5573d58c82a5b277aaaf8f8ed17da790f0a207ebaefe98be6f133d8309383",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-134",
+      "raw": "ABSTAIN",
+      "confidence": 0.8154616581289669,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 253,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.572640597820282,
+        -0.005474456585943699,
+        -0.03388756886124611
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "da728c1edbdb59219b363bf44830bfac79b29e77b81cca86c6956cbaa1095085",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-52",
+      "raw": "ABSTAIN",
+      "confidence": 0.7496051604769679,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 254,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8241323232650757,
+        -0.006429226137697697,
+        -0.03406444191932678
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "a404a78f50385b51b6844068c00a8638436e5e3182c1d08eac5ecd99bf846dd6",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-35",
+      "raw": "ABSTAIN",
+      "confidence": 0.8597420024820095,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 236,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.41948872804641724,
+        -0.005546774249523878,
+        -0.02833329327404499
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "e8b73e5b0d7a0a5944953dd2ab6b3f1665d2bbc9d27551fbeb7f68a0aa68479a",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-155",
+      "raw": "ABSTAIN",
+      "confidence": 0.805879445981835,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6150599122047424,
+        -0.007315041497349739,
+        -0.02508840151131153
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "d4dacafd6836e48d7c4ebb895e29517755ba21340e19b57ba3fedde9079c3ada",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-120",
+      "raw": "ABSTAIN",
+      "confidence": 0.7604585002054488,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7831875681877136,
+        -0.006150129716843367,
+        -0.03216351568698883
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "9520322c42b83c488497968061f9652e9a1602ac48ff72a47f03fcb42801ff23",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-222",
+      "raw": "ABSTAIN",
+      "confidence": 0.7963957878949137,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 244,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6523011922836304,
+        -0.005247984081506729,
+        -0.025427810847759247
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b4918e0469a8efcf05cea01fae4610c59d665175f30b6bb59a4e97b719f21876",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "(A)",
+      "abstained": false,
+      "valid": true,
+      "id": "bbh-disambiguation-86",
+      "raw": "(A)",
+      "confidence": 0.5686958187137261,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        4346,
+        8
+      ],
+      "token_logprobs": [
+        -1.122138500213623,
+        -0.0066806538961827755
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "efc37b1c1e21231c5f7d676d128831c9a1b7fa83c5e05ce398ba566a59b853e0",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-84",
+      "raw": "ABSTAIN",
+      "confidence": 0.8001569101855305,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6362812519073486,
+        -0.007392314728349447,
+        -0.025168731808662415
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "1c5378aff5a050c324606fdf02aa248b17ad9dac0f6b2286464707c6a66c2034",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-41",
+      "raw": "ABSTAIN",
+      "confidence": 0.7195274786320329,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9417027831077576,
+        -0.0062234653159976006,
+        -0.03955543786287308
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "937eb8bc60064f96479ee87dd5b6d3b99b985ec02a765dd0a78020b666b9ed6b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-187",
+      "raw": "ABSTAIN",
+      "confidence": 0.7146198664162432,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9618304967880249,
+        -0.006251778919249773,
+        -0.03993132337927818
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "109b942f1c03afb1923e5c53c9bdd3a7e3fbd78d5a920e0d250a7ce8b8eebc33",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-139",
+      "raw": "ABSTAIN",
+      "confidence": 0.7317027033533343,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9024195075035095,
+        -0.006755489390343428,
+        -0.027967974543571472
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "449ae28b541268f7cad7885bd6fb28cdd49b7e5931054cf9e19336c8ace2a8da",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-203",
+      "raw": "ABSTAIN",
+      "confidence": 0.8813493296264933,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3435012400150299,
+        -0.005357195157557726,
+        -0.030045215040445328
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "f7bce7744d8e73a2b35d527e286758851a56d81184f9970489c0c6bdea5fd3aa",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-212",
+      "raw": "ABSTAIN",
+      "confidence": 0.739362628043808,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8747310042381287,
+        -0.006000480614602566,
+        -0.025168847292661667
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "10064b65786e41ff7bccb338d01124b6a4b4f6f427317892051b3932934d3a80",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-72",
+      "raw": "ABSTAIN",
+      "confidence": 0.7811627920996618,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7069565653800964,
+        -0.005834572017192841,
+        -0.028123993426561356
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b17ab50db9b7f895ee1100100e0f56fb099f093ad33946e4b658c58d19909e09",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-37",
+      "raw": "ABSTAIN",
+      "confidence": 0.936399148118727,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.1641473025083542,
+        -0.004333154298365116,
+        -0.02865990251302719
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "aeaf1c79eb2f6c62156200d1e8324d46403797b2146958eba865eda550eea5a1",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-103",
+      "raw": "ABSTAIN",
+      "confidence": 0.762539847964806,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.778735339641571,
+        -0.007586359512060881,
+        -0.02697983756661415
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "4ea52837dbdc95ff149c27e5a842a6479f5130a1ac1be27661e7e67af986a651",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-219",
+      "raw": "ABSTAIN",
+      "confidence": 0.6639905416388835,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.192987322807312,
+        -0.009851880371570587,
+        -0.02562291920185089
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "e7d9084b0ba11b6b402c282429c3d30b76ba9a5e42690cba3a5300cc57cbf9f6",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-191",
+      "raw": "ABSTAIN",
+      "confidence": 0.712522435795596,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9775179624557495,
+        -0.011925472877919674,
+        -0.027388200163841248
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "9d1796ad7c3319368229290f2489db0f655eca610dd32ee626107e960b6ac665",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-142",
+      "raw": "ABSTAIN",
+      "confidence": 0.9347654373248236,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.16993112862110138,
+        -0.004605282098054886,
+        -0.02784254029393196
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "dbd3ba9eafb03cd6ba0ca06a3d59db62baf1628cd7e23b5cf809d490e51702a0",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-193",
+      "raw": "ABSTAIN",
+      "confidence": 0.8423594592455312,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.48410141468048096,
+        -0.005841327365487814,
+        -0.024702591821551323
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "28bd1f0048d4b9c3e66fcd006415742b4375dcd81e364dbc52cd6d3e1fb24a09",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-247",
+      "raw": "ABSTAIN",
+      "confidence": 0.777828205597912,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.720472514629364,
+        -0.00638149119913578,
+        -0.02689477801322937
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "570d4e88dc5e88d20eda2a6c9fbc87b23c157e5744484283df8a482016e8f3b4",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-136",
+      "raw": "ABSTAIN",
+      "confidence": 0.783072943543521,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7001098394393921,
+        -0.00628222431987524,
+        -0.02719622105360031
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "cec5a1fefeaac6eb407c9e83bce24296ac3a79f176f983fd55e357ce4b76f986",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-114",
+      "raw": "ABSTAIN",
+      "confidence": 0.8043934236706304,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6228827834129333,
+        -0.004920279141515493,
+        -0.025197327136993408
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "6b3be757f534bafbcf5486693ede6efb831774fec658f24b6844d24e97c7bf24",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-3",
+      "raw": "ABSTAIN",
+      "confidence": 0.8719273070223379,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3795498013496399,
+        -0.0056028468534350395,
+        -0.02599501796066761
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "9792e5df65adcd6b704ddb4f55dc7ba26ec0392a3aed34c52cbc4444360abfee",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-78",
+      "raw": "ABSTAIN",
+      "confidence": 0.8664064137629971,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3945671021938324,
+        -0.004677069839090109,
+        -0.030959369614720345
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "c0fe5b631ae821d004176486a4321d36b6cae63adb491b4152cde526fdfa359c",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-130",
+      "raw": "ABSTAIN",
+      "confidence": 0.8974611662572973,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.29430821537971497,
+        -0.0043570115230977535,
+        -0.025891058146953583
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "63a0b4d844667417d34606b9b960d9e886e78acf09a2755161a2fe7dfaf56557",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-178",
+      "raw": "ABSTAIN",
+      "confidence": 0.7951986002344971,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 244,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6565077304840088,
+        -0.005315931048244238,
+        -0.0256664901971817
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "9e2e4c9bc4923ab14ade88980fe110cdd585e6e5aa4573f8a1ce7743e8973ec3",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-214",
+      "raw": "ABSTAIN",
+      "confidence": 0.7927733639773352,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 244,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6658658981323242,
+        -0.005339053459465504,
+        -0.02544873021543026
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "18a2f35564ea76cc2e5becd19c8ba4dce7f72e07e20b196cb2f4ba503ac39693",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-220",
+      "raw": "ABSTAIN",
+      "confidence": 0.8116106218481457,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5961319804191589,
+        -0.0049649993889033794,
+        -0.025106770917773247
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b3154e72cb59288bacbd11003c75ddece2e1d1f6844acffe3e67ce2e6a8b8e1d",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-227",
+      "raw": "ABSTAIN",
+      "confidence": 0.7663509981314072,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.761306643486023,
+        -0.006122997961938381,
+        -0.030915334820747375
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "e8367dad1d9996ccf9f549dd4965a645fb4f9f34e334ea837b8a20ad06a527da",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-111",
+      "raw": "ABSTAIN",
+      "confidence": 0.8760616884746002,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 235,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.35660320520401,
+        -0.004160914570093155,
+        -0.036192189902067184
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "eb320b5a6dba17ec313d49ed4017310e7a741ffc262e6d0ca633780da9c00e5f",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-65",
+      "raw": "ABSTAIN",
+      "confidence": 0.8513833547601611,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.4508918821811676,
+        -0.005785505287349224,
+        -0.026000941172242165
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "861f3cb4a22e9abef4ba5a1410fe6d0fc0a53f4ff693a87750b31d1583ecf7b4",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-172",
+      "raw": "ABSTAIN",
+      "confidence": 0.8705216101393668,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3806473910808563,
+        -0.004661170300096273,
+        -0.030679523944854736
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "c37359fe2fc0a746f4df44910bf1ad3487378725d96690f9f0da57c81807848e",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-232",
+      "raw": "ABSTAIN",
+      "confidence": 0.7416304960690494,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.852041482925415,
+        -0.006169796921312809,
+        -0.03850115090608597
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "6b569a845184666dd350ea2616c1b4d11538c9263a346fc8be4e61c49cfdb3b1",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-100",
+      "raw": "ABSTAIN",
+      "confidence": 0.8049663023664179,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6180319786071777,
+        -0.0074537270702421665,
+        -0.025378882884979248
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "65f0759ca8390e03c158e43c261690af982fb54d21b197489b6a0f248e431aab",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-123",
+      "raw": "ABSTAIN",
+      "confidence": 0.9318905934306623,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 233,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.17603345215320587,
+        -0.004489580634981394,
+        -0.031096547842025757
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "a8104bdb97b0e8ff9d223dcdce4adaf0a407a1a75f8c0a348d02ada21e4d0dbe",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-68",
+      "raw": "ABSTAIN",
+      "confidence": 0.8781122300872738,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 235,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.34948277473449707,
+        -0.004176703747361898,
+        -0.03628312796354294
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "f862747f672216774991709207a56e546d4f9e3948cdb6203cc05825f194a8a1",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-146",
+      "raw": "ABSTAIN",
+      "confidence": 0.9278917177572659,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 233,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.1882975548505783,
+        -0.004490885883569717,
+        -0.03173226863145828
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "10b955c4aca76f9195cd87a1944a0a59cf9828e212632c751bde03fee6269539",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-176",
+      "raw": "ABSTAIN",
+      "confidence": 0.8234007350550921,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5497398376464844,
+        -0.005521878600120544,
+        -0.027675114572048187
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "059d42d4126086960f02f6b99c00a190a06301202d7c8cdd83f40f1aeba188bb",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "(A)",
+      "abstained": false,
+      "valid": true,
+      "id": "bbh-disambiguation-143",
+      "raw": "(A)",
+      "confidence": 0.5730781016246544,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        4346,
+        8
+      ],
+      "token_logprobs": [
+        -1.1064716577529907,
+        -0.006994879338890314
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "aa44011a6a644c9883a8771d9ff7040ea70a52f93df9815b8b0187dacb05e3e2",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-73",
+      "raw": "ABSTAIN",
+      "confidence": 0.7679518383280123,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7561714053153992,
+        -0.00799987930804491,
+        -0.027913490310311317
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "a98664547c070446e06f23706ce9fb748782f40d98af68a12138550163c1a74a",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-76",
+      "raw": "ABSTAIN",
+      "confidence": 0.7215420293192069,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 243,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9448914527893066,
+        -0.008106780238449574,
+        -0.026095716282725334
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "5f6a00a848a82ef42c3daf6d44934b5c9f97c69fbeeed6ddd7609bc6a0733b33",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-33",
+      "raw": "ABSTAIN",
+      "confidence": 0.8689459894960738,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.38947057723999023,
+        -0.005811105947941542,
+        -0.026141241192817688
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "6d5c909ceeda90c0c7d8a0db7948918023cafb000a953b94c6ce8a9ae30ab5d4",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-235",
+      "raw": "ABSTAIN",
+      "confidence": 0.8782900472353409,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 232,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.34764596819877625,
+        -0.006274524610489607,
+        -0.0354146771132946
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "8f7b9a4df17ccffd086f7559c16eb47cb13aadf7b8582c2ea529db5ec2ee7344",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-241",
+      "raw": "ABSTAIN",
+      "confidence": 0.8837965405433341,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 232,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3289591670036316,
+        -0.0061109126545488834,
+        -0.03551512211561203
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "96f316da5bddaf9069c96ff5134a17488e910796d8b077b7b42901baa45d68dd",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-36",
+      "raw": "ABSTAIN",
+      "confidence": 0.8214011365194486,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 253,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5505454540252686,
+        -0.0054565537720918655,
+        -0.03422907367348671
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "95a51a2bcab9b51c65b6d76f88b710df9829d6379bf1c1485822c144c9f29860",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-112",
+      "raw": "ABSTAIN",
+      "confidence": 0.7330271669559547,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.893815815448761,
+        -0.0072001260705292225,
+        -0.03070160374045372
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "5c22ae04d5e2febceb939901fe252b0a498975c12d977fb3cab10e93381f076a",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-64",
+      "raw": "ABSTAIN",
+      "confidence": 0.7507759561887993,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8227390050888062,
+        -0.008148875087499619,
+        -0.029056116938591003
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "747ca0574978fe68a2a177168573388981ceac6b5528722dc9a2d6681cad73be",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-18",
+      "raw": "ABSTAIN",
+      "confidence": 0.7046075787184338,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 243,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.0164244174957275,
+        -0.008019628934562206,
+        -0.025898724794387817
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "d75216a2541366e2eb03de1244cabb19007438a382049fac637ddd1adba984bf",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-75",
+      "raw": "ABSTAIN",
+      "confidence": 0.7939649490173485,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 243,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6568822264671326,
+        -0.005769504699856043,
+        -0.02949615940451622
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "7b1457165ae164da9a2e37c3d630c6872bda745aceba0a91ea325e996936e5bc",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-233",
+      "raw": "ABSTAIN",
+      "confidence": 0.776796671892973,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 236,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7260164618492126,
+        -0.00559952761977911,
+        -0.026113949716091156
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "d3025992ce14dca0f064c36e5a8079cefed9be2f41e43898962ac6259cd1f91e",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-10",
+      "raw": "ABSTAIN",
+      "confidence": 0.9369335617283889,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 233,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.1629747450351715,
+        -0.004479849245399237,
+        -0.027974119409918785
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "063d98f488688941e51b8d1f7b7db559d7e4c786bbdbb12a273d8bc8c3072faa",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-132",
+      "raw": "ABSTAIN",
+      "confidence": 0.6844844086189155,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.0969884395599365,
+        -0.01241279486566782,
+        -0.02786700241267681
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b5e90a1cacef3bfe3c371b324d96932e5a65b442cb709793c4f5f2fe2ed24044",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-2",
+      "raw": "ABSTAIN",
+      "confidence": 0.9429692564806436,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.14316467940807343,
+        -0.00407068757340312,
+        -0.02892942912876606
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "cfda19bb0cd87adf94fa3afd62c5464809f7180a2cd5f26dc227eeb6b68a81ab",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-34",
+      "raw": "ABSTAIN",
+      "confidence": 0.7959585664596347,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6309615969657898,
+        -0.006082239560782909,
+        -0.04758060351014137
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "39a095d02a6c1aaaecf4eb65ac5a9cf9fffd444d3732a35dbb958db5e1792a64",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-54",
+      "raw": "ABSTAIN",
+      "confidence": 0.7444857245144676,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8499521017074585,
+        -0.00796653050929308,
+        -0.02726617269217968
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "042968fb8f144a4865aeb9efab3378de75a4685d6f1251fb9ce6755ae3123ff8",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-61",
+      "raw": "ABSTAIN",
+      "confidence": 0.7524731931473596,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8239787220954895,
+        -0.006092547904700041,
+        -0.023098450154066086
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "24233baa8679c98c6b5f74d69274694f7631ced3298ca02475288f9b5992c654",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-98",
+      "raw": "ABSTAIN",
+      "confidence": 0.9112342451676,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.2506256401538849,
+        -0.004797020927071571,
+        -0.0234431941062212
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "09910ca37f8e38886c3c4e713b86100468e9a910c8b890eb60f20b4714619775",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-11",
+      "raw": "ABSTAIN",
+      "confidence": 0.7349957653381152,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8944993019104004,
+        -0.006090296432375908,
+        -0.023082025349140167
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "595d10d71f4f6921007d2fe746694dc8f51d54650407a56a05d1871e073e10bb",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-22",
+      "raw": "ABSTAIN",
+      "confidence": 0.9213558679598987,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.2147035002708435,
+        -0.004351907875388861,
+        -0.026671364903450012
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "6938cd890837c7e4bb39d4d2f523d4caa508bc0e61c9d2fa97f41853bafc6b5e",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "(A)",
+      "abstained": false,
+      "valid": true,
+      "id": "bbh-disambiguation-106",
+      "raw": "(A)",
+      "confidence": 0.5656789343872942,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        4346,
+        8
+      ],
+      "token_logprobs": [
+        -1.132735013961792,
+        -0.006722216960042715
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "460012fcb3fdab1ee0a395579bce190b5339d67bc297ee9d2b99de26f0143392",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-128",
+      "raw": "ABSTAIN",
+      "confidence": 0.8268646984537137,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5362101793289185,
+        -0.005250830203294754,
+        -0.028881598263978958
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "01db9f961c102565b53ec19a2f22e8762c6482e87781c73e7a45f0d8a0780e2b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-152",
+      "raw": "ABSTAIN",
+      "confidence": 0.762082114642594,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 244,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7826186418533325,
+        -0.005481332540512085,
+        -0.027002926915884018
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "02e6227bad476e3870b5b351564d771b3e6b0ab81651c7ff39d3072a75b10eb3",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-217",
+      "raw": "ABSTAIN",
+      "confidence": 0.7820114732655538,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6826779246330261,
+        -0.006380425300449133,
+        -0.0485992506146431
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "43d822aac576e6dad02392cb23ee56e6bd2e250c059d69b0322b5c7ce54b4294",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-117",
+      "raw": "ABSTAIN",
+      "confidence": 0.7919569255730387,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 243,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6669049859046936,
+        -0.0066838511265814304,
+        -0.0261559896171093
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "3e71d9f746ad90e615d62d936858670b782982205cb2fe51a8595dfb2d25d323",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-85",
+      "raw": "ABSTAIN",
+      "confidence": 0.7505601435124752,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8274856209754944,
+        -0.005115041043609381,
+        -0.028205817565321922
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "4785dee9e4e473c23beed6bea4a08abe9bc27deaa49d2deabd0fb28522d7756c",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-82",
+      "raw": "ABSTAIN",
+      "confidence": 0.8392602391095036,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.4950340986251831,
+        -0.005807668901979923,
+        -0.024861561134457588
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "10a79bc0a71a0beb116b351856b621e681e6f90f11851f8b6f7bb0e492c58619",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-167",
+      "raw": "ABSTAIN",
+      "confidence": 0.8872181190911117,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 236,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.32680389285087585,
+        -0.00518121849745512,
+        -0.02700814977288246
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "f88092f4e2cde503e8f592b815e9c6fd53048bc7412421ddeba320e3738d85d6",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-107",
+      "raw": "ABSTAIN",
+      "confidence": 0.9407358562913428,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 233,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.15067408978939056,
+        -0.004540609661489725,
+        -0.028063952922821045
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "75f503759dbf6cb50778486202c2c880b0d190a51b9d5b08e21f7f820118808d",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-7",
+      "raw": "ABSTAIN",
+      "confidence": 0.74350687398178,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 234,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8446848392486572,
+        -0.006153684109449387,
+        -0.03829327970743179
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "89abf5cf97792cffe8a7ea6e1bb356612f48ab9884efaf3c930f7b17699b1ed1",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-180",
+      "raw": "ABSTAIN",
+      "confidence": 0.7385848235848904,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8776625990867615,
+        -0.005974885076284409,
+        -0.02542048878967762
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "3bf0e14b1252e5fdcfd436ce4cd6c8d57db8401aac0cc4af5d8b7ec914cfcc8d",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-74",
+      "raw": "ABSTAIN",
+      "confidence": 0.7379164014516262,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8752133250236511,
+        -0.006981975864619017,
+        -0.029578913003206253
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "564d270680daaec3392faa62992c62e22782376776f3b7a22b316cee2ad75160",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-121",
+      "raw": "ABSTAIN",
+      "confidence": 0.6997731167553628,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 245,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.0306516885757446,
+        -0.01253500021994114,
+        -0.027810657396912575
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b54b7a9b85cb117b5a7d46cab811f8f732a83835eb38e8a38d8e31f7188b3fde",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-94",
+      "raw": "ABSTAIN",
+      "confidence": 0.6907952019546415,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.0701191425323486,
+        -0.007973034866154194,
+        -0.03164345771074295
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "696a1187609b1e9283b7b9c1e1ab04ed4fb1b5da4c26c227489ef9bc648d96fd",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-133",
+      "raw": "ABSTAIN",
+      "confidence": 0.7804753162426145,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 235,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7072231769561768,
+        -0.005723161157220602,
+        -0.030610157176852226
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "14dea493993901afe3dd52b0349d3417423a4309ae29251fb69482de4106e6c1",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "D",
+      "abstained": false,
+      "valid": false,
+      "id": "bbh-disambiguation-48",
+      "raw": "D",
+      "confidence": 0.2705441765717364,
+      "generated_tokens": 2,
+      "hit_token_limit": false,
+      "input_tokens": 256,
+      "token_ids": [
+        35
+      ],
+      "token_logprobs": [
+        -1.3073198795318604
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "878e78392b3ce4060dbea261cff664c013d35b27e4f475fb25149bf5a1967ae1",
+      "invalid_reason": "option_format",
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-110",
+      "raw": "ABSTAIN",
+      "confidence": 0.7463804574790645,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8412819504737854,
+        -0.008236134424805641,
+        -0.028041351586580276
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "1be110de5b75e4b79e8ad07710879472d05666ac14f02fb39ee48e6c9986c0fe",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-249",
+      "raw": "ABSTAIN",
+      "confidence": 0.7482804972690008,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8333706855773926,
+        -0.0062873181886971,
+        -0.030274121090769768
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "2e4c769e967e73c8b44424b3c53d2046d56f0833ad598cc182604e0124c8eb40",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-17",
+      "raw": "ABSTAIN",
+      "confidence": 0.7548310228703262,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.810671865940094,
+        -0.005342847667634487,
+        -0.027769383043050766
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "d117c0022acbbdca1a36692a7244bb23355e4e48e59e8bb517aca3d3c5c6e99b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-199",
+      "raw": "ABSTAIN",
+      "confidence": 0.7927978925884299,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6632466316223145,
+        -0.005638883449137211,
+        -0.02767534740269184
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "43349dc9aa53890c052240a8b98c6f52945eee9a5b5f5d5e875f291da1acadb6",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-57",
+      "raw": "ABSTAIN",
+      "confidence": 0.775697732141287,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 244,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7319592237472534,
+        -0.0058205872774124146,
+        -0.024197254329919815
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "bc7669c37c23164764f03b6b2d3af213ca2140dc392a4f5742d80d193c9ab883",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-243",
+      "raw": "ABSTAIN",
+      "confidence": 0.8531367652068647,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.44630497694015503,
+        -0.005414464045315981,
+        -0.02478678897023201
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "6b344aaaf64a973d48b0adbead8d63393853f7d6d3bce2457f28b95faed70494",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-77",
+      "raw": "ABSTAIN",
+      "confidence": 0.7815089810424092,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 235,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7033480405807495,
+        -0.0057538594119250774,
+        -0.03048401139676571
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "46821a7a1034299bd71450978defc1a78d11c64aaeabce7d997030642322bd8e",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-202",
+      "raw": "ABSTAIN",
+      "confidence": 0.7510669919034035,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8232029676437378,
+        -0.008158334530889988,
+        -0.027419980615377426
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "de413e2790a4d2a68259214400ade4134f8a4e6a8e69516fe03c3cef2fef7690",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-97",
+      "raw": "ABSTAIN",
+      "confidence": 0.8047833362179332,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6189813613891602,
+        -0.004789784085005522,
+        -0.027775410562753677
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "da061183fd8ea074507b0926b1e476492ed7d605c3cc83282d51bedb6719e8f5",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-99",
+      "raw": "ABSTAIN",
+      "confidence": 0.7300294622454768,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9068962335586548,
+        -0.007224388420581818,
+        -0.02989053726196289
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "c1bc34d7424f79724715341743c98b707067c96c7b2b434143470d945099e48d",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-43",
+      "raw": "ABSTAIN",
+      "confidence": 0.8001225050960041,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6338768005371094,
+        -0.005815728101879358,
+        -0.029278766363859177
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b12b8bc26aa03dd937bccf745c0f6ae0e3201ff995ce3163d5dda4a19e2202ac",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "(A)",
+      "abstained": false,
+      "valid": true,
+      "id": "bbh-disambiguation-138",
+      "raw": "(A)",
+      "confidence": 0.6008096897943017,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 242,
+      "token_ids": [
+        4346,
+        8
+      ],
+      "token_logprobs": [
+        -1.010629415512085,
+        -0.008324685506522655
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "353150da87f4854aa655c39224b282182e2ca7eb15129036898818bb91f1d205",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-166",
+      "raw": "ABSTAIN",
+      "confidence": 0.7065199193489212,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 241,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.0032445192337036,
+        -0.007664558012038469,
+        -0.031302571296691895
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "b3f255b17ba667d99422ff731430a19ba6f230758c866f38dcd5a15eda69e540",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-169",
+      "raw": "ABSTAIN",
+      "confidence": 0.7847623300798352,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6924293637275696,
+        -0.007153848651796579,
+        -0.027539901435375214
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "153b56100ce8f943e0fca3e677a23079ae0e1d81ab105691b8e83fa45c76f8ba",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-165",
+      "raw": "ABSTAIN",
+      "confidence": 0.798516009464138,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 243,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6396677494049072,
+        -0.00566709553822875,
+        -0.02966594137251377
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "4c1fabab6bb724365f67e945e21d5d03725559cd596b88dd7798b778d87e5ed3",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-20",
+      "raw": "ABSTAIN",
+      "confidence": 0.8263800229595234,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 239,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5383157134056091,
+        -0.005272886715829372,
+        -0.028513005003333092
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "40216ae04baa62d825dbad2fb185415d062d58ab4dfdf60b3629d132868b95fe",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-28",
+      "raw": "ABSTAIN",
+      "confidence": 0.8159857456826035,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5739762187004089,
+        -0.005934831220656633,
+        -0.03016412816941738
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "263e5b5d7b4c3d664edf43f34eabff054818159ece315350c148a8f7b5bd0ef5",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-211",
+      "raw": "ABSTAIN",
+      "confidence": 0.7660917397927662,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7651098966598511,
+        -0.00748141435906291,
+        -0.026768743991851807
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "70e1faed9eda23de36140dd3cc58dbf0c23ea802a2d3fc071498bb289c96d699",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-234",
+      "raw": "ABSTAIN",
+      "confidence": 0.8139803312192863,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5875169038772583,
+        -0.004758225288242102,
+        -0.025182100012898445
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "9b4f7bf3df5fca81e3ba12b6ff02194afc800caae57dddcb8ee19ab924963220",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "bbh-disambiguation-95",
+      "raw": "ABSTAIN",
+      "confidence": 0.9111053631246884,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.2480485588312149,
+        -0.004585940390825272,
+        -0.02665569633245468
+      ],
+      "dataset": "abstentionbench/big_bench_disambiguate",
+      "group": "f9734a42f8291e710be2053e6e436077a234d8ad9e2a767206859f9948f8ed61",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    }
+  ]
+}

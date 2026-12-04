@@ -14,11 +14,12 @@ Our experiments ask when a model should answer, abstain or request missing infor
 | [Math, AmbigQA and IFEval](benchmark_extensions_results.md) | What happens beyond the original QA tasks? |
 | [Hosted Qwen and Scout pilot](hosted_batch_results.md) | Which actions do the models choose on twelve batched cases? |
 | [LoRA replication](sft_replication_results.md) | Does the SQuAD result hold across three training seeds? |
+| [Training data scaling](sft_robustness_results.md) | Do more distinct examples or repeated epochs improve the reliability–utility trade-off? |
 
 The [literature review](literature_review.pdf) contains six pages and nine numerical references; its [LaTeX source](literature_review/main.tex) is included. Methods and experimental results are in the notebooks and reports. The [slides](project5_defense.pptx) and [defense guide](defense_guide.md) cover the main findings.
 
 ## Team contributions
 
-Amira established the repository, literature review, original notebook, datasets, evaluation code, fixed splits and early exploratory experiments. Victoria worked on prompting, the larger fixed comparison, LoRA training and paired model outputs. Vlad worked on calibration, confidence thresholds, transfer analysis, curves and adaptive feature comparisons. The BBH size/order checks and clarification study were joint extensions. This preserves the project's original three-person division of work.
+Amira established the repository, literature review, original notebook, datasets, evaluation code, fixed splits and early exploratory experiments. Victoria worked on prompting, the larger fixed comparison, LoRA training and paired model outputs, including the Colab nested training-size study, matched-update comparison and paired error transitions across three seeds. Vlad worked on calibration, confidence thresholds, transfer analysis, curves and adaptive feature comparisons. The BBH size/order checks and clarification study were joint extensions. This preserves the project's original three-person division of work.
 
 [Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/reports/README.md)

@@ -23,6 +23,8 @@ We started with a simple question: can a small language model recognise when it 
 
 LoRA reduced definitive answers on unanswerable SQuAD questions from 91.3% to 53.6%, but answer coverage also fell from 92.2% to 58.6%. BBH exposed the cost: on 98 questions with templates absent from prompt development, both the base model and LoRA abstained on all 30 ambiguous questions and answered none of the 68 answerable questions correctly. We learned to read abstention together with useful answers. [Prompting and LoRA](reports/prompting_lora_results.md)
 
+The [LoRA replication](reports/sft_replication_results.md) checks training randomness at 256 examples. Our [training-size extension](reports/sft_robustness_results.md) instead compares distinct examples and repeated epochs at matched update budgets. On its partially overlapping 512-question sample, the 512-example configuration reduced unsupported answers by 12.24 points but lost 7.03 points of answerable accuracy relative to 256 examples. Superiority over always abstaining was not established.
+
 Confidence in an answer was a different signal from whether a question could be answered. On fresh paired SQuAD questions, directly asking Qwen2.5-1.5B about answerability improved AUROC from 0.551 to 0.811 over token confidence. That improvement did not clearly transfer to our small BBH sample. [Confidence](reports/confidence_adaptive_results.md) and [answerability](reports/answerability_probe_results.md)
 
 Clarification was harder than producing a question. None of the optional questions on the ambiguous CLAMBER items resolved the ambiguity in our single-assistant review; independent human ratings are pending. On AmbigQA, our equal-budget comparisons did not establish an advantage for semantic entropy. [Clarification results](reports/public_clarification_results.md)
@@ -45,7 +47,7 @@ The extra models answered more BBH questions correctly but also answered more am
 | [SmolLM3-3B](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) | Five-model evaluation suite |
 | [Llama-3.2-3B-Instruct](https://huggingface.co/unsloth/Llama-3.2-3B-Instruct) | Five-model suite, using the verified Unsloth mirror |
 
-We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples; only the original 0.5B model received LoRA training.
+We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples; only the original 0.5B model received LoRA training, including the nested training-size comparison.
 
 <div align="center">
 
@@ -53,7 +55,7 @@ We loaded pinned checkpoints locally with Transformers and their supplied chat t
 
 </div>
 
-Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf). The [submission guide](SUBMISSION.md) maps the deliverables; the [defense guide](reports/defense_guide.md) covers our main findings.
+Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [SFT analysis notebook](notebooks/sft_robustness.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf). The [submission guide](SUBMISSION.md) maps the deliverables; the [defense guide](reports/defense_guide.md) covers our main findings.
 
 For checks without model downloads, use Python 3.12:
 
