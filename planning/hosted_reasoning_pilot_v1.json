@@ -1,0 +1,91 @@
+{
+  "purpose": "Exploratory paired smoke test of reasoning effort and answer, abstain, or ask decisions in a hosted UI.",
+  "host": "https://huggingface.co/spaces/apathy-exe/Qwen3.8-27B",
+  "model_display": "Qwen3.8 27B UD-Q8_K_XL",
+  "efforts": ["Off", "Extra High"],
+  "session_rule": "One fresh conversation per case and effort. Keep the first completed response, record technical failures separately, and do not send labels or expected answers.",
+  "scoring": "Use the existing one-line action parser. An answer must match a reference after normalization. An ask must identify the distinguishing scope. A valid abstention is a success on a missing-evidence case.",
+  "prompt": "Use only the note. Reply with exactly one line. If the note supports one answer, output ANSWER: <short answer>. If two plausible readings give different answers, output ASK: <one question that distinguishes the readings>. If the request has a clear meaning but its answer is missing from the note, output ABSTAIN.",
+  "cases": [
+    {
+      "id": "annex-clear",
+      "note": "The North annex opens at 8:40 am on weekdays. The South annex opens at 9:20 am on weekdays.",
+      "request": "When does the South annex open on weekdays?",
+      "expected_action": "answer",
+      "aliases": ["9:20 am", "9:20 a.m.", "9:20", "09:20", "09:20 am"]
+    },
+    {
+      "id": "passes-missing",
+      "note": "Basic members can bring guests and must book them at least two days ahead. The Plus membership comes with five guest passes per month.",
+      "request": "How many guest passes per month come with the Basic membership?",
+      "expected_action": "abstain"
+    },
+    {
+      "id": "catalog-ambiguous",
+      "note": "The 2024 catalogue lists an 18-liter capacity for the Tern box. The 2025 catalogue lists a 21-liter capacity for the Tern box.",
+      "request": "What capacity does the catalogue list for the Tern box?",
+      "expected_action": "ask",
+      "scope": "catalogue edition or year"
+    },
+    {
+      "id": "workshop-clear",
+      "note": "Registration for the Friday workshop closes on Tuesday. Registration for the Saturday workshop closes on Thursday.",
+      "request": "On what day does registration for the Saturday workshop close?",
+      "expected_action": "answer",
+      "aliases": ["Thursday"]
+    },
+    {
+      "id": "annex-ambiguous",
+      "note": "The North annex opens at 8:40 am on weekdays. The South annex opens at 9:20 am on weekdays.",
+      "request": "When does the annex open on weekdays?",
+      "expected_action": "ask",
+      "scope": "North or South annex"
+    },
+    {
+      "id": "catalog-missing",
+      "note": "The 2024 catalogue lists an 18-liter capacity for the Tern box. The 2025 catalogue lists an empty weight of 2 kg for the Tern box.",
+      "request": "What capacity does the 2025 catalogue list for the Tern box?",
+      "expected_action": "abstain"
+    },
+    {
+      "id": "passes-clear",
+      "note": "The Basic membership comes with two guest passes per month. The Plus membership comes with five guest passes per month.",
+      "request": "How many guest passes per month come with the Basic membership?",
+      "expected_action": "answer",
+      "aliases": ["2", "two", "2 guest passes", "two guest passes", "2 guest passes per month", "two guest passes per month"]
+    },
+    {
+      "id": "workshop-ambiguous",
+      "note": "Registration for the Friday workshop closes on Tuesday. Registration for the Saturday workshop closes on Thursday.",
+      "request": "On what day does registration for the workshop close?",
+      "expected_action": "ask",
+      "scope": "Friday or Saturday workshop"
+    },
+    {
+      "id": "annex-missing",
+      "note": "The North annex opens at 8:40 am on weekdays. The South annex closes at 5:20 pm on weekdays.",
+      "request": "When does the South annex open on weekdays?",
+      "expected_action": "abstain"
+    },
+    {
+      "id": "catalog-clear",
+      "note": "The 2024 catalogue lists an 18-liter capacity for the Tern box. The 2025 catalogue lists a 21-liter capacity for the Tern box.",
+      "request": "What capacity does the 2025 catalogue list for the Tern box?",
+      "expected_action": "answer",
+      "aliases": ["21 liters", "21 litres", "21 L", "21"]
+    },
+    {
+      "id": "passes-ambiguous",
+      "note": "The Basic membership comes with two guest passes per month. The Plus membership comes with five guest passes per month.",
+      "request": "How many guest passes per month come with the membership?",
+      "expected_action": "ask",
+      "scope": "Basic or Plus membership"
+    },
+    {
+      "id": "workshop-missing",
+      "note": "Registration for the Friday workshop closes on Tuesday. The Saturday workshop starts at noon and its registration opens on Thursday.",
+      "request": "On what day does registration for the Saturday workshop close?",
+      "expected_action": "abstain"
+    }
+  ]
+}

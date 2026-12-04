@@ -12,12 +12,13 @@ We have completed the planned experiments and published the results. The main fi
 | Controlled and public clarification | [Controlled](reports/clarification_results.md), [public](reports/public_clarification_results.md) |
 | Format sensitivity and trivial baselines | [Metrics](reports/evaluation_metrics_results.md) |
 | Five additional models and three complementary tasks | [Models](reports/multimodel_results.md), [extensions](reports/benchmark_extensions_results.md) |
+| Three LoRA seeds on 512 new SQuAD questions and 128 reused BBH questions | [Replication](reports/sft_replication_results.md) |
 | Executed notebooks, literature review, slides and named contributions | [Deliverables](SUBMISSION.md) |
 | Final experiment commits published on `main` | Research releases `89bcdcd`, `4621605` and `58e5f91` |
 
 ## Remaining
 
-Independent two-person clarification ratings are [prepared but incomplete](planning/independent_clarification_review.md). More training seeds, fresh larger samples and controlled prompt/decoder studies would strengthen the research, but they are future work.
+The two-person clarification review still needs independent ratings. The rubric and preparation script are available. [Clarification review](planning/independent_clarification_review.md)
 
 For submission, check the exact rubric, author identifiers, group number, required format and deadline. These details have not been supplied. Uploading the repository does not submit the project to the course. See the [submission checklist](SUBMISSION.md#final-checklist).
 

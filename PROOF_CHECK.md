@@ -14,6 +14,8 @@ The math, AmbigQA and IFEval study collected 3,840 new generations. Its 3,960 st
 
 The command runs the current tests and checks notebook schemas, saved errors, Python syntax, comment rules and the current artifact manifest. It does not rerun inference or execute notebooks. This documentation revision passed 141 tests and replayed the five-model, extension and math-control scores exactly. For replay against the original registered prose and code, use the [reproduction guide](REPRODUCING.md). The [extension verification](results/runs/benchmark-extensions-v1/verification.json) and [token audit](results/runs/benchmark-extensions-v1/evidence-audit.json) retain the detailed evidence.
 
-The current data cache lacks the original SQuAD training source. Full training-file hashes, answer-span checks and split checks were verified earlier; the later extension rechecked the available development and BBH sources. PDF and slide rendering belong to earlier checks and were not repeated for this documentation edit. Independent human clarification ratings, more LoRA seeds and broader held-out tests remain open. The course rubric has not been supplied.
+The LoRA replication checked the original SQuAD and BBH data hashes, the frozen sample and all three saved adapters. The replay matched all 2,560 saved decisions. An independent calculation checked exact match and token F1 against the official SQuAD evaluator and reproduced the six paired system-accuracy intervals. [Replication and replay command](reports/sft_replication_results.md)
+
+PDF and slide rendering were checked in the earlier release. The independent human clarification ratings remain pending. The course rubric has not been supplied.
 
 [Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/PROOF_CHECK.md)

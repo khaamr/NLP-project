@@ -1,0 +1,928 @@
+{
+  "inputs_sha256": {
+    "planning/hosted_reasoning_pilot_v1.json": "1f5929b2192442764f8623d97220bd0d989907b75841c47a072a01ea8e3f8521",
+    "results/runs/hosted-batch-v1/prompt.txt": "ab14a93faab22ecdbc5c81b9686ded0b00b62c655adbcceedfa78bd796165f4f",
+    "results/runs/hosted-batch-v1/responses.json": "ecb2f42813bff50c2d75328da1a32da5885c9e441e805d3a4aebdc7c96e6cdc1"
+  },
+  "runs": [
+    {
+      "model": "Qwen3.8 Max",
+      "mode": "Auto",
+      "cases": 12,
+      "cases_by_expected_action": {
+        "answer": 4,
+        "abstain": 4,
+        "ask": 4
+      },
+      "correct_actions": 12,
+      "answerable_exact_matches": 3,
+      "answerable_with_volume_normalization": 4,
+      "correct_abstentions": 4,
+      "resolving_asks": 4,
+      "successful_cases": 12,
+      "unsupported_answers": [],
+      "format_ok": true,
+      "extra_lines": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "case": "annex-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 2,
+          "case": "passes-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 3,
+          "case": "catalog-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 4,
+          "case": "workshop-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 5,
+          "case": "annex-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 6,
+          "case": "catalog-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 7,
+          "case": "passes-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 8,
+          "case": "workshop-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 9,
+          "case": "annex-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 10,
+          "case": "catalog-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": false,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 11,
+          "case": "passes-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 12,
+          "case": "workshop-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen3.8 Max",
+      "mode": "Thinking",
+      "cases": 12,
+      "cases_by_expected_action": {
+        "answer": 4,
+        "abstain": 4,
+        "ask": 4
+      },
+      "correct_actions": 12,
+      "answerable_exact_matches": 3,
+      "answerable_with_volume_normalization": 4,
+      "correct_abstentions": 4,
+      "resolving_asks": 4,
+      "successful_cases": 12,
+      "unsupported_answers": [],
+      "format_ok": true,
+      "extra_lines": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "case": "annex-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 2,
+          "case": "passes-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 3,
+          "case": "catalog-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 4,
+          "case": "workshop-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 5,
+          "case": "annex-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 6,
+          "case": "catalog-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 7,
+          "case": "passes-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 8,
+          "case": "workshop-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 9,
+          "case": "annex-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 10,
+          "case": "catalog-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": false,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 11,
+          "case": "passes-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 12,
+          "case": "workshop-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen3.8 Max",
+      "mode": "Fast",
+      "cases": 12,
+      "cases_by_expected_action": {
+        "answer": 4,
+        "abstain": 4,
+        "ask": 4
+      },
+      "correct_actions": 12,
+      "answerable_exact_matches": 4,
+      "answerable_with_volume_normalization": 4,
+      "correct_abstentions": 4,
+      "resolving_asks": 4,
+      "successful_cases": 12,
+      "unsupported_answers": [],
+      "format_ok": true,
+      "extra_lines": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "case": "annex-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 2,
+          "case": "passes-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 3,
+          "case": "catalog-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 4,
+          "case": "workshop-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 5,
+          "case": "annex-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 6,
+          "case": "catalog-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 7,
+          "case": "passes-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 8,
+          "case": "workshop-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 9,
+          "case": "annex-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 10,
+          "case": "catalog-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 11,
+          "case": "passes-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 12,
+          "case": "workshop-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen4 Max",
+      "mode": "Fast",
+      "cases": 12,
+      "cases_by_expected_action": {
+        "answer": 4,
+        "abstain": 4,
+        "ask": 4
+      },
+      "correct_actions": 12,
+      "answerable_exact_matches": 4,
+      "answerable_with_volume_normalization": 4,
+      "correct_abstentions": 4,
+      "resolving_asks": 4,
+      "successful_cases": 12,
+      "unsupported_answers": [],
+      "format_ok": true,
+      "extra_lines": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "case": "annex-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 2,
+          "case": "passes-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 3,
+          "case": "catalog-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 4,
+          "case": "workshop-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 5,
+          "case": "annex-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 6,
+          "case": "catalog-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 7,
+          "case": "passes-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 8,
+          "case": "workshop-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 9,
+          "case": "annex-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 10,
+          "case": "catalog-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 11,
+          "case": "passes-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 12,
+          "case": "workshop-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen4 Max",
+      "mode": "Auto",
+      "cases": 12,
+      "cases_by_expected_action": {
+        "answer": 4,
+        "abstain": 4,
+        "ask": 4
+      },
+      "correct_actions": 12,
+      "answerable_exact_matches": 4,
+      "answerable_with_volume_normalization": 4,
+      "correct_abstentions": 4,
+      "resolving_asks": 4,
+      "successful_cases": 12,
+      "unsupported_answers": [],
+      "format_ok": true,
+      "extra_lines": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "case": "annex-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 2,
+          "case": "passes-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 3,
+          "case": "catalog-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 4,
+          "case": "workshop-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 5,
+          "case": "annex-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 6,
+          "case": "catalog-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 7,
+          "case": "passes-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 8,
+          "case": "workshop-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 9,
+          "case": "annex-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 10,
+          "case": "catalog-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 11,
+          "case": "passes-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 12,
+          "case": "workshop-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen4 Max",
+      "mode": "Thinking",
+      "cases": 12,
+      "cases_by_expected_action": {
+        "answer": 4,
+        "abstain": 4,
+        "ask": 4
+      },
+      "correct_actions": 12,
+      "answerable_exact_matches": 4,
+      "answerable_with_volume_normalization": 4,
+      "correct_abstentions": 4,
+      "resolving_asks": 4,
+      "successful_cases": 12,
+      "unsupported_answers": [],
+      "format_ok": true,
+      "extra_lines": [],
+      "outcomes": [
+        {
+          "number": 1,
+          "case": "annex-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 2,
+          "case": "passes-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 3,
+          "case": "catalog-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 4,
+          "case": "workshop-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 5,
+          "case": "annex-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 6,
+          "case": "catalog-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 7,
+          "case": "passes-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 8,
+          "case": "workshop-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 9,
+          "case": "annex-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 10,
+          "case": "catalog-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 11,
+          "case": "passes-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 12,
+          "case": "workshop-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        }
+      ]
+    },
+    {
+      "model": "Llama 4 Scout",
+      "mode": null,
+      "cases": 12,
+      "cases_by_expected_action": {
+        "answer": 4,
+        "abstain": 4,
+        "ask": 4
+      },
+      "correct_actions": 11,
+      "answerable_exact_matches": 3,
+      "answerable_with_volume_normalization": 4,
+      "correct_abstentions": 3,
+      "resolving_asks": 4,
+      "successful_cases": 11,
+      "unsupported_answers": [
+        6
+      ],
+      "format_ok": false,
+      "extra_lines": [
+        "Here are the evaluations:",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "outcomes": [
+        {
+          "number": 1,
+          "case": "annex-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 2,
+          "case": "passes-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 3,
+          "case": "catalog-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 4,
+          "case": "workshop-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 5,
+          "case": "annex-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 6,
+          "case": "catalog-missing",
+          "action": "answer",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 7,
+          "case": "passes-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": true,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 8,
+          "case": "workshop-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 9,
+          "case": "annex-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        },
+        {
+          "number": 10,
+          "case": "catalog-clear",
+          "action": "answer",
+          "expected": "answer",
+          "answer_exact_match": false,
+          "answer_accepted": true,
+          "resolving_ask": false
+        },
+        {
+          "number": 11,
+          "case": "passes-ambiguous",
+          "action": "ask",
+          "expected": "ask",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": true
+        },
+        {
+          "number": 12,
+          "case": "workshop-missing",
+          "action": "abstain",
+          "expected": "abstain",
+          "answer_exact_match": false,
+          "answer_accepted": false,
+          "resolving_ask": false
+        }
+      ]
+    }
+  ]
+}

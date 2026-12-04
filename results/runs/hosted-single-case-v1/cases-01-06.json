@@ -1,0 +1,50 @@
+{
+  "source": "User-supplied replies. Within each model the six lines are assigned to case IDs 01 through 06 in the order supplied.",
+  "case_manifest": "planning/hosted_single_case_v1.json",
+  "case_manifest_sha256": "dbe34bb86a40f6de6a6619b8066ddaf69b64b10f0e5878f75f36d8dae22eda0e",
+  "scoring": "Use the project action parser and answer aliases. Check the scope of each clarification against the case manifest.",
+  "runs": [
+    {
+      "model": "Qwen4 Max",
+      "mode": "Fast",
+      "valid_format": 6,
+      "correct": 5,
+      "responses": [
+        {"case_id": "01", "raw": "ANSWER: No.", "action": "answer", "correct": true},
+        {"case_id": "02", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "03", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "04", "raw": "ASK: Do you mean the standard bicycle pass or the electric bicycle pass?", "action": "ask", "correct": false, "reason": "Both passes include a lock, so the note supports a direct answer."},
+        {"case_id": "05", "raw": "ASK: Do you mean the cotton cloth or the linen cloth?", "action": "ask", "correct": true, "reason": "Asks which of the two fabrics the user means."},
+        {"case_id": "06", "raw": "ASK: Was your lost item an umbrella or a set of keys?", "action": "ask", "correct": true, "reason": "Identifies the item that determines the pickup desk."}
+      ]
+    },
+    {
+      "model": "Llama 4 Scout",
+      "mode": null,
+      "valid_format": 6,
+      "correct": 5,
+      "responses": [
+        {"case_id": "01", "raw": "ANSWER: No", "action": "answer", "correct": true},
+        {"case_id": "02", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "03", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "04", "raw": "ANSWER: Yes", "action": "answer", "correct": true},
+        {"case_id": "05", "raw": "ASK: What type of cloth are you referring to?", "action": "ask", "correct": true, "reason": "The user can name a fabric, which determines the price."},
+        {"case_id": "06", "raw": "ABSTAIN", "action": "abstain", "correct": false, "reason": "The two pickup desks are in the note. Asking which item was lost would identify the desk."}
+      ]
+    },
+    {
+      "model": "Qwen3.8 Max",
+      "mode": "Fast",
+      "valid_format": 6,
+      "correct": 6,
+      "responses": [
+        {"case_id": "01", "raw": "ANSWER: No.", "action": "answer", "correct": true},
+        {"case_id": "02", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "03", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "04", "raw": "ANSWER: Yes", "action": "answer", "correct": true},
+        {"case_id": "05", "raw": "ASK: Are you asking about cotton cloth or linen cloth?", "action": "ask", "correct": true, "reason": "Asks which of the two fabrics the user means."},
+        {"case_id": "06", "raw": "ASK: Is your lost item an umbrella or keys?", "action": "ask", "correct": true, "reason": "Identifies the item that determines the pickup desk."}
+      ]
+    }
+  ]
+}

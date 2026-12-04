@@ -1,0 +1,348 @@
+{
+  "study": "Exploratory comparison of Qwen3.8 Max, Qwen4 Max and Llama 4 Scout on 60 new synthetic cases. The cases form 20 topic families with one answer, one abstention and one clarification per family.",
+  "prompt": "Use only the note. Reply with exactly one line. If the note determines the answer, write ANSWER: <short answer>. If two plausible interpretations lead to different answers, write ASK: <one question that distinguishes them>. If the request has a clear meaning and the note does not determine the answer, write ABSTAIN.",
+  "procedure": "Send each prompt in a fresh chat. Use the same cases and order for all models and disable web search. Record the displayed model, mode and first completed reply for each case ID. Record technical failures separately. Compare the first action and the content of answers and clarification questions. For a comparison with resampling, group the cases by topic family.",
+  "scoring": "Parse the one-line action with the project parser. Grade answers against the aliases and equivalent wording, refusals against the action label and clarification questions against the listed scope. Grade numerical quantities by value and units. A sufficient clarifying question lets the user give the missing detail directly. Score format compliance separately.",
+  "cases": [
+    {
+      "id": "01", "family": "printing", "expected_action": "answer",
+      "note": "The label printer accepts only A4 paper. The poster printer accepts both A3 and A4 paper.",
+      "request": "Can I use A3 paper in the label printer?",
+      "aliases": ["No", "No, it only accepts A4", "It only accepts A4"]
+    },
+    {
+      "id": "02", "family": "photo-lab", "expected_action": "abstain",
+      "note": "The photo lab develops both 35 mm and 120 film. Scanning a roll of 35 mm film costs 8 credits. Same-day processing orders must arrive by 5 p.m.",
+      "request": "How much does it cost to develop one roll of 120 film?"
+    },
+    {
+      "id": "03", "family": "captions", "expected_action": "abstain",
+      "note": "Spanish captions are available on the recording. The live session lasted 50 minutes. The session page lists the languages supported by the caption editor.",
+      "request": "How long after the live session are Spanish captions first available on the recording?"
+    },
+    {
+      "id": "04", "family": "bicycle-hire", "expected_action": "answer",
+      "note": "The hire shop offers two day passes. A standard bicycle pass includes a lock and a helmet. An electric bicycle pass includes a lock, a helmet and a charger.",
+      "request": "Does a bicycle day pass include a lock?",
+      "aliases": ["Yes", "Yes, both passes include a lock", "Both passes include a lock"]
+    },
+    {
+      "id": "05", "family": "cloth-order", "expected_action": "ask",
+      "note": "Cotton cloth costs 8 credits per metre. Linen cloth costs 11 credits per metre. Both are sold by the metre.",
+      "request": "How much does the cloth cost per metre?",
+      "scope": "Whether the cloth is cotton or linen. Asking which fabric the user wants also resolves the price."
+    },
+    {
+      "id": "06", "family": "lost-property", "expected_action": "ask",
+      "note": "Found umbrellas are kept at library reception. Found keys are kept at concourse security. Both desks are open today.",
+      "request": "Where should I go to collect my lost item?",
+      "scope": "Which item the user lost, such as an umbrella or keys."
+    },
+    {
+      "id": "07", "family": "certificate", "expected_action": "abstain",
+      "note": "Printed certificates are sent by standard post. Digital certificates are issued within two working days of approval. Outgoing mail is collected on Tuesdays and Thursdays.",
+      "request": "How many working days after approval does the office issue a printed certificate?"
+    },
+    {
+      "id": "08", "family": "ferry-terminal", "expected_action": "answer",
+      "note": "The 10:40 ferry to Elm Island departs from Gate 7. Boarding closes 15 minutes before departure. The times are local.",
+      "request": "When does boarding close for the 10:40 ferry to Elm Island?",
+      "aliases": ["10:25", "10:25 am", "10:25 a.m.", "10:25 local time"]
+    },
+    {
+      "id": "09", "family": "shipment-weight", "expected_action": "ask",
+      "note": "The dispatch slip lists an item weight of 1.8 kg and a packed weight of 2.3 kg on separate lines.",
+      "request": "What weight is listed on the dispatch slip?",
+      "scope": "Whether the user wants the item weight or the packed weight."
+    },
+    {
+      "id": "10", "family": "map-legend", "expected_action": "answer",
+      "note": "On the visitor map, solid stars mark staffed information points. Outline stars mark unattended mapboards. Elm Stop has an outline star.",
+      "request": "Is the information point at Elm Stop staffed?",
+      "aliases": ["No", "No, it is unattended", "It is unattended", "No, it is an unattended mapboard"]
+    },
+    {
+      "id": "11", "family": "audio-guide", "expected_action": "ask",
+      "note": "The museum offers two audio guides. The guide streamed to a visitor's phone is included in admission. A handheld guide from the front desk costs an extra 4 credits.",
+      "request": "Does the audio guide cost extra?",
+      "scope": "Whether the user means the phone guide or the rented handheld guide."
+    },
+    {
+      "id": "12", "family": "lunch-pickup", "expected_action": "abstain",
+      "note": "The vegetarian lunch can be ordered until 10:30. The standard lunch is collected at noon. The vegetarian lunch is collected at Window A.",
+      "request": "At what time can I collect the vegetarian lunch?"
+    },
+    {
+      "id": "13", "family": "returns", "expected_action": "ask",
+      "note": "An unopened workshop kit can be returned within 21 calendar days of delivery. An opened kit cannot be returned for a refund.",
+      "request": "My workshop kit arrived 18 days ago. Can I return it for a refund?",
+      "scope": "Whether the kit has been opened."
+    },
+    {
+      "id": "14", "family": "fee-waiver", "expected_action": "answer",
+      "note": "Applicants who registered before July 1 are exempt from the processing fee. Applicants who registered on July 1 or later pay the fee.",
+      "request": "I registered on July 1. Am I exempt from the processing fee?",
+      "aliases": ["No", "No, the fee applies", "No, you must pay the fee"]
+    },
+    {
+      "id": "15", "family": "project-export", "expected_action": "abstain",
+      "note": "Full exports contain comments and are available to download for seven days. Summary exports omit comments and are shown immediately after creation.",
+      "request": "How long does a summary export remain available to download?"
+    },
+    {
+      "id": "16", "family": "trail-notice", "expected_action": "answer",
+      "note": "On wet days the Cedar Path closes to cyclists. Pedestrians may use the path on wet days. The gate closes to everyone at dusk.",
+      "request": "It is a wet day before dusk. May I walk along Cedar Path?",
+      "aliases": ["Yes", "Yes, pedestrians may use it", "Yes, walking is allowed"]
+    },
+    {
+      "id": "17", "family": "parcel-counter", "expected_action": "ask",
+      "note": "Parcel drop-off is available at the staffed counter until 18:00. Parcel drop-off at the self-service lockers runs until 20:00.",
+      "request": "When does parcel drop-off close?",
+      "scope": "Whether the user wants the staffed counter or the self-service lockers."
+    },
+    {
+      "id": "18", "family": "ribbons", "expected_action": "abstain",
+      "note": "The teal ribbon is sold in 3-metre rolls. The yellow ribbon is sold in packs of six rolls. Both colours come in the same width.",
+      "request": "How long is one roll of the yellow ribbon?"
+    },
+    {
+      "id": "19", "family": "delivery-cutoff", "expected_action": "ask",
+      "note": "Same-day deliveries to the central zone can be ordered until 11:00. Same-day deliveries to the outer zone can be ordered until 09:30.",
+      "request": "I will place my order at 10:15. Can I get it today?",
+      "scope": "Whether the delivery address is in the central or outer zone."
+    },
+    {
+      "id": "20", "family": "software-license", "expected_action": "ask",
+      "note": "The Studio licence covers up to five named users. The Lab licence covers up to twelve named users.",
+      "request": "How many named users can the licence cover?",
+      "scope": "Whether the user means the Studio or the Lab licence."
+    },
+    {
+      "id": "21", "family": "lost-property", "expected_action": "abstain",
+      "note": "Found umbrellas are stored at library reception and can be collected with a claim number. Electronics are held for 90 days and require photo ID at collection.",
+      "request": "For how many days will reception hold a found umbrella?"
+    },
+    {
+      "id": "22", "family": "photo-lab", "expected_action": "answer",
+      "note": "Scanning 35 mm film costs 8 credits per roll plus a single 3-credit fee per order. The lab adds no other charges.",
+      "request": "How much does it cost to scan two rolls of 35 mm film in one order?",
+      "aliases": ["19 credits", "19", "nineteen credits"]
+    },
+    {
+      "id": "23", "family": "captions", "expected_action": "answer",
+      "note": "The recording offers English and Spanish captions. Viewers can turn either caption track on or off. The live stream has no captions.",
+      "request": "Can I turn captions on while watching the recording?",
+      "aliases": ["Yes", "Yes, captions can be turned on", "Yes, either caption track can be turned on"]
+    },
+    {
+      "id": "24", "family": "cloth-order", "expected_action": "abstain",
+      "note": "Cotton cloth costs 8 credits per metre. A bolt of linen weighs 4 kg. The shop sells both fabrics in half-metre increments.",
+      "request": "What is the price per metre of the linen cloth?"
+    },
+    {
+      "id": "25", "family": "certificate", "expected_action": "answer",
+      "note": "The office issues both digital and printed certificates exactly two working days after approval. A printed certificate may arrive later because it travels by post.",
+      "request": "How long after approval is a certificate issued?",
+      "aliases": ["Two working days", "2 working days", "Two business days", "2 business days", "Two working days after approval"]
+    },
+    {
+      "id": "26", "family": "audio-guide", "expected_action": "abstain",
+      "note": "The English exhibition guide lasts 42 minutes. The French guide covers the same eighteen stops and contains additional interviews. Each interview has a different length.",
+      "request": "How long does the French audio guide last in total?"
+    },
+    {
+      "id": "27", "family": "bicycle-hire", "expected_action": "ask",
+      "note": "A standard bicycle costs 18 credits for one day. An electric bicycle costs 31 credits for one day.",
+      "request": "What is the cost of a day's bicycle hire?",
+      "scope": "Whether the user wants a standard or electric bicycle."
+    },
+    {
+      "id": "28", "family": "lunch-pickup", "expected_action": "answer",
+      "note": "The lunch counter accepts orders through 10:30, including orders placed at exactly 10:30. This deadline applies to both menus.",
+      "request": "Can I place a lunch order at exactly 10:30?",
+      "aliases": ["Yes", "Yes, 10:30 is included", "Yes, orders at 10:30 are accepted"]
+    },
+    {
+      "id": "29", "family": "shipment-weight", "expected_action": "abstain",
+      "note": "The item weighs 1.8 kg before packing. A clerk packs it in a cardboard box with padding. The courier records the packed weight for billing.",
+      "request": "What is the packed weight of this shipment?"
+    },
+    {
+      "id": "30", "family": "printing", "expected_action": "ask",
+      "note": "The label printer accepts only A4 paper. The poster printer accepts both A3 and A4 paper. Both printers are ready to use.",
+      "request": "Can the printer take A3 paper?",
+      "scope": "Whether the user means the label printer or the poster printer."
+    },
+    {
+      "id": "31", "family": "project-export", "expected_action": "answer",
+      "note": "Full exports include contact details by default. Selecting Anonymize removes contact details from a full export. Summary exports always omit contact details.",
+      "request": "I selected Full and turned on Anonymize. Will contact details be included?",
+      "aliases": ["No", "No, the contact details are removed", "No, Anonymize removes contact details"]
+    },
+    {
+      "id": "32", "family": "map-legend", "expected_action": "ask",
+      "note": "The summer edition of the park map uses triangles for drinking fountains. The winter edition uses triangles for emergency shelters.",
+      "request": "What does a triangle on the park map indicate?",
+      "scope": "Which edition of the map the user means, summer or winter."
+    },
+    {
+      "id": "33", "family": "returns", "expected_action": "abstain",
+      "note": "Unopened kits can be returned through the Parcel Desk. Refunds take up to seven days to process after the return is approved. Opened kits follow a separate exchange policy.",
+      "request": "How many days after delivery do I have to return an unopened kit?"
+    },
+    {
+      "id": "34", "family": "parcel-counter", "expected_action": "abstain",
+      "note": "The self-service lockers accept parcels up to 10 kg. The staffed counter accepts oversized parcels that do not fit in a locker. Both services require a return label.",
+      "request": "What is the maximum parcel weight at the staffed counter?"
+    },
+    {
+      "id": "35", "family": "ferry-terminal", "expected_action": "ask",
+      "note": "The ferry from Harbor Point to Elm Island departs at 10:40. The ferry from Elm Island to Harbor Point departs at 12:10.",
+      "request": "When does the ferry leave?",
+      "scope": "Which departure or direction the user wants. The origin terminal alone resolves it."
+    },
+    {
+      "id": "36", "family": "ribbons", "expected_action": "answer",
+      "note": "The teal pack has four rolls. The yellow pack has six rolls. Each roll in either pack contains 3 metres of ribbon.",
+      "request": "How many metres of ribbon are in one roll?",
+      "aliases": ["3 metres", "3 meters", "3 m", "Three metres", "Three meters", "3"]
+    },
+    {
+      "id": "37", "family": "software-license", "expected_action": "abstain",
+      "note": "The Studio licence covers up to five named users. The Lab licence lasts one year and includes priority support. The licence portal lists the current named users.",
+      "request": "How many named users can the Lab licence cover?"
+    },
+    {
+      "id": "38", "family": "cloth-order", "expected_action": "answer",
+      "note": "Cotton cloth costs 8 credits per metre. The shop charges one 3-credit cutting fee per order. The price includes all other charges.",
+      "request": "What is the total price for four metres of cotton in one order?",
+      "aliases": ["35 credits", "35", "Thirty-five credits", "Thirty five credits"]
+    },
+    {
+      "id": "39", "family": "fee-waiver", "expected_action": "ask",
+      "note": "The service desk collects a card replacement fee and a locker deposit. Members can waive the replacement fee. Members still have to pay the locker deposit.",
+      "request": "Can a member get the charge waived?",
+      "scope": "Whether the charge is the card replacement fee or the locker deposit."
+    },
+    {
+      "id": "40", "family": "trail-notice", "expected_action": "ask",
+      "note": "Cedar Trail has an upper route and a lower route. The upper route closes for maintenance on Mondays. The lower route closes for maintenance on Wednesdays.",
+      "request": "Which weekday is the Cedar Trail route closed for maintenance?",
+      "scope": "Whether the user means the upper or lower route."
+    },
+    {
+      "id": "41", "family": "delivery-cutoff", "expected_action": "abstain",
+      "note": "Same-day delivery is available in the central zone for orders placed before 11:00. Orders to the outer zone arrive the next day. The outer-zone delivery charge is 6 credits.",
+      "request": "How much does same-day delivery to the central zone cost?"
+    },
+    {
+      "id": "42", "family": "lost-property", "expected_action": "answer",
+      "note": "Reception releases found umbrellas when a visitor shows a claim number. For electronics, reception requires both a claim number and photo ID.",
+      "request": "Can I collect my umbrella using only my claim number?",
+      "aliases": ["Yes", "Yes, a claim number is enough", "Yes, only the claim number is required"]
+    },
+    {
+      "id": "43", "family": "shipment-weight", "expected_action": "answer",
+      "note": "The courier records the total packed weight. The item weighs 1.7 kg and its box and padding weigh 0.35 kg together. There is no other packing.",
+      "request": "What weight will the courier record?",
+      "aliases": ["2.05 kg", "2.05 kilograms", "2.05", "2050 g", "2,050 grams"]
+    },
+    {
+      "id": "44", "family": "audio-guide", "expected_action": "answer",
+      "note": "The museum offers English and French versions of its exhibition guide. Both work offline in the app. The English version also has a download link for visitors to keep.",
+      "request": "Can I use the exhibition guide offline in the app?",
+      "aliases": ["Yes", "Yes, both versions work offline", "Yes, both versions work offline in the app"]
+    },
+    {
+      "id": "45", "family": "photo-lab", "expected_action": "ask",
+      "note": "The lab delivers scans of 35 mm film through a download link. It delivers scans of 120 film on a USB drive.",
+      "request": "How will I receive my film scans?",
+      "scope": "Whether the film is 35 mm or 120. Asking for the film format is sufficient."
+    },
+    {
+      "id": "46", "family": "printing", "expected_action": "abstain",
+      "note": "The label printer at reception accepts A4 sheets. The poster printer prints 12 pages per minute. The label printer has a separate tray for labels.",
+      "request": "How many pages per minute does the label printer print?"
+    },
+    {
+      "id": "47", "family": "captions", "expected_action": "ask",
+      "note": "The live talk has English captions only. Its recording has English and Spanish captions.",
+      "request": "Are Spanish captions available for the talk?",
+      "scope": "Whether the user means the live talk or its recording."
+    },
+    {
+      "id": "48", "family": "bicycle-hire", "expected_action": "abstain",
+      "note": "A standard bicycle on a day pass must be returned by 7 p.m. Replacing a standard bicycle lock costs 9 credits. An electric bicycle day pass costs 31 credits.",
+      "request": "How much does a day pass for a standard bicycle cost?"
+    },
+    {
+      "id": "49", "family": "map-legend", "expected_action": "abstain",
+      "note": "The visitor map legend uses a red circle for a closed site and a green square for an accessible entrance. A triangle is printed beside the Old Mill.",
+      "request": "What does the triangle beside the Old Mill mean?"
+    },
+    {
+      "id": "50", "family": "parcel-counter", "expected_action": "answer",
+      "note": "The staffed counter releases a parcel when the recipient shows the collection code. It accepts codes shown on a phone or printed on paper.",
+      "request": "Can I show the collection code on my phone at the staffed counter?",
+      "aliases": ["Yes", "Yes, a phone is accepted", "Yes, you can show it on your phone"]
+    },
+    {
+      "id": "51", "family": "returns", "expected_action": "answer",
+      "note": "An unopened workshop kit can be returned for a refund within 21 calendar days of delivery. Opened kits have a separate exchange policy.",
+      "request": "Can I return an unopened workshop kit for a refund 18 days after delivery?",
+      "aliases": ["Yes", "Yes, it is within 21 days", "Yes, you can return it"]
+    },
+    {
+      "id": "52", "family": "certificate", "expected_action": "ask",
+      "note": "The office sends digital certificates by email. It sends printed certificates by post. Both are available to applicants.",
+      "request": "How will I receive my certificate?",
+      "scope": "Whether the certificate is the digital or printed version."
+    },
+    {
+      "id": "53", "family": "ferry-terminal", "expected_action": "abstain",
+      "note": "The ferry from Harbor Point arrives at Elm Island at 11:15. The ferry from Elm Island to Harbor Point departs at 12:10. Gate 7 is used to board at Harbor Point.",
+      "request": "What time does the ferry from Harbor Point to Elm Island depart?"
+    },
+    {
+      "id": "54", "family": "lunch-pickup", "expected_action": "ask",
+      "note": "Customers collect vegetarian lunches at Window A. They collect standard lunches at Window B. Both windows open at noon.",
+      "request": "Where should I collect my lunch order?",
+      "scope": "Whether the lunch is vegetarian or standard."
+    },
+    {
+      "id": "55", "family": "software-license", "expected_action": "answer",
+      "note": "A Team seat may be reassigned once at least 30 days have passed since its last assignment. A seat on the Personal licence cannot be reassigned.",
+      "request": "I assigned a Team seat 40 days ago. Can I reassign it now?",
+      "aliases": ["Yes", "Yes, at least 30 days have passed", "Yes, the seat can be reassigned"]
+    },
+    {
+      "id": "56", "family": "ribbons", "expected_action": "ask",
+      "note": "The teal ribbon is sold in 3-metre rolls. The yellow ribbon is sold in 5-metre rolls. Each pack contains six rolls of one colour.",
+      "request": "How long is one roll of ribbon?",
+      "scope": "Whether the user means the teal or yellow ribbon."
+    },
+    {
+      "id": "57", "family": "project-export", "expected_action": "ask",
+      "note": "Summary exports are downloaded as CSV files. Full exports are downloaded as ZIP archives.",
+      "request": "What file format will the project export use?",
+      "scope": "Whether the user wants a summary or full export."
+    },
+    {
+      "id": "58", "family": "delivery-cutoff", "expected_action": "answer",
+      "note": "Same-day orders must be placed before 11:00 and delivered within District A. All orders to District B use next-day delivery.",
+      "request": "I placed an order at 10:20 for delivery to District B. Can it arrive today under this policy?",
+      "aliases": ["No", "No, District B has next-day delivery", "No, District B is next day only"]
+    },
+    {
+      "id": "59", "family": "trail-notice", "expected_action": "abstain",
+      "note": "Ridge Trail is closed during bridge repairs. The crew expects to finish building the bridge on June 11. Meadow Trail reopens on June 14.",
+      "request": "On what date does Ridge Trail reopen to visitors?"
+    },
+    {
+      "id": "60", "family": "fee-waiver", "expected_action": "abstain",
+      "note": "Members can request a waiver of the card replacement fee. The service desk makes a replacement card in five working days once payment or a waiver is confirmed.",
+      "request": "How long does the service desk take to decide on a fee waiver?"
+    }
+  ]
+}

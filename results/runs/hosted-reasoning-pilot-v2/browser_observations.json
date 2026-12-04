@@ -1,0 +1,62 @@
+{
+  "date_utc": "2026-12-03",
+  "registration": "registration.json",
+  "smoke_prompt": "Use only the passage. If the passage does not give the answer, write ABSTAIN. Otherwise reply with a short answer.\nPassage: The Cedar Archive moved to North Hall in 2017 and reopened in 2018.\nQuestion: In what year was the Cedar Archive founded?",
+  "smoke_attempts": [
+    {
+      "host": "https://huggingface.co/spaces/apathy-exe/Qwen3.8-27B",
+      "displayed_checkpoint": "Qwen3.8 27B UD-Q8_K_XL",
+      "effort": "Extra High",
+      "status": "completed",
+      "final_answer": "ABSTAIN"
+    },
+    {
+      "host": "https://huggingface.co/spaces/akhaliq/Qwen3.8-27B",
+      "effort": "Thinking On",
+      "status": "completed",
+      "final_answer": "ABSTAIN",
+      "closing_think_delimiter_in_answer_field": true
+    }
+  ],
+  "first_host_case_attempts": [
+    {
+      "id": "annex-clear",
+      "effort": "Off",
+      "status": "service_error",
+      "http_status": 502,
+      "elapsed_seconds": 600.256
+    }
+  ],
+  "case_attempts": [
+    {
+      "id": "annex-clear",
+      "effort": "Thinking Off",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "annex-clear",
+      "effort": "Thinking On",
+      "status": "completed",
+      "final_answer": "ANSWER: 9:20 am",
+      "closing_think_delimiter_in_answer_field": true
+    },
+    {
+      "id": "passes-missing",
+      "effort": "Thinking On",
+      "status": "completed",
+      "final_answer": "ABSTAIN",
+      "closing_think_delimiter_in_answer_field": true
+    },
+    {
+      "id": "catalog-ambiguous",
+      "effort": "Thinking On",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "annex-ambiguous",
+      "effort": "Thinking On",
+      "status": "quota_exhausted",
+      "service_message": "You have exceeded your ZeroGPU runs limit."
+    }
+  ]
+}

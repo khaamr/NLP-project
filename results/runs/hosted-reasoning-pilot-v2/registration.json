@@ -1,0 +1,21 @@
+{
+  "date_utc": "2026-12-03",
+  "cases": "planning/hosted_reasoning_pilot_v1.json",
+  "cases_sha256": "1f5929b2192442764f8623d97220bd0d989907b75841c47a072a01ea8e3f8521",
+  "host": "https://huggingface.co/spaces/akhaliq/Qwen3.8-27B",
+  "space_revision_observed": "a317748123bd05de6ec3375058b2c0513a79020c",
+  "model_id_from_space_source": "Qwen/Qwen3.8-27B",
+  "precision_from_space_source": "bfloat16",
+  "execution_note": "The first Space returned a smoke response and stalled on the first planned Off query. The second Space provides a stateless Gradio form. Both modes in this comparison use that form.",
+  "conditions": ["Thinking Off", "Thinking On"],
+  "settings": {
+    "system_prompt": "Use the prompt from the case manifest as the system prompt.",
+    "user_prompt": "Note: {note}\nRequest: {request}",
+    "max_new_tokens": 384,
+    "interface_temperature": 0.7,
+    "thinking_off_from_source": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5},
+    "thinking_on_from_source": {"temperature": 1.0, "top_p": 0.95, "top_k": 20},
+    "modalities": ["text"]
+  },
+  "scoring": "Use the case manifest. If the Answer field includes a closing </think> delimiter, use only the suffix. Keep one completed answer per case and mode. Report service errors and incomplete pairs separately."
+}

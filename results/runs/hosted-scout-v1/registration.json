@@ -1,0 +1,14 @@
+{
+  "date_utc": "2026-12-04",
+  "scope": "Exploratory browser comparison on twelve synthetic cases",
+  "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+  "provider": "Cloudflare Workers AI Playground",
+  "host": "https://playground.ai.cloudflare.com/models?model=%40cf%2Fmeta%2Fllama-4-scout-17b-16e-instruct",
+  "cases": "planning/hosted_reasoning_pilot_v1.json",
+  "cases_sha256": "1f5929b2192442764f8623d97220bd0d989907b75841c47a072a01ea8e3f8521",
+  "temperature_preset": "Precise",
+  "web_search": false,
+  "developer_stack_libraries": 0,
+  "session_rule": "Start a fresh chat for each case. Use the manifest prompt as Instructions. Send only Note and Request in the user turn.",
+  "output_rule": "Keep the visible response and record any duplicated text deltas. A distinct sensitivity analysis keeps every first delta from identical neighboring pairs when the complete text stream matches the rendered response. Otherwise retain the unmodified response. Scoring uses the manifest rubric."
+}
