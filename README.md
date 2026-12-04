@@ -37,7 +37,7 @@ On 18 standalone synthetic cases, the hosted pilot scored 18/18 for Qwen3.8 Max 
 
 </div>
 
-| Hugging Face model | Use in our project |
+| Model | Use in our project |
 |---|---|
 | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | Original prompting, LoRA, confidence and clarification experiments |
 | [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | Size and option-order checks, answerability and public clarification |
@@ -46,6 +46,9 @@ On 18 standalone synthetic cases, the hosted pilot scored 18/18 for Qwen3.8 Max 
 | [Phi-4-mini-instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) | Five-model evaluation suite |
 | [SmolLM3-3B](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) | Five-model evaluation suite |
 | [Llama-3.2-3B-Instruct](https://huggingface.co/unsloth/Llama-3.2-3B-Instruct) | Five-model suite, using the verified Unsloth mirror |
+| [Qwen3.8 Max (hosted)](reports/hosted_batch_results.md) | Hosted pilot: 12 batched and 18 standalone cases |
+| [Qwen4 Max (hosted)](reports/hosted_batch_results.md) | Hosted pilot: 12 batched and 18 standalone cases |
+| [Llama 4 Scout](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct) | Hosted pilot: 12 batched and 18 standalone cases |
 
 We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples; only the original 0.5B model received LoRA training.
 
