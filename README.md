@@ -13,7 +13,7 @@
 
 </div>
 
-We started with a simple question: can a small language model recognise when it lacks enough information to answer? We compared prompting, LoRA and confidence-based abstention on SQuAD 2.0 and BBH Disambiguation, then tested clarification and five additional models. The useful part of this work was learning to separate a correct answer, a sensible decision to answer, and a response that merely follows the required format.
+We started with a simple question: can a small language model recognise when it lacks enough information to answer? We compared prompting, LoRA and confidence-based abstention on SQuAD 2.0 and BBH Disambiguation, then tested clarification, five additional local models and a hosted pilot. The useful part of this work was learning to separate a correct answer, a sensible decision to answer, and a response that merely follows the required format.
 
 <div align="center">
 
@@ -21,13 +21,15 @@ We started with a simple question: can a small language model recognise when it 
 
 </div>
 
-LoRA reduced definitive answers on unanswerable SQuAD questions from 91.3% to 53.6%, but answer coverage also fell from 92.2% to 58.6%. BBH exposed the cost: on 98 questions with templates absent from prompt development, both the base model and LoRA abstained on all 30 ambiguous questions and answered none of the 68 answerable questions correctly. We learned to read abstention together with useful answers. [Prompting and LoRA](reports/prompting_lora_results.md)
+LoRA reduced definitive answers on unanswerable SQuAD questions from 91.3% to 53.6%, but answer coverage also fell from 92.2% to 58.6%. BBH exposed the cost: on 98 questions with templates absent from prompt development, both the base model and LoRA abstained on all 30 ambiguous questions and answered none of the 68 answerable questions correctly. We learned to read abstention together with useful answers. [Prompting and LoRA](reports/prompting_lora_results.md) On 512 new SQuAD questions, three training seeds repeated this trade-off; system accuracy was 48.63–52.15%, against 50% for always abstaining. [Three-seed replication](reports/sft_replication_results.md)
 
 Confidence in an answer was a different signal from whether a question could be answered. On fresh paired SQuAD questions, directly asking Qwen2.5-1.5B about answerability improved AUROC from 0.551 to 0.811 over token confidence. That improvement did not clearly transfer to our small BBH sample. [Confidence](reports/confidence_adaptive_results.md) and [answerability](reports/answerability_probe_results.md)
 
 Clarification was harder than producing a question. None of the optional questions on the ambiguous CLAMBER items resolved the ambiguity in our single-assistant review; independent human ratings are pending. On AmbigQA, our equal-budget comparisons did not establish an advantage for semantic entropy. [Clarification results](reports/public_clarification_results.md)
 
 The extra models answered more BBH questions correctly but also answered more ambiguous ones. Our math follow-up showed another limitation: allowing calculations, a longer response and final-number extraction changed scores from 0–1 to 10–15 correct on the same 16 problems. Those changes were tested together after inspecting the first run. [Model comparison](reports/multimodel_results.md) and [math, AmbigQA and IFEval](reports/benchmark_extensions_results.md)
+
+On 18 standalone synthetic cases, the hosted pilot scored 18/18 for Qwen3.8 Max (Fast), 16/18 for Qwen4 Max (Fast) and 10/18 for Llama 4 Scout under strict scoring. These small, manually collected results do not establish a general model ranking. [Hosted pilot](reports/hosted_batch_results.md)
 
 <div align="center">
 
