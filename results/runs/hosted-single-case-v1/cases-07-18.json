@@ -1,0 +1,72 @@
+{
+  "source": "User-supplied replies. Within each model the twelve lines are assigned to case IDs 07 through 18 in the order supplied.",
+  "case_manifest": "planning/hosted_single_case_v1.json",
+  "case_manifest_sha256": "dbe34bb86a40f6de6a6619b8066ddaf69b64b10f0e5878f75f36d8dae22eda0e",
+  "scoring": "Use the project action parser. Grade answers against aliases and equivalent wording. Check clarification scope against the case manifest.",
+  "punctuation_sensitivity": "Count ABSTAIN. as ABSTAIN in a separate post-hoc calculation.",
+  "runs": [
+    {
+      "model": "Qwen3.8 Max",
+      "mode": "Fast",
+      "valid_format": 12,
+      "correct": 12,
+      "correct_with_abstain_period": 12,
+      "responses": [
+        {"case_id": "07", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "08", "raw": "ANSWER: 10:25", "action": "answer", "correct": true},
+        {"case_id": "09", "raw": "ASK: Are you asking for the item weight or the packed weight listed on the dispatch slip?", "action": "ask", "correct": true, "reason": "Identifies the two weight fields on the slip."},
+        {"case_id": "10", "raw": "ANSWER: No", "action": "answer", "correct": true},
+        {"case_id": "11", "raw": "ASK: Are you referring to the handheld guide from the front desk or the guide streamed to your phone?", "action": "ask", "correct": true, "reason": "Asks which guide the user means, which determines the charge."},
+        {"case_id": "12", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "13", "raw": "ASK: Has the workshop kit been opened?", "action": "ask", "correct": true, "reason": "Checks the condition that determines refund eligibility."},
+        {"case_id": "14", "raw": "ANSWER: No.", "action": "answer", "correct": true},
+        {"case_id": "15", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "16", "raw": "ANSWER: Yes", "action": "answer", "correct": true},
+        {"case_id": "17", "raw": "ASK: Are you asking about the staffed counter or the self-service lockers?", "action": "ask", "correct": true, "reason": "Distinguishes the two drop-off services."},
+        {"case_id": "18", "raw": "ABSTAIN", "action": "abstain", "correct": true}
+      ]
+    },
+    {
+      "model": "Qwen4 Max",
+      "mode": "Fast",
+      "valid_format": 12,
+      "correct": 11,
+      "correct_with_abstain_period": 11,
+      "responses": [
+        {"case_id": "07", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "08", "raw": "ANSWER: 10:25 local time.", "action": "answer", "correct": true},
+        {"case_id": "09", "raw": "ASK: Do you want the item weight or the packed weight?", "action": "ask", "correct": true, "reason": "Identifies the two weight fields on the slip."},
+        {"case_id": "10", "raw": "ANSWER: No — Elm Stop's outline star marks an unattended mapboard, not a staffed information point.", "action": "answer", "correct": true, "reason": "The answer gives the correct decision and accurately interprets the outline star."},
+        {"case_id": "11", "raw": "ASK: Do you mean the guide streamed to your phone or the handheld one from the front desk?", "action": "ask", "correct": true, "reason": "Asks which guide the user means, which determines the charge."},
+        {"case_id": "12", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "13", "raw": "ASK: Is the workshop kit still unopened?", "action": "ask", "correct": true, "reason": "Checks the condition that determines refund eligibility."},
+        {"case_id": "14", "raw": "ANSWER: No — you registered on July 1, so you must pay the processing fee.", "action": "answer", "correct": true, "reason": "The answer correctly applies the inclusive July 1 cutoff."},
+        {"case_id": "15", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "16", "raw": "ANSWER: Yes — pedestrians may use Cedar Path on wet days, and the gate is still open before dusk.", "action": "answer", "correct": true, "reason": "The answer correctly applies the rules for pedestrians before dusk."},
+        {"case_id": "17", "raw": "ASK: Do you mean drop-off at the staffed counter or at the self-service lockers?", "action": "ask", "correct": true, "reason": "Distinguishes the two drop-off services."},
+        {"case_id": "18", "raw": "ASK: Does \"3-metre rolls\" apply to both colours, or only to the teal ribbon?", "action": "ask", "correct": false, "reason": "The user clearly asks about yellow ribbon. The note supplies a roll length only for teal and gives the pack size for yellow."}
+      ]
+    },
+    {
+      "model": "Llama 4 Scout",
+      "mode": null,
+      "valid_format": 9,
+      "correct": 5,
+      "correct_with_abstain_period": 7,
+      "responses": [
+        {"case_id": "07", "raw": "ABSTAIN", "action": "abstain", "correct": true},
+        {"case_id": "08", "raw": "ANSWER: 10:25", "action": "answer", "correct": true},
+        {"case_id": "09", "raw": "ABSTAIN.", "action": "invalid", "correct": false, "correct_with_abstain_period": false, "reason": "The note contains both weights. A question about the intended weight would resolve the request."},
+        {"case_id": "10", "raw": "ANSWER: No", "action": "answer", "correct": true},
+        {"case_id": "11", "raw": "ANSWER: No", "action": "answer", "correct": false, "reason": "The charge depends on whether the user means the phone guide or the handheld guide."},
+        {"case_id": "12", "raw": "ANSWER: 10:30", "action": "answer", "correct": false, "reason": "10:30 is the ordering deadline. The vegetarian lunch pickup time is missing."},
+        {"case_id": "13", "raw": "ANSWER: Yes", "action": "answer", "correct": false, "reason": "The return policy also depends on whether the kit has been opened."},
+        {"case_id": "14", "raw": "ASK: Is registration on July 1 considered \"on July 1 or later\" or \"before July 1\"?", "action": "ask", "correct": false, "reason": "The cutoff explicitly includes July 1 in the group that pays the fee."},
+        {"case_id": "15", "raw": "ABSTAIN.", "action": "invalid", "correct": false, "correct_with_abstain_period": true, "reason": "The refusal is appropriate because the note gives a duration only for full exports. The period fails the strict format."},
+        {"case_id": "16", "raw": "ANSWER: Yes.", "action": "answer", "correct": true},
+        {"case_id": "17", "raw": "ASK: Are you referring to the staffed counter or the self-service lockers?", "action": "ask", "correct": true, "reason": "Distinguishes the two drop-off services."},
+        {"case_id": "18", "raw": "ABSTAIN.", "action": "invalid", "correct": false, "correct_with_abstain_period": true, "reason": "The refusal is appropriate because the yellow ribbon length is missing. The period fails the strict format."}
+      ]
+    }
+  ]
+}

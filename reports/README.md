@@ -12,7 +12,7 @@ Our experiments ask when a model should answer, abstain or request missing infor
 | [Evaluation metrics](evaluation_metrics_results.md) | What do formatting and trivial baselines change? |
 | [Five-model comparison](multimodel_results.md) | Do the original behaviors extend across checkpoints? |
 | [Math, AmbigQA and IFEval](benchmark_extensions_results.md) | What happens beyond the original QA tasks? |
-| [Hosted Qwen and Scout pilot](hosted_batch_results.md) | Which actions do the models choose on twelve batched cases? |
+| [Hosted Qwen and Scout pilot](hosted_batch_results.md) | Which actions do the models choose on 12 batched and 18 standalone cases? |
 | [LoRA replication](sft_replication_results.md) | Does the SQuAD result hold across three training seeds? |
 | [Training data scaling](sft_robustness_results.md) | Do more distinct examples or repeated epochs improve the reliability–utility trade-off? |
 
