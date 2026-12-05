@@ -13,6 +13,7 @@ We have completed the planned experiments and published the results. The main fi
 | Format sensitivity and trivial baselines | [Metrics](reports/evaluation_metrics_results.md) |
 | Five additional models and three complementary tasks | [Models](reports/multimodel_results.md), [extensions](reports/benchmark_extensions_results.md) |
 | Three LoRA seeds on 512 new SQuAD questions and 128 reused BBH questions | [Replication](reports/sft_replication_results.md) |
+| Nested training sizes, matched updates and three seeds at 512 examples | [SFT training-size extension](reports/sft_robustness_results.md) |
 | Executed notebooks, literature review, slides and named contributions | [Deliverables](SUBMISSION.md) |
 | Final experiment commits published on `main` | Research releases `89bcdcd`, `4621605` and `58e5f91` |
 

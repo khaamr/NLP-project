@@ -4,7 +4,7 @@ Amira, Victoria and Vlad. Our completed experiments are published on `main`; the
 
 | Deliverable | Where to find it |
 |---|---|
-| Implementation, methods and executed analysis | [Assignment notebook](notebooks/abstention_assignment.ipynb) |
+| Implementation, methods and executed analysis | [Assignment notebook](notebooks/abstention_assignment.ipynb), [SFT analysis](notebooks/sft_robustness.ipynb) |
 | Six-page literature review and nine references | [PDF](reports/literature_review.pdf), [LaTeX](reports/literature_review/main.tex) |
 | Data, fixed IDs and evaluation design | [Protocol](planning/evaluation_protocol_v1.md), [provenance](planning/data_provenance.json) |
 | Experiment results and limitations | [Report index](reports/README.md) |

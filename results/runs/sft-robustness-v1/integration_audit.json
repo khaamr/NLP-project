@@ -1,0 +1,30 @@
+{
+  "integration_base_commit": "aaf4861cab776068699638fe8e20f1682f6c2df5",
+  "same_ordered_256_training_ids": true,
+  "shared_test_question_ids": 35,
+  "shared_test_context_groups": 69,
+  "colab_test_articles": 35,
+  "team_test_articles": 35,
+  "shared_articles": 35,
+  "bootstrap_unit": "source article; sample articles with replacement and weight by question count",
+  "bootstrap_seed": 42,
+  "bootstrap_resamples": 5000,
+  "status": "post-hoc sensitivity analysis, fixed trained models, not a new independent test",
+  "balanced_score_effects": {
+    "512_vs_256": {
+      "difference": 0.02604166666666667,
+      "ci_lower": 0.008263808147147245,
+      "ci_upper": 0.042801556420233464
+    },
+    "512_vs_base": {
+      "difference": 0.24283854166666666,
+      "ci_lower": 0.20709166129378895,
+      "ci_upper": 0.2773586228384483
+    },
+    "512_vs_always_abstain": {
+      "difference": 0.01822916666666666,
+      "ci_lower": -0.014269982960758883,
+      "ci_upper": 0.05054945355191252
+    }
+  }
+}
