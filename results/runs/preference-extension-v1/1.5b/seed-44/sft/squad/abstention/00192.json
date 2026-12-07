@@ -1,0 +1,983 @@
+{
+  "identity": {
+    "registration": "faefe2f9bb1d3f3270009d803c57576f037a3548dda695699b8105415d6e3892",
+    "adapter": {
+      "adapter_config.json": "5231f22b5bf902d0694f020a0f7886903ac4e35c6aaaa4177c0c917092df7a1f",
+      "adapter_model.safetensors": "0f48dab3799502db68502395d233efd37ca405b854b72eb9021661af2c5137d9"
+    },
+    "method": "sft"
+  },
+  "prompt": "abstention",
+  "predictions": [
+    {
+      "answer": "438,000",
+      "abstained": false,
+      "valid": true,
+      "id": "5726722bdd62a815002e852c",
+      "raw": "438,000",
+      "confidence": 0.9237127593517132,
+      "generated_tokens": 8,
+      "hit_token_limit": false,
+      "input_tokens": 219,
+      "token_ids": [
+        19,
+        18,
+        23,
+        11,
+        15,
+        15,
+        15
+      ],
+      "token_logprobs": [
+        -0.47668927907943726,
+        -0.00028772983932867646,
+        -0.0004433602443896234,
+        -0.03725270554423332,
+        -0.04037347435951233,
+        -7.748303323751315e-05,
+        -0.00035482310340739787
+      ],
+      "dataset": "squad2",
+      "group": "b88f2e98aa5ed39684015bb91e028e3f43f8a9f57f9434564aed6b294987397c",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "Jean Ribault",
+      "abstained": false,
+      "valid": true,
+      "id": "5710e9f8a58dae1900cd6b31",
+      "raw": "Jean Ribault",
+      "confidence": 0.9769087262296594,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 213,
+      "token_ids": [
+        67909,
+        63105,
+        945
+      ],
+      "token_logprobs": [
+        -0.051858507096767426,
+        -0.016144616529345512,
+        -0.0020830377470701933
+      ],
+      "dataset": "squad2",
+      "group": "14b88b3e09e2c5d0c0298a21eff363c5aba4a6de26c442f96b4b5da66e67d0f8",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "Twin prime conjecture",
+      "abstained": false,
+      "valid": true,
+      "id": "572991943f37b319004784a1",
+      "raw": "Twin prime conjecture",
+      "confidence": 0.7794709817082458,
+      "generated_tokens": 6,
+      "hit_token_limit": false,
+      "input_tokens": 237,
+      "token_ids": [
+        51,
+        7526,
+        10250,
+        85915,
+        552
+      ],
+      "token_logprobs": [
+        -0.8108360171318054,
+        -0.07208713889122009,
+        -0.35932329297065735,
+        -0.00292801926843822,
+        -0.0005246216314844787
+      ],
+      "dataset": "squad2",
+      "group": "0392a2097b98d54cbb0accb20f821be719c1c3bbb9aa73d9293a66c7480a8de6",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "California",
+      "abstained": false,
+      "valid": true,
+      "id": "5705e63175f01819005e7720",
+      "raw": "California",
+      "confidence": 0.7611104786023144,
+      "generated_tokens": 2,
+      "hit_token_limit": false,
+      "input_tokens": 158,
+      "token_ids": [
+        45410
+      ],
+      "token_logprobs": [
+        -0.27297675609588623
+      ],
+      "dataset": "squad2",
+      "group": "2c8c5bc876d6673ed7189917afadc92211cb5e6bda48d383222cef764603e6c8",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "decision problems",
+      "abstained": false,
+      "valid": true,
+      "id": "56e190bce3433e1400422fc8",
+      "raw": "decision problems",
+      "confidence": 0.8801275018145043,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 197,
+      "token_ids": [
+        63938,
+        5322
+      ],
+      "token_logprobs": [
+        -0.1881319284439087,
+        -0.06724505871534348
+      ],
+      "dataset": "squad2",
+      "group": "c1eb0d23a5536b9229cc206f583ba22b35e941f0b5315019f5f51be28bbacb20",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad13b23645df0001a2d12fb",
+      "raw": "ABSTAIN",
+      "confidence": 0.7903136768640523,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 653,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7043820023536682,
+        -0.0004975749761797488,
+        -0.001096481690183282
+      ],
+      "dataset": "squad2",
+      "group": "d96efa04967dc1620b0ea8b56914b0773d312093fa35a36584e9e9423e6f42d1",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "San Diego",
+      "abstained": false,
+      "valid": true,
+      "id": "5ad01e4677cf76001a686aa8",
+      "raw": "San Diego",
+      "confidence": 0.8628211494019188,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 160,
+      "token_ids": [
+        23729,
+        18336
+      ],
+      "token_logprobs": [
+        -0.22652775049209595,
+        -0.06856795400381088
+      ],
+      "dataset": "squad2",
+      "group": "2c8c5bc876d6673ed7189917afadc92211cb5e6bda48d383222cef764603e6c8",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad4cd245b96ef001a10a114",
+      "raw": "ABSTAIN",
+      "confidence": 0.8780797039740922,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 173,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.38858526945114136,
+        -0.00036816971260122955,
+        -0.0011002921964973211
+      ],
+      "dataset": "squad2",
+      "group": "835545721185c45eb240b5885c89523078762308bf812877fa20ea8badd1dcce",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "Pierre-Auguste Renoir",
+      "abstained": false,
+      "valid": true,
+      "id": "5725daa8ec44d21400f3d6b5",
+      "raw": "Pierre-Auguste Renoir",
+      "confidence": 0.9660962565579025,
+      "generated_tokens": 7,
+      "hit_token_limit": false,
+      "input_tokens": 218,
+      "token_ids": [
+        47,
+        44423,
+        61635,
+        85660,
+        63418,
+        404
+      ],
+      "token_logprobs": [
+        -0.06332693248987198,
+        -0.0001062098381225951,
+        -0.05602993816137314,
+        -0.03107355162501335,
+        -0.05577043816447258,
+        -0.0006437613046728075
+      ],
+      "dataset": "squad2",
+      "group": "57e770affb89fe4f73b599c4f6316696710741425debe9cafad1dc69f4d289dc",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "non-Catholics",
+      "abstained": false,
+      "valid": true,
+      "id": "5ad27473d7d075001a4294e9",
+      "raw": "non-Catholics",
+      "confidence": 0.8801178845229701,
+      "generated_tokens": 5,
+      "hit_token_limit": false,
+      "input_tokens": 194,
+      "token_ids": [
+        6280,
+        7658,
+        587,
+        45907
+      ],
+      "token_logprobs": [
+        -0.32635045051574707,
+        -0.1727408915758133,
+        -0.011645903810858727,
+        -6.0437283536884934e-05
+      ],
+      "dataset": "squad2",
+      "group": "9ff1cf99ff46b4125584133f2aa228433fde124d4049eec612a520abe22e99bb",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad23e1bd7d075001a4288b8",
+      "raw": "ABSTAIN",
+      "confidence": 0.8494509426434564,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 204,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.4887678623199463,
+        -0.00035065223346464336,
+        -0.00037674958002753556
+      ],
+      "dataset": "squad2",
+      "group": "e0e9c1b00942a791f21d4d84c2985047c45f3e69d4a43439329f0a03c36f3f75",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "President",
+      "abstained": false,
+      "valid": true,
+      "id": "5a82458131013a001a335389",
+      "raw": "President",
+      "confidence": 0.5379506234146332,
+      "generated_tokens": 2,
+      "hit_token_limit": false,
+      "input_tokens": 319,
+      "token_ids": [
+        26137
+      ],
+      "token_logprobs": [
+        -0.6199885010719299
+      ],
+      "dataset": "squad2",
+      "group": "a314db2abd80831cb1dd0b897e40dbdfe8b9581f7f7fcc78bbeadcf5387d89bb",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "New Collegiate Division",
+      "abstained": false,
+      "valid": true,
+      "id": "57285213ff5b5019007da183",
+      "raw": "New Collegiate Division",
+      "confidence": 0.775372601072354,
+      "generated_tokens": 5,
+      "hit_token_limit": false,
+      "input_tokens": 170,
+      "token_ids": [
+        3564,
+        56565,
+        6493,
+        14489
+      ],
+      "token_logprobs": [
+        -0.6359828114509583,
+        -0.10832493752241135,
+        -0.0029202932491898537,
+        -0.27041831612586975
+      ],
+      "dataset": "squad2",
+      "group": "ce2eeacc6827522ebbd6697ce69e3c55beec4e476763b232db0da53d627e9366",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "Dendritic cells",
+      "abstained": false,
+      "valid": true,
+      "id": "5729efab3f37b319004785cf",
+      "raw": "Dendritic cells",
+      "confidence": 0.8292464761600917,
+      "generated_tokens": 5,
+      "hit_token_limit": false,
+      "input_tokens": 179,
+      "token_ids": [
+        35,
+        408,
+        49208,
+        7761
+      ],
+      "token_logprobs": [
+        -0.6123967170715332,
+        -0.0018186711240559816,
+        -0.0012700833613052964,
+        -0.1334659308195114
+      ],
+      "dataset": "squad2",
+      "group": "835545721185c45eb240b5885c89523078762308bf812877fa20ea8badd1dcce",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad11186645df0001a2d0c01",
+      "raw": "ABSTAIN",
+      "confidence": 0.6363042868162282,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 168,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.3550885915756226,
+        -0.00022754464589525014,
+        -0.0009190387791022658
+      ],
+      "dataset": "squad2",
+      "group": "1a10ced916ac064f05f770ad0914687cbcf2870959d1012753e81b033904bc15",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a6ceb7a4eec6b001a80a6d0",
+      "raw": "ABSTAIN",
+      "confidence": 0.9862715934778351,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 199,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.04006636142730713,
+        -0.00024148885859176517,
+        -0.0011626873165369034
+      ],
+      "dataset": "squad2",
+      "group": "4cb08df8d00c330db23afb5af129580ac1c4437b39cc7557de63a8b111d7abe4",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad28614d7d075001a4298c2",
+      "raw": "ABSTAIN",
+      "confidence": 0.9474220139151387,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 169,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.16051675379276276,
+        -0.0010526598198339343,
+        -0.0004625442670658231
+      ],
+      "dataset": "squad2",
+      "group": "37c7853eb3100481bf8eb03dc20a277af3908ee8f3eb55e8315e451b7ed2d724",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "Spanish architect Enric Miralles in partnership with local Edinburgh Architecture firm RMJM which was led by Design Principal Tony Kettle.",
+      "abstained": false,
+      "valid": true,
+      "id": "572faec7b2c2fd1400568334",
+      "raw": "Spanish architect Enric Miralles in partnership with local Edinburgh Architecture firm RMJM which was led by Design Principal Tony Kettle.",
+      "confidence": 0.9291979344144178,
+      "generated_tokens": 26,
+      "hit_token_limit": false,
+      "input_tokens": 213,
+      "token_ids": [
+        61797,
+        11470,
+        2925,
+        2216,
+        14268,
+        95929,
+        304,
+        15305,
+        448,
+        2205,
+        40306,
+        37843,
+        7474,
+        30815,
+        89378,
+        892,
+        572,
+        6069,
+        553,
+        6982,
+        36309,
+        18528,
+        730,
+        47626,
+        13
+      ],
+      "token_logprobs": [
+        -0.31350231170654297,
+        -0.04072913900017738,
+        -0.02265208773314953,
+        -0.012549244798719883,
+        -0.003042475553229451,
+        -0.0028024944476783276,
+        -0.3416767120361328,
+        -0.00932646170258522,
+        -0.0010422994382679462,
+        -0.02313118241727352,
+        -0.01014186441898346,
+        -0.015844281762838364,
+        -0.005188808310776949,
+        -0.008848031051456928,
+        -0.011626698076725006,
+        -0.434442937374115,
+        -0.0010640918044373393,
+        -0.004413981456309557,
+        -0.000750617531593889,
+        -0.047386664897203445,
+        -0.004855270963162184,
+        -0.0036572017706930637,
+        -0.0030024233274161816,
+        -0.0002470903273206204,
+        -0.5139131546020508
+      ],
+      "dataset": "squad2",
+      "group": "06e886aacc94d738c65efee588174362a18838860a9be95343e59e88cf82c6e1",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.18181818181818182
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5737a84dc3c5551400e51f5a",
+      "raw": "ABSTAIN",
+      "confidence": 0.9277719355387528,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 186,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.2237042486667633,
+        -0.0004886387032456696,
+        -0.0007151191821321845
+      ],
+      "dataset": "squad2",
+      "group": "5bae1cf69d61dbf0b59d2020a2b8aaf2c59dfea5d8efc8e4b560e663cbaefcbd",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "by encoding their adjacency lists in binary",
+      "abstained": false,
+      "valid": true,
+      "id": "56e181d9e3433e1400422fa4",
+      "raw": "by encoding their adjacency lists in binary",
+      "confidence": 0.8533053323715791,
+      "generated_tokens": 8,
+      "hit_token_limit": false,
+      "input_tokens": 151,
+      "token_ids": [
+        1694,
+        11170,
+        862,
+        73849,
+        11469,
+        304,
+        7868
+      ],
+      "token_logprobs": [
+        -1.003298282623291,
+        -0.007921470329165459,
+        -0.004098350182175636,
+        -0.004515570122748613,
+        -0.08548848330974579,
+        -0.003543053288012743,
+        -0.0015997005393728614
+      ],
+      "dataset": "squad2",
+      "group": "5ef3de079d69dbfcbf3418f94ba50a6dbe082fa9d93ddac954bac3e8bdfae797",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.3333333333333333
+    },
+    {
+      "answer": "Red",
+      "abstained": false,
+      "valid": true,
+      "id": "5ad4cc135b96ef001a10a0f2",
+      "raw": "Red",
+      "confidence": 0.4850488189907869,
+      "generated_tokens": 2,
+      "hit_token_limit": false,
+      "input_tokens": 246,
+      "token_ids": [
+        6033
+      ],
+      "token_logprobs": [
+        -0.7235057353973389
+      ],
+      "dataset": "squad2",
+      "group": "2a2d7de23fc2703c161905cc08266edd06d7bee6136dd40821787bcb87036708",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "Fort Beauséjour",
+      "abstained": false,
+      "valid": true,
+      "id": "5ad3a16d604f3c001a3fe9e4",
+      "raw": "Fort Beauséjour",
+      "confidence": 0.9361355921243079,
+      "generated_tokens": 6,
+      "hit_token_limit": false,
+      "input_tokens": 295,
+      "token_ids": [
+        33280,
+        2823,
+        11855,
+        963,
+        29262
+      ],
+      "token_logprobs": [
+        -0.26893195509910583,
+        -0.05042456090450287,
+        -0.004383241757750511,
+        -0.0010636154329404235,
+        -0.005171374883502722
+      ],
+      "dataset": "squad2",
+      "group": "ac61ee33bbfbaddef1dc6828628cc2fc4f4972316e9fd55501c40fcc62475a94",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "Nuda",
+      "abstained": false,
+      "valid": true,
+      "id": "57265d86f1498d1400e8dd50",
+      "raw": "Nuda",
+      "confidence": 0.9588630169814756,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 221,
+      "token_ids": [
+        45,
+        8053
+      ],
+      "token_logprobs": [
+        -0.07357455790042877,
+        -0.010439549572765827
+      ],
+      "dataset": "squad2",
+      "group": "6a86cf0117278e97e947d4b42f0516d6f55fdec2dc5b293e4b77e48cf4269fde",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a0c677bf5590b0018dab3ee",
+      "raw": "ABSTAIN",
+      "confidence": 0.7483351959545981,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 207,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8683526515960693,
+        -0.000771939754486084,
+        -0.0005882440018467605
+      ],
+      "dataset": "squad2",
+      "group": "24fea2565633e4166a4a302ac559cbe556726d323a6ae3b67d380259c88732be",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "Principles of Geology",
+      "abstained": false,
+      "valid": true,
+      "id": "57268882f1498d1400e8e306",
+      "raw": "Principles of Geology",
+      "confidence": 0.9950345547243141,
+      "generated_tokens": 7,
+      "hit_token_limit": false,
+      "input_tokens": 169,
+      "token_ids": [
+        3533,
+        5706,
+        642,
+        315,
+        4229,
+        2449
+      ],
+      "token_logprobs": [
+        -0.018832217901945114,
+        -2.8967437174287625e-05,
+        -0.00014911970356479287,
+        -0.0009490515221841633,
+        -0.009631119668483734,
+        -0.00027640812913887203
+      ],
+      "dataset": "squad2",
+      "group": "c2c90d7474f65aafbfb0673b1e8914d12583f3a0ae7de9054f81c8cd079800fe",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "Pacific",
+      "abstained": false,
+      "valid": true,
+      "id": "5705e3f252bb89140068966a",
+      "raw": "Pacific",
+      "confidence": 0.9343684868372297,
+      "generated_tokens": 2,
+      "hit_token_limit": false,
+      "input_tokens": 277,
+      "token_ids": [
+        82615
+      ],
+      "token_logprobs": [
+        -0.06788439303636551
+      ],
+      "dataset": "squad2",
+      "group": "1fde3c0825f0073047b85448d0c82e4588739036d0d0e5cc25ef81a0eb7ba822",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "Zachęta National Gallery of Art",
+      "abstained": false,
+      "valid": true,
+      "id": "5733a2a9d058e614000b5f2a",
+      "raw": "Zachęta National Gallery of Art",
+      "confidence": 0.9881833262768088,
+      "generated_tokens": 9,
+      "hit_token_limit": false,
+      "input_tokens": 164,
+      "token_ids": [
+        57,
+        610,
+        5156,
+        2565,
+        5055,
+        19295,
+        315,
+        5166
+      ],
+      "token_logprobs": [
+        -0.024613849818706512,
+        -0.012028186582028866,
+        -0.00033968876232393086,
+        -0.0002087136817863211,
+        -0.04156188666820526,
+        -0.004643728025257587,
+        -0.004874845035374165,
+        -0.0068254657089710236
+      ],
+      "dataset": "squad2",
+      "group": "96487eda760f5bfa959c6a45ae9719d65ff38f88506a3c48debe04c7539f2c27",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "56e1aff7cd28a01900c67a69",
+      "raw": "ABSTAIN",
+      "confidence": 0.8129749227016874,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 248,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6198152303695679,
+        -0.0005631053354591131,
+        -0.00078671018127352
+      ],
+      "dataset": "squad2",
+      "group": "b1883919e17ff672ebc5c8754b9babd683410134d88304f2048788353467a297",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "St. Bartholomew's Day massacre",
+      "abstained": false,
+      "valid": true,
+      "id": "57107e6ca58dae1900cd69f3",
+      "raw": "St. Bartholomew's Day massacre",
+      "confidence": 0.9297818342360484,
+      "generated_tokens": 10,
+      "hit_token_limit": false,
+      "input_tokens": 180,
+      "token_ids": [
+        623,
+        13,
+        88664,
+        337,
+        316,
+        365,
+        594,
+        6059,
+        48252
+      ],
+      "token_logprobs": [
+        -0.4316014051437378,
+        -0.020503360778093338,
+        -0.019051307812333107,
+        -0.0021398996468633413,
+        -0.00026425207033753395,
+        -0.0014035383937880397,
+        -0.00779207656159997,
+        -0.0036797686479985714,
+        -0.16881215572357178
+      ],
+      "dataset": "squad2",
+      "group": "9736b7ea7cd39c4bc1162efd0078ab91cd174f8fc5b3866084cab54568d1a565",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "one-fifth",
+      "abstained": false,
+      "valid": true,
+      "id": "571099b2b654c5140001f9b4",
+      "raw": "one-fifth",
+      "confidence": 0.9668165409812796,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 189,
+      "token_ids": [
+        603,
+        2220,
+        57610
+      ],
+      "token_logprobs": [
+        -0.06939586251974106,
+        -0.029155928641557693,
+        -0.002687772735953331
+      ],
+      "dataset": "squad2",
+      "group": "465f3a788653969dc5843bdf05150f974f547770065e89d57e06c202b8273776",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5733d13e4776f419006612c4",
+      "raw": "ABSTAIN",
+      "confidence": 0.7089946975632894,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 299,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -1.030710220336914,
+        -0.0004985281848348677,
+        -0.0005129451747052372
+      ],
+      "dataset": "squad2",
+      "group": "ac61ee33bbfbaddef1dc6828628cc2fc4f4972316e9fd55501c40fcc62475a94",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "pastoral fields",
+      "abstained": false,
+      "valid": true,
+      "id": "5729feaf6aef05140015518a",
+      "raw": "pastoral fields",
+      "confidence": 0.6845956153146926,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 253,
+      "token_ids": [
+        52420,
+        9819,
+        5043
+      ],
+      "token_logprobs": [
+        -0.5636798143386841,
+        -0.40272024273872375,
+        -0.17038081586360931
+      ],
+      "dataset": "squad2",
+      "group": "3895e66f384dc9afdd15ffe1c33b4044506755bd22d33e8c94583b00ed06854d",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    }
+  ]
+}

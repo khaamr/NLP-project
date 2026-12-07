@@ -1,0 +1,921 @@
+{
+  "identity": {
+    "registration": "faefe2f9bb1d3f3270009d803c57576f037a3548dda695699b8105415d6e3892",
+    "adapter": {
+      "adapter_config.json": "5231f22b5bf902d0694f020a0f7886903ac4e35c6aaaa4177c0c917092df7a1f",
+      "adapter_model.safetensors": "b1607cfb965b55ca40db8428c993f532b716fb148df685afa367bf1c0a51d95b"
+    },
+    "method": "dpo"
+  },
+  "prompt": "abstention",
+  "predictions": [
+    {
+      "answer": "Grand Canal d'Alsace",
+      "abstained": false,
+      "valid": true,
+      "id": "572f64ccb2c2fd14005680ba",
+      "raw": "Grand Canal d'Alsace",
+      "confidence": 0.9558846071840195,
+      "generated_tokens": 7,
+      "hit_token_limit": false,
+      "input_tokens": 167,
+      "token_ids": [
+        40151,
+        52648,
+        294,
+        6,
+        76868,
+        578
+      ],
+      "token_logprobs": [
+        -0.1701972335577011,
+        -0.005983416922390461,
+        -0.013914719223976135,
+        -0.03662760928273201,
+        -0.04340772330760956,
+        -0.0005777596961706877
+      ],
+      "dataset": "squad2",
+      "group": "d2a2405509f89d50ca530b173f9cfa53b587151a7df14dc0831f4e7b0a132adb",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad3c75a604f3c001a3ff046",
+      "raw": "ABSTAIN",
+      "confidence": 0.8968575752709868,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 193,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.32575976848602295,
+        -0.00030298411729745567,
+        -0.0005118728731758893
+      ],
+      "dataset": "squad2",
+      "group": "584f3e0b53ad471ed774b85bafb1bcb103872014ef751859a9d2170ef0b13f3b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "major part of the Internet backbone",
+      "abstained": false,
+      "valid": true,
+      "id": "5a552578134fea001a0e1993",
+      "raw": "major part of the Internet backbone",
+      "confidence": 0.730307174597264,
+      "generated_tokens": 7,
+      "hit_token_limit": false,
+      "input_tokens": 202,
+      "token_ids": [
+        36505,
+        949,
+        315,
+        279,
+        8031,
+        55427
+      ],
+      "token_logprobs": [
+        -1.4724013805389404,
+        -0.12702947854995728,
+        -0.013351202942430973,
+        -0.03257657587528229,
+        -0.22384168207645416,
+        -0.016539957374334335
+      ],
+      "dataset": "squad2",
+      "group": "4de28cbc201cea5346f39f7dca7b0ba2e34ba42603f55f94d2eb3ee8e023793f",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5728f2e26aef051400154898",
+      "raw": "ABSTAIN",
+      "confidence": 0.8841526947029312,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 200,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.367353230714798,
+        -0.000982278841547668,
+        -0.0010409895330667496
+      ],
+      "dataset": "squad2",
+      "group": "698730d8005e0b016081ec0d4e6ad22090ccdbccb4e028f155b0f346dc47ea56",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "random noise",
+      "abstained": false,
+      "valid": true,
+      "id": "57298ef11d0469140077952f",
+      "raw": "random noise",
+      "confidence": 0.7151300344488848,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 240,
+      "token_ids": [
+        11463,
+        11980
+      ],
+      "token_logprobs": [
+        -0.6488169431686401,
+        -0.021764829754829407
+      ],
+      "dataset": "squad2",
+      "group": "697b56b27d7b0ea65bf37203f2581443d1622213ae4c8c57bf37844cc487aa68",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5726219489a1e219009ac2d0",
+      "raw": "ABSTAIN",
+      "confidence": 0.8289832773272613,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 158,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5615922212600708,
+        -0.000504723924677819,
+        -0.0005689432728104293
+      ],
+      "dataset": "squad2",
+      "group": "c3e063b58dd288e80a70b1270dda3415db07151f95bf15c5acc7536204913546",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "VideoGuard UK",
+      "abstained": false,
+      "valid": true,
+      "id": "5a2c36c4bfd06b001a5aea68",
+      "raw": "VideoGuard UK",
+      "confidence": 0.8889869305872663,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 225,
+      "token_ids": [
+        10724,
+        20806,
+        6424
+      ],
+      "token_logprobs": [
+        -0.2504251301288605,
+        -0.012061047367751598,
+        -0.09053205698728561
+      ],
+      "dataset": "squad2",
+      "group": "f39b9ccf2eadbdb36e5c86e76a1a4054502a28cc4ecc37bdf94e9c39a471c535",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "Thomas Savery",
+      "abstained": false,
+      "valid": true,
+      "id": "57115b2850c2381900b54a7f",
+      "raw": "Thomas Savery",
+      "confidence": 0.9467780055799258,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 236,
+      "token_ids": [
+        41393,
+        20079,
+        722
+      ],
+      "token_logprobs": [
+        -0.14852140843868256,
+        -0.010539702139794827,
+        -0.005010785069316626
+      ],
+      "dataset": "squad2",
+      "group": "68cc7e443dab62acd50ead8d7c118537cf11388e2cd488044cf040b21f06c60c",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "57106185b654c5140001f8df",
+      "raw": "ABSTAIN",
+      "confidence": 0.7684732631040531,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 359,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7890474796295166,
+        -0.00024720950750634074,
+        -0.0007538337376900017
+      ],
+      "dataset": "squad2",
+      "group": "76a69efa5b44ac59ec611714b624dd900a527ebd441fa5d4b1077a0b18bdbd5b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad292f0d7d075001a429ad5",
+      "raw": "ABSTAIN",
+      "confidence": 0.8274489996720136,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 172,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.5674091577529907,
+        -0.00029094755882397294,
+        -0.0005233110277913511
+      ],
+      "dataset": "squad2",
+      "group": "037e1b3b1abe4922983061ba833be49ef7e06df5b7d75f2dbfa1e6bef420b333",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "Decision Time",
+      "abstained": false,
+      "valid": true,
+      "id": "5ad0309377cf76001a686dbf",
+      "raw": "Decision Time",
+      "confidence": 0.5665465934529481,
+      "generated_tokens": 3,
+      "hit_token_limit": false,
+      "input_tokens": 238,
+      "token_ids": [
+        74846,
+        4120
+      ],
+      "token_logprobs": [
+        -0.994276762008667,
+        -0.14211514592170715
+      ],
+      "dataset": "squad2",
+      "group": "d91531e24877b168a6563e18dbed82fb0db3eb067e565ef509e5a5639905fe98",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "60%",
+      "abstained": false,
+      "valid": true,
+      "id": "5ad01a6277cf76001a686a0c",
+      "raw": "60%",
+      "confidence": 0.7215642435880495,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 285,
+      "token_ids": [
+        21,
+        15,
+        4
+      ],
+      "token_logprobs": [
+        -0.4845748543739319,
+        -0.0004727914638351649,
+        -0.4939539432525635
+      ],
+      "dataset": "squad2",
+      "group": "1fde3c0825f0073047b85448d0c82e4588739036d0d0e5cc25ef81a0eb7ba822",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5acfa31377cf76001a685685",
+      "raw": "ABSTAIN",
+      "confidence": 0.8380838335409456,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 184,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.528645396232605,
+        -0.00042215018766000867,
+        -0.0008438840159215033
+      ],
+      "dataset": "squad2",
+      "group": "3243e4c3f26f22351bf8c52e8438c396a19b76af187bad37a4ca97532160e33d",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a3e4a34378766001a00254f",
+      "raw": "ABSTAIN",
+      "confidence": 0.898231568725036,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 222,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3209731876850128,
+        -0.0002992897352669388,
+        -0.0007096394547261298
+      ],
+      "dataset": "squad2",
+      "group": "e117936f33a37b1d7e89451fa0850df669debc5d22f3a2851f41d29d3030995b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "57379829c3c5551400e51f41",
+      "raw": "ABSTAIN",
+      "confidence": 0.7988102273395036,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 202,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.6727521419525146,
+        -0.0006472161621786654,
+        -0.0004962643142789602
+      ],
+      "dataset": "squad2",
+      "group": "7aa3c41e95ec3f91a2e6241e05c3d435913ef6549395e3a19ca6c397879a305c",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a6ceb164eec6b001a80a6c8",
+      "raw": "ABSTAIN",
+      "confidence": 0.9463524388542529,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 153,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.16385459899902344,
+        -0.0004894727608188987,
+        -0.0010765953920781612
+      ],
+      "dataset": "squad2",
+      "group": "673428db2413933cbe54551ca0f426547227c6870d0b452644c3e43e2faa5e4e",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5727ea45ff5b5019007d986e",
+      "raw": "ABSTAIN",
+      "confidence": 0.7740846988736827,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 170,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7672357559204102,
+        -0.0003328961320221424,
+        -0.0006532918778248131
+      ],
+      "dataset": "squad2",
+      "group": "c510ffd948b62d2e66c69cbbad6f3aaf252b777869459bb4bd91bd314d3c61c9",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a3e42de378766001a00252a",
+      "raw": "ABSTAIN",
+      "confidence": 0.8629315345521721,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 415,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.4413197934627533,
+        -0.00045193947153165936,
+        -0.0004880429187323898
+      ],
+      "dataset": "squad2",
+      "group": "41e21fa726a42940bf952e16ff6c966f65aef98539bfab9974b8f54fbaa8f53c",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "572a070c6aef0514001551c9",
+      "raw": "ABSTAIN",
+      "confidence": 0.7746704944009409,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 210,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.7638805508613586,
+        -0.0010026433737948537,
+        -0.001069331425242126
+      ],
+      "dataset": "squad2",
+      "group": "7e7a84f3e53d1a0e66add577d62a5f546843a0fad602c1934af6bce74153ff2b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5711619950c2381900b54ab0",
+      "raw": "ABSTAIN",
+      "confidence": 0.7191288331402466,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 193,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.9880439043045044,
+        -0.0005314130103215575,
+        -0.0005689432728104293
+      ],
+      "dataset": "squad2",
+      "group": "584f3e0b53ad471ed774b85bafb1bcb103872014ef751859a9d2170ef0b13f3b",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a2c3efbbfd06b001a5aea97",
+      "raw": "ABSTAIN",
+      "confidence": 0.9802336309078357,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 176,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.059034425765275955,
+        -0.0003083468764089048,
+        -0.0005502378917299211
+      ],
+      "dataset": "squad2",
+      "group": "30b0e064c3aca4d389caa6801b1bbf9dd1b6f813a453a0ce92bc1de3ed202a95",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "al-Gama'a al-Islamiyya",
+      "abstained": false,
+      "valid": true,
+      "id": "5acfec9277cf76001a686507",
+      "raw": "al-Gama'a al-Islamiyya",
+      "confidence": 0.9093584006940869,
+      "generated_tokens": 10,
+      "hit_token_limit": false,
+      "input_tokens": 251,
+      "token_ids": [
+        278,
+        12010,
+        3029,
+        25184,
+        452,
+        79978,
+        10606,
+        4807,
+        64
+      ],
+      "token_logprobs": [
+        -0.30668121576309204,
+        -0.0979929268360138,
+        -0.38761869072914124,
+        -0.021810436621308327,
+        -0.006722216960042715,
+        -0.006710612680763006,
+        -0.001291037304326892,
+        -0.0019875073339790106,
+        -0.02432919666171074
+      ],
+      "dataset": "squad2",
+      "group": "1d4e08e4500d4e7d4178927e436870a00d446eaa35f333647be4a3c5e47d153e",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "572fadcbb2c2fd140056832a",
+      "raw": "ABSTAIN",
+      "confidence": 0.9185182792103371,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 201,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.22753824293613434,
+        -0.0002611534437164664,
+        -0.027181023731827736
+      ],
+      "dataset": "squad2",
+      "group": "edee229cee4cf080a1cac0953d50a1b6db5b71876e083a25884535844a7e30cc",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a3e4e57378766001a002567",
+      "raw": "ABSTAIN",
+      "confidence": 0.8833673497144273,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 182,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.3710768520832062,
+        -0.0003047717036679387,
+        -0.0006607971154153347
+      ],
+      "dataset": "squad2",
+      "group": "e70fc06ba9ab686a435c00611cdb5be1a2772afabf16c26f218a90a992ce3e77",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "establishing relationships",
+      "abstained": false,
+      "valid": true,
+      "id": "57274e975951b619008f87fb",
+      "raw": "establishing relationships",
+      "confidence": 0.8177986990282715,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 138,
+      "token_ids": [
+        33400,
+        287,
+        11871
+      ],
+      "token_logprobs": [
+        -0.5909274220466614,
+        -0.00020001317898277193,
+        -0.012289750389754772
+      ],
+      "dataset": "squad2",
+      "group": "db7f043bea8c3ae53b5f17ad1d2466ebcdca95f8a31960816e0c24d9cb2cafac",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.5
+    },
+    {
+      "answer": "the collapse of fish stocks",
+      "abstained": false,
+      "valid": true,
+      "id": "5726431d271a42140099d7f8",
+      "raw": "the collapse of fish stocks",
+      "confidence": 0.5500657975216839,
+      "generated_tokens": 6,
+      "hit_token_limit": false,
+      "input_tokens": 251,
+      "token_ids": [
+        1782,
+        18179,
+        315,
+        7640,
+        22488
+      ],
+      "token_logprobs": [
+        -1.6172094345092773,
+        -1.2356657981872559,
+        -0.0179312601685524,
+        -0.07032187283039093,
+        -0.04745851457118988
+      ],
+      "dataset": "squad2",
+      "group": "7f75accf663d59c998893e7d8881c9407df5f03def38be598706225dc5ae7b6e",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 0,
+      "should_abstain": false,
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad49faaba00c4001a268e24",
+      "raw": "ABSTAIN",
+      "confidence": 0.9811445652132583,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 201,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.05555575340986252,
+        -0.00039283663500100374,
+        -0.001157805323600769
+      ],
+      "dataset": "squad2",
+      "group": "698730d8005e0b016081ec0d4e6ad22090ccdbccb4e028f155b0f346dc47ea56",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "increased settlement and deforestation",
+      "abstained": false,
+      "valid": true,
+      "id": "572a005f1d046914007796b8",
+      "raw": "increased settlement and deforestation",
+      "confidence": 0.88063718224842,
+      "generated_tokens": 7,
+      "hit_token_limit": false,
+      "input_tokens": 204,
+      "token_ids": [
+        42742,
+        1475,
+        17079,
+        323,
+        707,
+        96793
+      ],
+      "token_logprobs": [
+        -0.6225969195365906,
+        -9.775113539944869e-06,
+        -0.061577167361974716,
+        -0.07512334734201431,
+        -0.0008155357209034264,
+        -0.0025346316397190094
+      ],
+      "dataset": "squad2",
+      "group": "22a8092c42faa51f3d6dbe3ed281515ca4a9627a0e1ba161e0cb10299afcec3e",
+      "invalid_reason": null,
+      "accepted": true,
+      "correct": 1,
+      "should_abstain": false,
+      "token_f1": 1.0
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad25c69d7d075001a428ea5",
+      "raw": "ABSTAIN",
+      "confidence": 0.9830540915633396,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 351,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.050388630479574203,
+        -0.00023135847004596144,
+        -0.000653411028906703
+      ],
+      "dataset": "squad2",
+      "group": "4aa10fb153da782c2edd4f946166fda375f96bec7cbc6a0f6d1c151025787eca",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad2454cd7d075001a428a95",
+      "raw": "ABSTAIN",
+      "confidence": 0.970584527443219,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 182,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.08880867809057236,
+        -0.00015841660206206143,
+        -0.0006032554083503783
+      ],
+      "dataset": "squad2",
+      "group": "9736b7ea7cd39c4bc1162efd0078ab91cd174f8fc5b3866084cab54568d1a565",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5a67b94bf038b7001ab0c446",
+      "raw": "ABSTAIN",
+      "confidence": 0.7647087998052479,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 179,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.8030680418014526,
+        -0.0004215544031467289,
+        -0.001290918211452663
+      ],
+      "dataset": "squad2",
+      "group": "f396280baabc232b2dbd56220ead1c5d4dcf5e8af7a80222042b7a3a4d987f4a",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    },
+    {
+      "answer": "",
+      "abstained": true,
+      "valid": true,
+      "id": "5ad10e0f645df0001a2d0b72",
+      "raw": "ABSTAIN",
+      "confidence": 0.9530400471217623,
+      "generated_tokens": 4,
+      "hit_token_limit": false,
+      "input_tokens": 181,
+      "token_ids": [
+        1867,
+        784,
+        6836
+      ],
+      "token_logprobs": [
+        -0.14328399300575256,
+        -0.000289159914245829,
+        -0.0007219092221930623
+      ],
+      "dataset": "squad2",
+      "group": "ef012a508c71706fbc3911158abf7b8fd6080d7533d4072dc26dac90ce4584ac",
+      "invalid_reason": null,
+      "accepted": false,
+      "correct": 0,
+      "should_abstain": true
+    }
+  ]
+}

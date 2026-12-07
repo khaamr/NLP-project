@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "summary_source_hashes": 44,
+    "evaluation_predictions": 23040,
+    "generation_chunks": 816,
+    "per_run_metric_rows": 60,
+    "mining_predictions": 3072,
+    "preference_pairs": 1166,
+    "adapters": 18,
+    "adapter_hashes": 36,
+    "aggregate_rows": 24,
+    "risk_coverage_seed_blocks": 6,
+    "primary_bootstrap_contrasts": 30,
+    "cross_size_context_bootstrap_contrasts": 6
+  },
+  "registration_sha256": "faefe2f9bb1d3f3270009d803c57576f037a3548dda695699b8105415d6e3892",
+  "frozen_code_hashes": 15,
+  "scope": "saved-record replay; raw source texts and base weights unavailable; no independent exact-match rescoring, reference logprob recomputation, article-group bootstrap or GPU inference in this environment",
+  "article_intervals": "original Colab results retained; cross-size point estimates checked, article grouping not independently reconstructed",
+  "pair_validation": "pair provenance, type, rejection, counts and stored log probabilities checked; gold answer spans not independently checked",
+  "registered_environment": {
+    "python": "3.13.16",
+    "device": "cuda",
+    "dtype": "float32",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "matmul_precision": "highest",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.51.3",
+      "peft": "0.15.2",
+      "tokenizers": "0.21.4",
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "accelerate": "1.16.0",
+      "scikit-learn": "1.6.1"
+    }
+  }
+}
