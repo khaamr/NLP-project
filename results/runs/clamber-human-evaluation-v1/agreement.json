@@ -1,0 +1,145 @@
+{
+  "items": 46,
+  "unique_requests": 32,
+  "raters": [
+    "Amira",
+    "Vlad",
+    "Victoria"
+  ],
+  "ratings": 138,
+  "unanimous": 41,
+  "majority_2_of_3": 5,
+  "all_different": 0,
+  "mean_pairwise_agreement": 0.927536231884058,
+  "fleiss_kappa": 0.8056885384398763,
+  "ordinal_krippendorff_alpha": 0.9036666043322424,
+  "majority_counts": {
+    "narrowing": 4,
+    "resolving": 6,
+    "unhelpful": 36
+  },
+  "previous_assistant_agrees_with_majority": 41,
+  "matched_ambiguous_pairs": 14,
+  "matched_ordinal_improved": 7,
+  "matched_ordinal_same": 7,
+  "matched_ordinal_worse": 0,
+  "pairwise": [
+    {
+      "rater_1": "Amira",
+      "rater_2": "Vlad",
+      "matches": 44,
+      "n": 46,
+      "raw_agreement": 0.9565217391304348,
+      "cohen_kappa": 0.8755074424898511
+    },
+    {
+      "rater_1": "Amira",
+      "rater_2": "Victoria",
+      "matches": 42,
+      "n": 46,
+      "raw_agreement": 0.9130434782608695,
+      "cohen_kappa": 0.7788461538461539
+    },
+    {
+      "rater_1": "Vlad",
+      "rater_2": "Victoria",
+      "matches": 42,
+      "n": 46,
+      "raw_agreement": 0.9130434782608695,
+      "cohen_kappa": 0.7702871410736579
+    }
+  ],
+  "confusion_matrices": [
+    {
+      "rater_1": "Amira",
+      "rater_2": "Vlad",
+      "labels": [
+        "unhelpful",
+        "narrowing",
+        "resolving"
+      ],
+      "matrix": [
+        [
+          36,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "rater_1": "Amira",
+      "rater_2": "Victoria",
+      "labels": [
+        "unhelpful",
+        "narrowing",
+        "resolving"
+      ],
+      "matrix": [
+        [
+          34,
+          2,
+          0
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "rater_1": "Vlad",
+      "rater_2": "Victoria",
+      "labels": [
+        "unhelpful",
+        "narrowing",
+        "resolving"
+      ],
+      "matrix": [
+        [
+          34,
+          3,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ]
+    }
+  ],
+  "provenance": {
+    "source_archive": "NLP-project-main (9).zip",
+    "summary_sha256": "676a82cc5e68b67eeb50ab9a0bc67aa4f52a920f4254b95915a79a6ec6fd9cfa",
+    "source_prediction_sha256": "25109f28cf3e96ed2a634d8c03ce404b32749b51d4d00448397279051dd535c1",
+    "registration_sha256": "c68c929513259372e4efb8f10b3387469a105190237115e106d5394fe0f79147",
+    "annotation_sha256": {
+      "Amira": "06de6196abb74cbd676026e6cddc05a2de4c929ff632de350ed4f0458dfec770",
+      "Vlad": "6a41b603f4d0f795eee24ceb66abf349bf7ae077889af0f518214da2b39a065f",
+      "Victoria": "ad0c10863457adb496c60977e78ea5d85ab8c855f957b950d14c69ecc5adae69"
+    },
+    "coordinator_key": "not supplied; mapping independently reconstructed from frozen summary and deterministic review IDs",
+    "verification": "All visible fields match both original blank CSVs; metadata and generated text match all 46 frozen asks; source dataset not re-downloaded; independence not verifiable from files."
+  }
+}
