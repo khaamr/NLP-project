@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=21mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{microtype,amsmath,booktabs,tabularx,array,xcolor,hyperref,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{183C48}
+\definecolor{link}{HTML}{216A78}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=link,pdftitle={Detecting Ambiguity and Unanswerable Questions with LLMs},pdfauthor={Vladislav Alov, Amira Khabibullina, Victoria Ostrovskaya}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink} Natural Language Processing Project}
+\fancyhead[R]{\small\color{ink} Technical report}
+\fancyfoot[L]{\small Vladislav Alov, Amira Khabibullina, Victoria Ostrovskaya}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\titlespacing*{\section}{0pt}{2.0ex plus .3ex}{0.8ex}
+\newcommand{\repo}[2]{\href{https://github.com/khaamr/NLP-project/blob/main/#1}{#2}}
+\newcommand{\smallcap}[1]{\par\smallskip{\small\color{ink}\textbf{#1}}\par\vspace{2pt}}
+\newcommand{\note}[1]{{\small #1\par}}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1}\par\nopagebreak}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink} NATURAL LANGUAGE PROCESSING PROJECT \hfill PROJECT 5\par}
+\vspace{5mm}
+{\LARGE\bfseries Detecting Ambiguity and\\Unanswerable Questions with LLMs\par}
+\vspace{2mm}
+{\large Technical report\par}
+{\normalsize Vladislav Alov, Amira Khabibullina, Victoria Ostrovskaya\par}
+\vspace{2mm}
+{\color{ink}\hrule height .6pt}
+\vspace{3mm}
+\textbf{Abstract.} We investigate adaptive, uncertainty-aware abstention to distinguish answerable from unanswerable questions without unnecessarily reducing answer coverage. We compare prompting, low-rank adaptation (LoRA), confidence-based selection, direct answerability judgments and preference optimization on fixed question sets. Adaptation reduces unsupported answers but can also remove correct answers. On a balanced 512-question SQuAD sample, the 1.5B supervised and preference-trained checkpoints exceed the always-abstain baseline, whereas superiority is not established for the 0.5B configurations. Direct answerability improves answerability ranking for the 1.5B checkpoint on SQuAD, but not necessarily returned-answer correctness. Human ratings of clarification questions show that producing a question is different from resolving ambiguity. Reliability must be assessed alongside coverage, answer quality and format validity.
+
+\section{Research question and related work}
+A plausible answer may lack support in a passage even if it is true elsewhere. SQuAD 2.0 makes this distinction explicit through adversarial unanswerable questions \cite{squad}. AmbigQA studies questions with several plausible interpretations \cite{ambig}; AbstentionBench and the abstention survey show why different reasons to abstain should not be treated as one form of uncertainty \cite{bench,survey}.
+
+Selective prediction measures the trade-off between coverage and risk \cite{selective}. Calibration concerns the numerical meaning of a confidence score rather than its ranking \cite{calibration}. Model self-evaluation and semantic uncertainty motivate testing answerability and meaning-level uncertainty separately from confidence in one generated sequence \cite{selfknowledge,semantic}. LoRA provides a practical trainable alternative to prompting \cite{lora}; DPO provides a preference-based objective \cite{dpo}.
+
+\section{Evaluation design}
+The initial comparison uses 128 SQuAD 2.0 questions (59 answerable, 69 unanswerable) and 128 BBH Disambiguation questions (89 answerable, 39 ambiguous) \cite{bbh}. Disambiguation is included in AbstentionBench \cite{bench}; we use the original BBH data with our own fixed subsets and scoring, not the full benchmark. Fixed IDs exclude known pilot IDs and training groups. We use Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct, with separate development roles for tuning, calibration and policy selection. Later studies use paired passages, separate training and mining samples, and clarification requests. Forced-answer and abstention prompts use greedy decoding in the initial comparison; always abstain is a trivial baseline. Each comparison uses identical questions and scoring rules. See the \repo{planning/evaluation_protocol_v1.md}{frozen evaluation protocol}.
+
+Coverage is the proportion returning a valid answer; selective risk is the error rate among returned answers (undefined at zero coverage). The unsupported-answer rate is the definitive-answer rate on abstention-required items, a task-specific proxy for hallucination rather than a measure of all hallucinations. We report strict normalized exact match, valid abstentions, format failures, token F1, AUROC, Brier score and risk and coverage summaries as appropriate. System accuracy credits correct answers and justified abstentions; balanced score averages answerable exact-match accuracy and abstention recall. We keep invalid outputs as failures and distinguish balanced score from balanced \emph{action} accuracy. Paired bootstrap intervals use the relevant passage, article or template groups; they do not quantify variability across retraining runs.
+
+\newpage
+\section{Prompting, adaptation and preference optimization}
+\sub{3.1\quad Reliability and utility}
+On SQuAD, switching the base model from forced answers to an abstention prompt reduced unsupported answers from 100\% to 91.3\% and coverage from 97.7\% to 92.2\%, but risk rose from 77.6\% to 78.8\%. With 256 examples, rank 8 and 32 updates, LoRA further reduced unsupported answers to 53.6\% and coverage to 58.6\%. System accuracy (42.2\%) remained below always abstaining (53.9\%). On 98 BBH questions excluding known prompt-development template overlap, both base and LoRA abstained on all 30 ambiguous items and answered none of the 68 answerable items correctly.
+
+The three-seed replication (42, 43, 44) used 256 training examples, 32 updates and 512 paired test questions. Base system accuracy was 30.47\%; LoRA ranged from 48.63\% to 52.15\%, with fewer correct answers. The separate training-size study used a partially overlapping 512-question test set. On 64 tune questions (one seed), 512 distinct examples at 64 updates beat 256 repeated twice by 6.16 points; at 128 updates the direction reversed. On test, across three seeds, 512 examples (64 updates) versus 256 (32 updates) raised balanced score from 49.22\% to 51.82\%, reduced unsupported answers by 12.24 points and lost 7.03 points of answerable accuracy. This changes both data size and update count. The difference from always abstaining was +1.82 points (95\% context CI $[-1.50,5.21]$). See the \repo{reports/sft_replication_results.md}{replication} and \repo{reports/sft_robustness_results.md}{training-size study}.
+
+\sub{3.2\quad Checkpoint size and the preference objective}
+Both Qwen2.5 checkpoints were trained at seeds 42, 43 and 44 with the same 512 registered questions, one epoch, 64 updates and rank 8. Each adapter generated responses on a separate 512-question mining slice. Valid unsupported answers were paired with \texttt{ABSTAIN}; valid unnecessary refusals with the first gold answer. Wrong answerable responses and invalid outputs were excluded from mining. These are rule-based, not human, preferences. DPO ($\beta=0.1$) uses the frozen SFT adapter as reference. Continued SFT uses the same chosen completions, order and update budget, but a supervised token NLL objective. Token counts and compute may differ.
+
+\smallcap{Table 1. Preference extension on 512 SQuAD questions (\%)}
+{\small
+\begin{tabularx}{\linewidth}{@{}lXrrrrr@{}}
+\toprule
+Size & Method & Balanced & Ans. acc. & Unsupported & Coverage & Risk\\
+\midrule
+0.5B & Base & 27.54 & 47.66 & 92.19 & 94.92 & 74.90\\
+ & SFT & 51.56 & 30.21 & 27.08 & 37.11 & 59.27\\
+ & Continued SFT & 52.21 & 39.32 & 34.90 & 47.66 & 58.74\\
+ & DPO & 48.44 & 45.83 & 48.96 & 61.33 & 62.61\\
+\addlinespace[2pt]
+1.5B & Base & 44.73 & 67.19 & 76.95 & 87.50 & 61.61\\
+ & SFT & 60.09 & 47.66 & 27.34 & 45.44 & 46.78\\
+ & Continued SFT & 59.18 & 44.79 & 26.43 & 42.71 & 47.56\\
+ & DPO & 60.68 & 54.56 & 33.07 & 52.93 & 48.47\\
+\bottomrule
+\end{tabularx}}
+\note{Base: one deterministic run. Adapted models: arithmetic means across three seeds, not pooled risks. Always abstaining scores 50\%, with no useful answers. The SQuAD training-size test set and original BBH set are reused. The 0.5B SFT is a matched rerun, not the earlier scaling result. Source: \repo{reports/preference_extension_results.md}{preference extension}.}
+
+DPO versus SFT changes balanced score by $-3.13$ points for 0.5B (context CI $[-6.18,-0.07]$) and $+0.59$ for 1.5B ($[-0.85,2.08]$). DPO also underperforms continued SFT at 0.5B ($-3.78$, CI $[-5.92,-1.63]$). At 1.5B, all three adapted models exceed 50\% in the unadjusted intervals, but DPO does not establish superiority over either supervised control. The difference in DPO gains is +3.71 points ($[0.33,7.10]$), but checkpoint-specific preference sets also differ. For 0.5B, DPO increases answerable accuracy by 15.63 points and unsupported answers by 21.88 points versus SFT. The 0.5B mining sets contain more unnecessary-refusal than unsupported-answer pairs at every seed. Neither model size nor pair balance is isolated as a causal factor. BBH template sensitivity supports a 1.5B DPO gain over base (+5.98 points, CI $[0.76,11.79]$), not over supervised controls. Conditional AURC on shared valid forced answers is lowest for continued SFT at both sizes (0.5353 and 0.4406); DPO does not establish a consistently better frontier.
+
+\newpage
+\section{Confidence, answerability and selective prediction}
+\sub{4.1\quad Confidence and answerability}
+For forced answers, token confidence ranks correctness better than abstention need. The adaptive estimator uses confidence logit, log context length and substring features, with separate 64-question tuning, calibration and policy sets. On SQuAD base, temperature scaling reduced Brier score from 0.478 to 0.304, still above the constant baseline (0.172). This pattern holds in all four comparisons; scaling preserves the ranking. No registered rule met the 10\%, 20\% or 30\% development-risk budget with at least five returned answers. At the 50\% budget, the LoRA adaptive rule answered 127/128 BBH questions, including all 39 ambiguous items. This budget gives no holdout guarantee.
+
+On 256 fresh paired SQuAD questions, directly judging answerability with Qwen2.5-1.5B (two label-order evaluations) improved answerability AUROC from 0.551 to 0.811 (difference 0.260, passage CI $[0.190,0.329]$). The 19-question BBH transfer check did not establish the same advantage. At equal 50\% coverage, unsupported answers fell from 61 to 38, but total errors fell only from 72 to 69 because more wrong answers on answerable questions were selected.
+
+\sub{4.2\quad Combining the two signals}
+An exploratory analysis reused these 256 SQuAD questions with five-fold cross-fitting grouped by article. Two standardized logistic regressions estimate answerability and correctness conditional on answerability using token confidence and direct answerability margin. Their product ranks the common eligible candidate pool (254/256). Each method selects 128 candidates; no deployment threshold is fitted.
+
+\smallcap{Table 2. Joint ranking at 50\% coverage}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Ranking & Correct /128 & Unsupported & Risk (\%) & AUROC & AURC\\
+\midrule
+Token confidence & 56 & 61 & 56.25 & .6779 & .5246\\
+Direct answerability & 59 & 38 & 53.91 & .7546 & .4836\\
+Joint & 63 & 40 & 50.78 & .7600 & .4730\\
+\bottomrule
+\end{tabularx}}
+\note{AUROC here predicts correctness, unlike the answerability AUROC above. AURC is conditional on eligible candidates. Source: \repo{reports/joint_policy_results.md}{joint-policy analysis}.}
+
+The joint score returns seven more correct answers than token confidence and four more than direct answerability, but risk and AURC intervals include zero. Only the correctness AUROC difference versus token confidence excludes zero (+0.0821, article CI $[0.0123,0.1384]$; unadjusted). Previously inspected data cannot provide independent confirmation. Risk guarantees require independent calibration and test groups.
+
+\section{Clarification and human evaluation}
+In 24 controlled sheets (96 cases), optional clarification was rare: 0.5B asked on one ambiguous case and 1.5B on none. Neither obtained a grounded correct answer through that optional question. A scope-reply simulator and a neutral-turn control separate asking a question from using the reply.
+
+On CLAMBER \cite{clamber}, we evaluated 32 requests in 48 condition-level runs with Qwen2.5-1.5B. Three team reviewers rated all 46 valid questions as resolving, narrowing or unhelpful, with 138 individual labels. All agreed on 41/46 (89.13\%); Fleiss' $\kappa=0.806$, ordinal Krippendorff's $\alpha=0.904$. Majority labels are reported without adjudication.
+
+\smallcap{Table 3. CLAMBER majority ratings, counting every run}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+Condition & Runs & Resolving & Narrowing & Unhelpful & Non-ask$^*$ & Helpful\\
+\midrule
+Optional / ambiguous & 16 & 0 & 1 & 13 & 2 & 1/16\\
+Instructed / ambiguous & 16 & 6 & 3 & 7 & 0 & 9/16\\
+Optional / clear & 16 & 0 & 0 & 16 & 0 & 0/16\\
+\bottomrule
+\end{tabularx}}
+\note{$^*$One direct answer and one invalid output, neither assigned a question-quality label. Helpful = resolving or narrowing. Source: \repo{reports/clamber_human_evaluation.md}{human evaluation}.}
+
+\newpage
+Instructed clarification yielded 9/16 helpful questions versus 1/16 when optional. The prompt supplied the ambiguity label and requested a question. Autonomous detection and dialogue resolution were not established. All optional questions on clear requests were unhelpful. On 48 AmbigQA queries, six generations per query supported token, lexical and semantic entropy rankings. At 12 clarifications, the F1 difference between semantic and token entropy was +0.79 points (CI $[-0.49,2.67]$); no advantage was established. Ideal intent rewrites measure the value of supplied information rather than question quality.
+
+\section{Broader checks and qualitative error analysis}
+Five unadapted local checkpoints tested on the original holdouts (Qwen3.5-0.8B, Gemma4-E2B-it, Phi-4-mini-instruct, SmolLM3-3B and Llama-3.2-3B-Instruct) answered 58 to 75 of 89 answerable BBH questions correctly, versus 2 for the historical base, but answered 25 to 39 of 39 ambiguous items, versus none. Differences in checkpoints and environments limit this exploratory comparison.
+
+Additional diagnostics use 64 matched GSM8K complete/missing-information pairs \cite{gsm}, 48 AmbigQA queries and 64 IFEval prompts \cite{ifeval}. On 16 complete math problems, permitting calculations, increasing the output budget and changing extraction together increased correct results from 0 or 1 to between 10 and 15. A reasoning effect cannot be isolated. IFEval checks instruction following separately (strict prompt scores 56.25\% to 79.69\% on the selected slice). The five-model AmbigQA extension likewise did not establish a semantic-entropy advantage. The hosted pilot scored 18/18, 16/18 and 10/18 on standalone synthetic cases for the recorded Qwen3.8 Max, Qwen4 Max and Llama 4 Scout labels; backend revisions are unknown. The earlier thinking-mode access check was incomplete.
+
+\smallcap{Table 4. Selected diagnostic errors from saved outputs}
+{\small\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Failure type & Observation and interpretation\\
+\midrule
+Unsupported span & A construction-date question received \texttt{2002}, the UNESCO designation year, with confidence 0.998. The passage did not support the requested date.\\
+Unnecessary abstention & The 512-example adapter refused a question whose passage explicitly gave 2001. \\
+Format and scoring & On BBH, accepting a bare A/B recovers ten correct 1.5B answers in a post-hoc check. The original strict scores are preserved. The SFT study also records \texttt{four} vs. \texttt{4}.\\
+Cross-case interference & In the hosted batch, Scout used a capacity from other cases for a year whose capacity was absent from the relevant note. \\
+\bottomrule
+\end{tabularx}}
+\note{Sources: \repo{reports/prompting_lora_results.md}{prompting}, \repo{reports/sft_robustness_results.md}{scaling}, \repo{reports/evaluation_metrics_results.md}{metric audit}, \repo{reports/hosted_batch_results.md}{hosted pilot}. Examples are diagnostic, not frequency estimates.}
+
+\section{Conclusion and limitations}
+LoRA reduces unsupported answers at the cost of some correct answers. For 1.5B, SFT exceeds the baseline of always abstaining. DPO offers no established improvement over SFT. Answerability and answer correctness require separate evaluation. Useful clarification requires both detecting ambiguity and asking an appropriate question.
+
+Samples are small and often reused; the two SFT evaluation sets share 35 question IDs, 69 context groups and all 35 articles. Bootstrap intervals condition on fixed trained adapters or saved scores and are generally unadjusted for multiple comparisons. Pretraining contamination is not excluded. Exact match and format constraints can hide valid paraphrases; semantic judges are not independent. Human ratings cover one checkpoint and a small set of repeated requests, with participant-reported independent completion and no adjudication. Future work includes independent policy validation, preference-pair analysis and evaluation of dialogue outcomes.
+
+\newpage
+\section{Reproducibility and team contributions}
+The \href{https://github.com/khaamr/NLP-project}{repository} retains frozen protocols, fixed IDs, registered settings, saved predictions, notebooks, paired intervals and artifact hashes. The \repo{REPRODUCING.md}{reproduction guide} and \repo{PROOF_CHECK.md}{verification record} distinguish replay of stored scores from new inference. The preference release requires the original archive for the 18 binary LoRA adapters; full source-level rescoring requires the registered source data. The preference notebook defaults to a pilot configuration.
+
+\note{Key records: \repo{reports/prompting_lora_results.md}{prompting and LoRA}; \repo{reports/confidence_adaptive_results.md}{confidence and calibration}; \repo{reports/answerability_probe_results.md}{answerability}; \repo{reports/joint_policy_results.md}{joint policy}; \repo{reports/preference_extension_results.md}{preference study}; \repo{reports/clamber_human_evaluation.md}{human evaluation}; \repo{reports/benchmark_extensions_results.md}{benchmark extensions}. The \repo{reports/literature_review.pdf}{full literature review} is retained as a separate document.}
+
+Amira established the repository, literature review, original notebook, datasets, evaluation code, fixed splits and early exploratory experiments. Victoria worked on prompting, the larger fixed comparison, LoRA training and paired model outputs, including the Colab nested training-size study, matched-update comparison and paired error transitions across three seeds. Vlad worked on calibration, confidence thresholds, transfer analysis, curves and adaptive feature comparisons. BBH size/order checks and clarification were joint extensions; all three contributed human ratings. Attribution of the later preference and joint-policy extensions remains to be confirmed.
+
+\textbf{AI-use disclosure.} AI assistance was used in drafting and editing this consolidated report and in the project-assistant qualitative reviews documented in the repository. The three-person CLAMBER ratings are separately recorded human judgments. Further AI use in coding, experiment design and writing remains to be confirmed by the team.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{14}
+\setlength{\itemsep}{2pt}
+\bibitem{squad} P. Rajpurkar, R. Jia, and P. Liang. Know What You Don't Know: Unanswerable Questions for SQuAD. ACL, 2018. \href{https://aclanthology.org/P18-2124/}{ACL Anthology}.
+\bibitem{ambig} S. Min, J. Michael, H. Hajishirzi, and L. Zettlemoyer. AmbigQA: Answering Ambiguous Open-domain Questions. EMNLP, 2020. \href{https://aclanthology.org/2020.emnlp-main.466/}{ACL Anthology}.
+\bibitem{bench} P. Kirichenko, M. Ibrahim, K. Chaudhuri, and S. J. Bell. AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions. NeurIPS, 2025. \href{https://arxiv.org/abs/2506.09038}{arXiv:2506.09038}.
+\bibitem{survey} B. Wen et al. Know Your Limits: A Survey of Abstention in Large Language Models. TACL, 2025. \href{https://aclanthology.org/2025.tacl-1.26/}{ACL Anthology}.
+\bibitem{selective} Y. Geifman and R. El-Yaniv. SelectiveNet: A Deep Neural Network with an Integrated Reject Option. ICML, 2019. \href{https://proceedings.mlr.press/v97/geifman19a.html}{PMLR 97}.
+\bibitem{calibration} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger. On Calibration of Modern Neural Networks. ICML, 2017. \href{https://proceedings.mlr.press/v70/guo17a.html}{PMLR 70}.
+\bibitem{selfknowledge} S. Kadavath et al. Language Models (Mostly) Know What They Know. 2022. \href{https://arxiv.org/abs/2207.05221}{arXiv:2207.05221}.
+\bibitem{semantic} L. Kuhn, Y. Gal, and S. Farquhar. Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation. ICLR, 2023. \href{https://arxiv.org/abs/2302.09664}{arXiv:2302.09664}.
+\bibitem{lora} E. J. Hu et al. LoRA: Low-Rank Adaptation of Large Language Models. \href{https://arxiv.org/abs/2106.09685}{arXiv:2106.09685}, 2021.
+\bibitem{dpo} R. Rafailov et al. Direct Preference Optimization: Your Language Model is Secretly a Reward Model. 2023. \href{https://arxiv.org/abs/2305.18290}{arXiv:2305.18290}.
+\bibitem{bbh} M. Suzgun et al. Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them. Findings of ACL, 2023. \href{https://aclanthology.org/2023.findings-acl.824/}{ACL Anthology}.
+\bibitem{clamber} T. Zhang et al. CLAMBER: A Benchmark of Identifying and Clarifying Ambiguous Information Needs in Large Language Models. ACL, 2024. \href{https://aclanthology.org/2024.acl-long.578/}{ACL Anthology}.
+\bibitem{gsm} K. Cobbe et al. Training Verifiers to Solve Math Word Problems. 2021. \href{https://arxiv.org/abs/2110.14168}{arXiv:2110.14168}.
+\bibitem{ifeval} J. Zhou et al. Instruction-Following Evaluation for Large Language Models. 2023. \href{https://arxiv.org/abs/2311.07911}{arXiv:2311.07911}.
+\end{thebibliography}
+\endgroup
+\end{document}
