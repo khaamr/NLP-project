@@ -18,7 +18,7 @@ Our experiments ask when a model should answer, abstain or request missing infor
 | [Training data scaling](sft_robustness_results.md) | Do more distinct examples or repeated epochs improve the reliability–utility trade-off? |
 | [Full LTT saved outputs](../results/runs/full-ltt-v1/README.md) | Where are the completed 0.5B MPS run and the separate CUDA archive, and which integrity checks passed? |
 
-The [literature review](literature_review.pdf) contains six pages and nine numerical references; its [LaTeX source](literature_review/main.tex) is included. Methods and experimental results are in the notebooks and reports. The [slides](project5_defense.pptx) and [defense guide](defense_guide.md) cover the main findings.
+The [literature review](literature_review.pdf) contains six pages and nine numerical references; its [LaTeX source](literature_review/main.tex) is included. Methods and experimental results are in the notebooks and reports. The [slides](project5_defense.pptx) cover the original findings; the [technical report](technical_report.pdf) consolidates the later experiments and human evaluation.
 
 ## Team contributions
 

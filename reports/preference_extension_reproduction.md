@@ -1,6 +1,6 @@
 # Reproducing the preference extension
 
-The [registered experiment](../planning/preference_extension_v1.md) compares base, SFT, continued SFT and DPO for Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct. The [preference results](preference_extension_results.md) and [joint-policy results](joint_policy_results.md) are complete saved-record studies. The [status note](preference_extension_status.md) distinguishes the original execution from the local replay. No new claims about risk guarantees or human clarification ratings are included.
+The [registered experiment](../planning/preference_extension_v1.md) compares base, SFT, continued SFT and DPO for Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct. The [preference results](preference_extension_results.md) and [joint-policy results](joint_policy_results.md) are complete saved-record studies. The original execution and local saved-record replay are distinguished below. No new claims about risk guarantees or human clarification ratings are included.
 
 ## Read and reproduce
 

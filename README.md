@@ -60,7 +60,7 @@ We loaded pinned checkpoints locally with Transformers and their supplied chat t
 
 </div>
 
-Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [SFT analysis notebook](notebooks/sft_robustness.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf). The [submission guide](SUBMISSION.md) maps the deliverables; the [defense guide](reports/defense_guide.md) covers our main findings.
+Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [SFT analysis notebook](notebooks/sft_robustness.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf).
 
 [Technical report (PDF)](reports/technical_report.pdf) | [LaTeX source](reports/technical_report.tex)
 
