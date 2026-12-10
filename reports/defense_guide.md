@@ -11,5 +11,3 @@ Automatic clarification remained unreliable. Optional questions rarely helped in
 If asked about extensions, explain that the five newer checkpoints answered more BBH questions correctly but also answered more ambiguous ones. In math, changing the prompt, token budget and extraction together raised scores from 0–1 to 10–15 out of 16. The 64-prompt IFEval slice covered all 25 instruction types but was not a full benchmark ranking. [Extended results](benchmark_extensions_results.md)
 
 Amira can introduce the question, literature and data; Victoria can explain prompting and LoRA; Vlad can explain calibration and transfer. Use the [named contributions](README.md#team-contributions) for attribution. Close with the limits: small exploratory samples, three LoRA seeds per main training size on one checkpoint, response-format sensitivity and a human review limited to clarification quality on one checkpoint.
-
-[Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/reports/defense_guide.md)
