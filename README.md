@@ -64,6 +64,8 @@ Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [SFT 
 
 [Technical report (PDF)](reports/technical_report.pdf) | [LaTeX source](reports/technical_report.tex)
 
+[Completed work and team roles](https://github.com/users/khaamr/projects/5)
+
 For checks without model downloads, use Python 3.12:
 
 ```sh
