@@ -1,0 +1,30 @@
+{
+  "python": "3.13.16",
+  "device": "mps",
+  "dtype": "float32",
+  "gpu": "Apple M1 Max",
+  "cuda": null,
+  "matmul_precision": "highest",
+  "packages": {
+    "torch": "2.14.1",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "tokenizers": "0.21.4",
+    "numpy": "2.3.5",
+    "safetensors": "0.8.0",
+    "accelerate": "1.6.0",
+    "scikit-learn": "1.8.0"
+  },
+  "machine": "arm64",
+  "threads": 2,
+  "macos": "26.5.2",
+  "attention": "sdpa",
+  "generation_batch": 40,
+  "max_padded_tokens_per_candidate_batch": 16000,
+  "pad_to_multiple_of": 64,
+  "cache_implementation": "static",
+  "batch_order": "fixed tensor shape per prompt-length bucket and token budget",
+  "cpu_fallback": "1",
+  "mps_fast_math": "0",
+  "mps_prefer_metal": "0"
+}
