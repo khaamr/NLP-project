@@ -8,6 +8,7 @@ Amira, Victoria and Vlad. Our completed experiments are published on `main`; the
 | Six-page literature review and nine references | [PDF](reports/literature_review.pdf), [LaTeX](reports/literature_review/main.tex) |
 | Data, fixed IDs and evaluation design | [Protocol](planning/evaluation_protocol_v1.md), [provenance](planning/data_provenance.json) |
 | Experiment results and limitations | [Report index](reports/README.md) |
+| Completed human evaluation of clarification quality | [CLAMBER report](reports/clamber_human_evaluation.md), [ratings and replay](results/runs/clamber-human-evaluation-v1/README.md) |
 | Reproducibility and raw evidence | [Guide](REPRODUCING.md), [checks](PROOF_CHECK.md), [artifact hashes](planning/artifact_checksums.json) |
 | Presentation and individual roles | [Slides](reports/project5_defense.pptx), [defense guide](reports/defense_guide.md), [contributions](reports/README.md#team-contributions) |
 
@@ -22,6 +23,6 @@ The literature PDF contains the review only. If the course requires one combined
 - [ ] Confirm author identifiers, group number, destination and deadline.
 - [ ] Submit through the course's designated channel.
 
-[Independent human clarification ratings](planning/independent_clarification_review.md) remain pending. They are necessary if the rubric requires human evaluation or a claim relies on independent validation. The current reports disclose their single-assistant review.
+The [CLAMBER human evaluation](reports/clamber_human_evaluation.md) is complete, with three reviewers, 46 questions and 138 individual ratings. The original single-assistant review is retained separately; the human report describes participant-reported independence and the remaining provenance limits.
 
 [Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/SUBMISSION.md)

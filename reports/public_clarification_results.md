@@ -10,7 +10,9 @@ We moved beyond controlled sheets to 32 CLAMBER requests and 48 AmbigQA queries 
 | Optional prompt, clear label | 16 | 16 | 0 | 0 | 16 |
 | Instructed question, ambiguous label | 16 | 16 | 4 | 2 | 10 |
 
-The model asked even on clear requests. None of its optional questions on ambiguous items resolved the ambiguity; explicitly requesting a question produced four resolving questions. These are ratings from one project assistant reviewing all 46 valid questions in shuffled condition-blind order. [Independent human ratings remain pending](../planning/independent_clarification_review.md).
+The model asked even on clear requests. None of its optional questions on ambiguous items resolved the ambiguity; explicitly requesting a question produced four resolving questions. The table above preserves the original ratings from one project assistant reviewing all 46 valid questions in shuffled condition-blind order.
+
+The [completed human follow-up](clamber_human_evaluation.md) contains ratings and reasons from Amira, Vlad and Victoria for all 46 questions. Human majority labels found six resolving and three narrowing instructed questions, compared with zero resolving and one narrowing optional question on ambiguous requests. Helpful clarification occurred in 9/16 instructed outputs versus 1/16 optional outputs, counting the direct answer and invalid output as not producing a helpful clarification. All three reviewers agreed on 41/46 questions. The two prompts differ in both supplied ambiguity information and instruction, so this descriptive contrast does not isolate autonomous ambiguity detection. The original assistant labels and all human labels remain available separately.
 
 ## AmbigQA
 

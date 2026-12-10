@@ -1,6 +1,8 @@
 # Independent clarification review
 
-Human ratings are pending. Two people must independently rate all 46 valid CLAMBER questions; blank prepared sheets are not completed evaluation.
+The human review is complete. Amira, Vlad and Victoria each submitted ratings and reasons for all 46 valid CLAMBER questions, yielding 138 individual judgments. See the [human evaluation](../reports/clamber_human_evaluation.md) and [saved ratings](../results/runs/clamber-human-evaluation-v1/ratings.csv). Independent completion was confirmed by Victoria on 8 December 2026; the file-integrity checks do not establish independence.
+
+The original preparation workflow below specifies two reviewers; the completed study used three. It is retained as the historical rubric and preparation procedure. Blank prepared sheets are not completed evaluation.
 
 Each reviewer sees the original request, context and generated question in a separately shuffled sheet. The coordinator keeps the key, previous assistant ratings, final answers and condition labels private until both sheets are frozen. Text can still reveal aspects of the condition, so metadata blinding does not guarantee complete anonymity.
 

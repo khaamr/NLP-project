@@ -8,7 +8,7 @@ On SQuAD, LoRA's combined accuracy improved from 24.2% to 42.2% but remained bel
 
 At the unchanged AmbigQA budget of 12/48 queries, token F1 was 9.07 for token confidence, 9.40 for lexical entropy and 9.86 for semantic entropy. The semantic-minus-token difference of 0.79 points had a 95% interval of [-0.49, 2.67]. Partial overlap revealed small differences hidden by exact match without establishing a semantic-entropy advantage.
 
-We learned to keep format validity, balanced action metrics, answer accuracy, coverage and error among returned answers together. Token overlap alone cannot establish a supported answer. Our [two-person question review](../planning/independent_clarification_review.md) is prepared, but human ratings remain pending.
+We learned to keep format validity, balanced action metrics, answer accuracy, coverage and error among returned answers together. Token overlap alone cannot establish a supported answer. The [completed CLAMBER human review](clamber_human_evaluation.md) separately evaluates clarification quality using three reviewers' labels and reasons for all 46 valid questions.
 
 ## References
 

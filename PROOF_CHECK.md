@@ -16,7 +16,7 @@ The command runs the current tests and checks notebook schemas, saved errors, Py
 
 The LoRA replication checked the original SQuAD and BBH data hashes, the frozen sample and all three saved adapters. The replay matched all 2,560 saved decisions. An independent calculation checked exact match and token F1 against the official SQuAD evaluator and reproduced the six paired system-accuracy intervals. [Replication and replay command](reports/sft_replication_results.md)
 
-PDF and slide rendering were checked in the earlier release. The independent human clarification ratings remain pending. The course rubric has not been supplied.
+PDF and slide rendering were checked in the earlier release. The CLAMBER human review is complete: three reviewers supplied 138 labels and reasons for 46 questions. `python scripts/verify_clamber_human_evaluation.py` verified 22 artifact hashes, the frozen-source mappings, 48 outputs, 16 matched pairs, agreement metrics and condition tables. This replay does not establish reviewer independence or recheck the original coordinator key and raw dataset. See the [human evaluation](reports/clamber_human_evaluation.md). The course rubric has not been supplied.
 
 ## Colab training-size extension
 

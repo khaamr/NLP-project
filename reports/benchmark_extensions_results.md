@@ -38,6 +38,6 @@ Gemma had the highest strict prompt score in this slice. Selection favored instr
 
 The [template inspection](../planning/chat_template_execution_note.md) confirmed SmolLM3 received the system instruction and `/no_think`. We retained its native delimiter behavior and ran no repaired-template control. A clock wrapper preserves registered prompt dates for later replay without altering native delimiters.
 
-The release includes 3,840 new generations, 3,960 stored records including neutral aliases, 21 checked external files and 48 passing upstream IFEval tests. [Verification](../PROOF_CHECK.md) and [reproduction](../REPRODUCING.md) distinguish current checks from historical audits. The [literature and metric notes](../planning/evaluation_metrics_v1.md) explain the paper-based choices. Independent human question ratings remain pending.
+The release includes 3,840 new generations, 3,960 stored records including neutral aliases, 21 checked external files and 48 passing upstream IFEval tests. [Verification](../PROOF_CHECK.md) and [reproduction](../REPRODUCING.md) distinguish current checks from historical audits. The [literature and metric notes](../planning/evaluation_metrics_v1.md) explain the paper-based choices. The separate [CLAMBER human review](clamber_human_evaluation.md) is complete; it evaluates clarification quality on the earlier frozen CLAMBER outputs, rather than the additional benchmark generations here.
 
 [Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/reports/benchmark_extensions_results.md)

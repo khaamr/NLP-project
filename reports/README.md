@@ -9,6 +9,7 @@ Our experiments ask when a model should answer, abstain or request missing infor
 | [Direct answerability](answerability_probe_results.md) | Does judging answerability work better than token confidence? |
 | [Controlled clarification](clarification_results.md) | Does one question help when intent is hidden? |
 | [Public clarification](public_clarification_results.md) | Are the questions useful on CLAMBER and AmbigQA? |
+| [CLAMBER human evaluation](clamber_human_evaluation.md) | How did three human reviewers rate all 46 valid clarification questions? |
 | [Evaluation metrics](evaluation_metrics_results.md) | What do formatting and trivial baselines change? |
 | [Five-model comparison](multimodel_results.md) | Do the original behaviors extend across checkpoints? |
 | [Math, AmbigQA and IFEval](benchmark_extensions_results.md) | What happens beyond the original QA tasks? |
