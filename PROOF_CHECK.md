@@ -1,6 +1,6 @@
 # Verification record
 
-We checked both the numerical analysis and the evidence behind it. The latest experiment release passed 139 project tests, both notebook schemas and 262 artifact hashes. Both notebooks ran in fresh Python 3.12 kernels with model execution disabled: 33 assignment code cells and four policy-diagnostics cells. Earlier checks also matched the official SQuAD scorer on 1,000 string pairs, giving 2,000 matching scores.
+We checked both the numerical analysis and the evidence behind it. An earlier experiment release passed 139 project tests, both notebook schemas and 262 artifact hashes. Both notebooks ran in fresh Python 3.12 kernels with model execution disabled: 33 assignment code cells and four policy-diagnostics cells. Earlier checks also matched the official SQuAD scorer on 1,000 string pairs, giving 2,000 matching scores.
 
 The five-model release replayed all 2,560 SQuAD/BBH predictions, paired intervals and strict scores. The extension checked 21 external source/resource files and passed 48 upstream IFEval tests. Its evidence audit decoded 3,960 stored responses and checked 2,480 static and 4,948 judge inputs; fixture prompts are included in those counts. The original datasets, model weights, registrations and raw outputs have their own checksums.
 
@@ -26,4 +26,4 @@ The separate [SFT training-size report](reports/sft_robustness_results.md) retai
 
 ## Additional checks
 
-Run `python scripts/verify_preference_addon.py` to check the separate preference manifest. See the [notebook status](SUBMISSION.md#notebooks) for execution details. Checksums do not establish execution order. See the [LTT summary](reports/full_ltt_results.md) for the scope of the saved-result checks.
+Run `python scripts/verify_preference_addon.py` to check the separate preference manifest. See the [notebook status](SUBMISSION.md#notebooks) for execution details. Checksums do not establish execution order. Run `python scripts/verify_ltt_saved.py` to verify the saved LTT records and recalculate both calibration tests from recorded counts. See the [LTT summary](reports/full_ltt_results.md) and [reproduction guide](REPRODUCING.md#quacltt) for the scope of these checks and the original CUDA source. Use the current verifier output for the final test and hash counts; the counts above describe historical releases.

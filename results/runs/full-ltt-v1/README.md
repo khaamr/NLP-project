@@ -12,4 +12,4 @@ The MPS [registration](mps/registration.json) records the model revisions, split
 
 Before import, both ZIP files passed CRC checks and their JSON files parsed successfully. All 6,401 MPS record hashes and all 6,401 CUDA 1.5B record hashes matched their respective `record_manifest.json` files. The two environments remain separate; these checks establish file integrity and do not rerun inference or validate the statistical conclusions.
 
-This package contains saved outputs. It does not include model weights or the `scripts/run_full_ltt.py` runner named in the registration, so it is not a standalone inference reproduction package.
+This package contains saved outputs. The registered CUDA runner and its historical source dependencies are available in the [frozen source snapshot](../../../reproducibility/full-ltt-v1-cuda-source.zip). The exact MPS runner is not supplied. See the [reproduction guide](../../../REPRODUCING.md#quacltt) for the saved-record verifier and source-level replay instructions. This package is not a standalone inference reproduction package.

@@ -15,7 +15,11 @@
 
 We started with a simple question: can a small language model recognise when it lacks enough information to answer? We compared prompting, LoRA and confidence-based abstention on SQuAD 2.0 and BBH Disambiguation, then tested clarification, five additional local models and a hosted pilot. The useful part of this work was learning to separate a correct answer, a sensible decision to answer, and a response that merely follows the required format.
 
-Our main questions are how prompting, confidence-based abstention and LoRA affect unsupported answers, calibration and coverage, and whether combining uncertainty and answerability improves abstention decisions. BBH Disambiguation is a component of AbstentionBench; we use fixed subsets of the original BBH data and our own scoring, not the full benchmark.
+**RQ1.** How do prompting, supervised fine-tuning and preference optimization affect the trade-off between answer reliability and coverage in LLMs?
+
+**RQ2.** To what extent can uncertainty estimation and answerability signals improve decisions to answer, abstain or ask for clarification?
+
+Output-format diagnostics support these questions. BBH Disambiguation is a component of AbstentionBench; we use fixed subsets of the original BBH data and our own scoring, not the full benchmark.
 
 <div align="center">
 
@@ -58,6 +62,8 @@ On 18 standalone synthetic cases, the hosted pilot scored 18/18 for Qwen3.8 Max 
 
 We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples. The original LoRA and nested training-size experiments used 0.5B; the later preference study used both Qwen2.5 checkpoints.
 
+[Trained adapters and abstention policies](https://huggingface.co/llm-abstention-research/abstention-study) are hosted separately on Hugging Face. The [recorded release snapshot](https://huggingface.co/llm-abstention-research/abstention-study/tree/3e8387981b6bc2a380833804f0bf3d681a82df39) contains 31 LoRA adapter files: 18 preference adapters, nine SFT robustness and scaling adapters, one prompting/LoRA adapter and three SFT replication adapters. It also contains abstention policy parameters and selected numerical results. The repository is private; access must be granted to reviewers. See the [download and loading instructions](REPRODUCING.md#trained-adapters-and-policies).
+
 <div align="center">
 
 ## <img src="assets/readme/architecture-icon.svg" alt="" width="28" height="28" align="absmiddle"> Read and reproduce
@@ -66,7 +72,7 @@ We loaded pinned checkpoints locally with Transformers and their supplied chat t
 
 Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [SFT analysis notebook](notebooks/sft_robustness.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf).
 
-[Technical report (PDF)](reports/technical_report.pdf) | [LaTeX source](reports/technical_report.tex)
+[Earlier technical report (PDF)](reports/technical_report.pdf) | [Earlier LaTeX source](reports/technical_report.tex) | [Updated extended report (LaTeX)](reports/technical_report_extended.tex). The extended source requires its original figures and bibliography; its compiled PDF is not included.
 
 [Completed work and team roles](https://github.com/users/khaamr/projects/5)
 
@@ -80,4 +86,4 @@ python3.12 -m venv .venv
 
 [Reproduction guide](REPRODUCING.md) covers saved-score replay and local inference. [Verification](PROOF_CHECK.md) records what was checked and what remains open.
 
-[Submission guide](SUBMISSION.md) lists the main deliverables. The [QuAC/LTT extension](reports/full_ltt_results.md) is a supplementary saved-result study; no candidate obtained a risk-control certificate.
+[Submission guide](SUBMISSION.md) lists the main deliverables. The [QuAC/LTT extension](reports/full_ltt_results.md) is a supplementary study; no candidate obtained a risk-control certificate under either registered calibration procedure. The saved-record verifier and frozen CUDA source are linked in the reproduction guide.
