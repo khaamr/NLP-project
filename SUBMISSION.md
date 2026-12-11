@@ -2,8 +2,7 @@
 
 | Deliverable | Location |
 |---|---|
-| Earlier technical report | [PDF](reports/technical_report.pdf), [LaTeX](reports/technical_report.tex) |
-| Updated extended report | [LaTeX](reports/technical_report_extended.tex); original figures and bibliography required, compiled PDF not included |
+| Final short technical report | [PDF](reports/short_technical_report.pdf), [LaTeX](reports/short_technical_report.tex) |
 | Main experiments | [Assignment](notebooks/abstention_assignment.ipynb), [policy diagnostics](notebooks/policy_diagnostics.ipynb), [SFT analysis](notebooks/sft_robustness.ipynb) |
 | Preference study | [Report](reports/preference_extension_results.md), [reproduction](reports/preference_extension_reproduction.md), [joint policy](reports/joint_policy_results.md) |
 | Results and contributions | [Index](reports/README.md) |
