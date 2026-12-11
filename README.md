@@ -72,7 +72,7 @@ We loaded pinned checkpoints locally with Transformers and their supplied chat t
 
 Start with the [executed notebook](notebooks/abstention_assignment.ipynb), [SFT analysis notebook](notebooks/sft_robustness.ipynb), [results and contributions](reports/README.md), or [literature review](reports/literature_review.pdf).
 
-[Final short technical report (PDF)](reports/short_technical_report.pdf) | [LaTeX source](reports/short_technical_report.tex).
+[Final short technical report (PDF)](reports/short_technical_report.pdf) 
 
 [Completed work and team roles](https://github.com/users/khaamr/projects/5)
 
