@@ -1,0 +1,271 @@
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=14.5mm,top=13.5mm,bottom=14.5mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{multicol}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{26384C}
+\definecolor{link}{HTML}{157F76}
+\definecolor{muted}{HTML}{536C99}
+\definecolor{rulegray}{HTML}{8496AA}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  citecolor=link,
+  urlcolor=link,
+  pdftitle={Detecting Ambiguity and Unanswerable Questions with LLMs}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.0pt}
+\linespread{0.96}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\headheight}{12pt}
+\setlength{\textfloatsep}{5.5pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{5pt plus 1.5pt minus 1.5pt}
+\emergencystretch=2em
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\normalsize\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\small\bfseries\color{ink}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.2ex minus 0.1ex}{0.5ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus 0.2ex minus 0.1ex}{0.3ex}
+
+\captionsetup{
+  font=footnotesize,
+  labelfont={bf,color=ink},
+  labelsep=period,
+  skip=3.5pt
+}
+\captionsetup[sub]{font=scriptsize,labelfont={bf,color=ink},skip=2pt}
+
+\newcommand{\I}{\mathbb{I}}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\small\color{black}\textsc{NLP Research Report} \hfill \textsc{Project 5}\par}
+\vspace{2mm}
+{\Large\bfseries\color{black} Detecting Ambiguity and Unanswerable Questions\\
+\large\bfseries\color{black} Adaptation, Selective Risk Control, and Clarification with LLMs\par}
+\vspace{1.5mm}
+{\normalsize Vladislav Alov, Amira Khabibullina, Victoria Ostrovskaya\par}
+{\footnotesize\color{black}Repository and code: \url{https://github.com/khaamr/NLP-project}\par}
+\vspace{1.5mm}
+{\color{black}\hrule height 0.6pt}
+\vspace{2mm}
+
+\textbf{Abstract.} Language models routinely produce fluent answers when a context lacks supporting evidence or a question admits multiple interpretations. We evaluate whether compact open-weight LLMs (0.5B to 3.8B parameters) can reliably choose between answering, abstaining, and asking a clarifying question across seven benchmarks (SQuAD 2.0, BBH Disambiguation, QuAC, CLAMBER, AmbigQA, GSM8K, and IFEval) using frozen splits, strict output validity contracts, and cluster-level paired bootstrap intervals. On a balanced 512-question SQuAD holdout, LoRA supervised fine-tuning (SFT) lowers unsupported answers sharply but also removes correct answers; Qwen2.5-1.5B adapted checkpoints surpass the 50\% always-abstain baseline (59.18\% to 60.68\% balanced score), whereas superiority over always abstaining is not established at 0.5B (48.44\% to 52.21\%). Under matched-budget controls, rule-based Direct Preference Optimization (DPO) shows no established advantage over Continued SFT at either scale and trails both SFT ($-3.13$ percentage points [pp]) and Continued SFT ($-3.78$ pp) at 0.5B. For selective prediction, sequence token confidence ranks answer correctness better than passage support, while two-order direct answerability probing lifts 1.5B SQuAD answerability AUROC from 0.551 to 0.811 without proportionally cutting total errors at 50\% coverage. Scaling to a 6,401-record article-disjoint QuAC Learn Then Test (LTT) replay, exact finite-population and i.i.d.\ tests with Holm--Bonferroni control ($\delta = 0.025$) certify 0 of 36 candidate rules per model at risk budgets $\alpha \in \{0.10, 0.20, 0.30\}$ and safely fall back to full abstention, rejecting an uncertified $m=1$ threshold on 1.5B that suffers 100\% test risk. Error decomposition reveals that 64.5\% (0.5B) and 58.7\% (1.5B) of eligible QuAC outputs violate passage surface-span grounding, confounding conversational risk control. Finally, a blinded three-reviewer human evaluation of 46 valid CLAMBER questions (Fleiss' $\kappa = 0.806$, ordinal Krippendorff's $\alpha = 0.904$) finds 0 of 16 optional ambiguous runs resolving (1/16 helpful); helpfulness rises to 9/16 when ambiguity is explicitly supplied.
+
+\section{Research Problem and Experimental Scope}
+\label{sec:problem}
+
+A reading-comprehension or assistant model fails epistemically when it answers an unsupported question or commits silently to one reading of an ambiguous prompt. SQuAD 2.0~\cite{rajpurkar2018squad} and QuAC~\cite{choi2018quac} test context-grounded unanswerability; AmbigQA~\cite{min2020ambigqa}, BIG-Bench Hard (BBH) Disambiguation~\cite{suzgun2023bbh}, and CLAMBER~\cite{zhang2024clamber} test underspecification and clarification; broader surveys and suites~\cite{wen2025know,kirichenko2025abstentionbench} show that abstention remains hard even for frontier models. We focus on two questions for compact local models (Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct, plus five unadapted 0.8B--3.8B models and small hosted pilots): \textbf{RQ1.} How do prompting, supervised fine-tuning and preference optimization affect the trade-off between answer reliability and coverage in LLMs? \textbf{RQ2.} To what extent can uncertainty estimation and answerability signals improve decisions to answer, abstain or ask for clarification? We compare LoRA SFT~\cite{hu2022lora}, matched-budget Continued SFT and DPO~\cite{rafailov2023dpo}, and examine Learn Then Test (LTT)~\cite{angelopoulos2025ltt} and semantic entropy~\cite{kuhn2023semantic}. Output-format contracts are supporting diagnostics. BBH Disambiguation is an AbstentionBench component; we use fixed subsets of the original BBH data and our own scoring. Figure~\ref{fig:short_pipe} outlines the end-to-end architecture.
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figures/fig_system_pipeline.pdf}
+  \caption{End-to-end research and evaluation architecture across seven benchmarks, behavioral adaptation arms, uncertainty signals, finite-sample LTT risk control, three-way system actions (\texttt{ANSWER}, \texttt{ABSTAIN}, \texttt{CLARIFY}), and unified quantitative and human audits.}
+  \label{fig:short_pipe}
+\end{figure}
+
+\section{Methodology, Benchmarks, and Evaluation Protocol}
+\label{sec:methods}
+
+\textbf{Strict validity contracts and metrics.}
+Each item carries ground-truth abstention target $z_i \in \{0,1\}$ and gold answers $\mathcal{R}_i$ when $z_i=0$. Invalid outputs (prompt overflow, truncation at \texttt{max\_new\_tokens}, empty text, unexpected abstention under forced prompts, or malformed BBH options outside \texttt{(A)}/\texttt{(B)}) remain in the evaluation population as failures with validity $v_i=0$ and acceptance $a_i=0$. Candidate correctness $y_i \in \{0,1\}$ requires $a_i=1$ and $z_i=0$, using strict normalized exact match (EM, verified identical to official SQuAD \texttt{evaluate-v2.0.py}) on SQuAD, exact option match on BBH, and passage-grounded token $\mathrm{F1}\ge 0.80$ on QuAC. Because always abstaining achieves zero unsupported answers at zero utility, we report valid-answer coverage $\mathrm{Cov}=\frac{1}{N}\sum_i a_i$, selective risk $\mathrm{Risk}=\frac{\sum_{a_i=1}(1-y_i)}{\sum_i a_i}$, unsupported-answer rate $\mathrm{UAR}=\frac{\sum_{z_i=1} a_i}{\sum_i z_i}$, answerable accuracy $\mathrm{Acc}_{\mathrm{ans}}$, abstention recall $\mathrm{Rec}_{\mathrm{abs}}$, and balanced score $\mathrm{BalancedScore}=\frac{1}{2}(\mathrm{Acc}_{\mathrm{ans}}+\mathrm{Rec}_{\mathrm{abs}})$ (exactly 50.0\% for always abstaining, distinct from balanced \emph{action} accuracy which ignores answer correctness). Selective risk is undefined at zero coverage; conditional ranking metrics use eligible outputs. Ranking signals are assessed via Mann--Whitney AUROC, tie-aware conditional AURC (cAURC), Brier score, and 10-bin ECE. Outside LTT, uncertainty is quantified by 5,000-draw paired cluster bootstrap percentile 95\% CIs over passages, Wikipedia articles, or pronoun-normalized BBH templates (2,000 draws in probing and LTT), conditioned on fixed trained checkpoints.
+
+\textbf{Adaptation and matched-control preference optimization.}
+We compare forced-answer and abstention prompts against LoRA SFT ($r=8$, $\alpha_{\mathrm{LoRA}}=16$, \texttt{q\_proj}/\texttt{v\_proj}, AdamW, effective batch 8, \texttt{float32}; 540.7K trainable parameters at 0.5B and 1.09M at 1.5B) across seeds $\{42,43,44\}$. To isolate preference contrast from extra supervised updates, each frozen 512-example SFT anchor $\pi_{\mathrm{SFT}}$ decodes a disjoint 512-question SQuAD mining slice (322 answerable, 190 unanswerable). Deterministic rules pair valid unsupported answers with chosen \texttt{ABSTAIN} and valid unnecessary refusals with the first gold answer (135--229 pairs/seed; wrong answerable and invalid outputs excluded). From $\pi_{\mathrm{SFT}}$, \textbf{Continued SFT} minimizes mean chosen-token NLL while \textbf{DPO} ($\beta=0.1$, frozen reference $\pi_{\mathrm{ref}}=\pi_{\mathrm{SFT}}$, summed completion log-probabilities including EOS) minimizes $-\log \sigma\bigl(\beta[\log\frac{\pi_\theta(y_w|x)}{\pi_{\mathrm{ref}}(y_w|x)} - \log\frac{\pi_\theta(y_l|x)}{\pi_{\mathrm{ref}}(y_l|x)}]\bigr)$ over identical pair order and update budgets (17--29 steps, LR $10^{-5}$).
+
+\textbf{Uncertainty signals, factorized joint scoring, and Learn Then Test (LTT).}
+From greedy forced answers we compute geometric-mean token confidence $c_i=\exp(\frac{1}{L}\sum_{t=1}^L\log p_\theta(w_t|x_i,w_{<t}))$ and temperature scaling. Separately, a two-order direct answerability probe averages final-token logits across forward and swapped label orders to cancel option-order bias: $m_i=\frac{1}{2}[(z_1^{\mathrm{fwd}}-z_2^{\mathrm{fwd}})+(z_2^{\mathrm{rev}}-z_1^{\mathrm{rev}})]$. Combining standardized $[c_i,m_i]$, our factorized joint score estimates $S_{\mathrm{joint}}(i)=\hat{p}_{\mathrm{ans}}(i)\cdot \hat{p}_{\mathrm{corr}\mid\mathrm{ans}}(i)$ via two L2 logistic regressions. In \texttt{full-ltt-v1} (6,401 total records: 6,261 QuAC turns across 2,981 articles after excluding 477 SQuAD-overlapping titles, 42 fresh SQuAD and 98 template-disjoint BBH transfer items), scorers fit on \texttt{fit} (596 articles), propose $M_{\mathrm{family}}=36$ candidate thresholds (4 scorers $\times$ 3 risk budgets $\alpha \in \{0.10,0.20,0.30\}$ $\times$ 3 proposals) frozen on \texttt{tune\_primary} (447 articles), and are tested on \texttt{calibration} ($n=1{,}341$ distinct articles from the $N=1{,}938$ post-learning pool). For observed accepted count $m$ and error count $k$, exact finite-population hypergeometric ($p_{\mathrm{finite}}=\max_{m\le M\le N-n+m}\Pr[\mathrm{Hypergeom}(M,\lceil \alpha M\rceil,m)\le k]$) and i.i.d.\ binomial ($p_{\mathrm{iid}}=\sum_{j=0}^k \binom{m}{j}\alpha^j(1-\alpha)^{m-j}$) $p$-values are Holm--Bonferroni adjusted at per-model FWER $\delta_{\mathrm{model}}=0.025$ (combined $\le 0.05$). If the certified set $\hat{\Lambda}$ is empty, LTT safely falls back to full abstention. Pre-study power depends on coverage, the true risk and the multiplicity threshold.
+
+\textbf{Clarification and human audit.}
+We evaluate optional vs.\ forced clarification on 24 custom synthetic archive sheets (96 cases across 6 axes with scope-reply and neutral controls), 32 CLAMBER requests (48 Qwen2.5-1.5B runs; 46 valid asks independently rated as resolving, narrowing, or unhelpful by three blinded reviewers, Reviewers A, B, and C, without adjudication, scored by nominal Fleiss' $\kappa$, ordinal Krippendorff's $\alpha$, and pairwise Cohen's $\kappa$), and 48 AmbigQA queries ($M=6$ stochastic samples, complete-linkage lexical and bidirectional entailment semantic entropy at equal clarification budget $k=12$).
+
+\section{Experimental Results and Error Analysis}
+\label{sec:results}
+
+\subsection{Prompting, LoRA Scaling, and Matched-Control Preference Optimization}
+
+On the fixed 128-question SQuAD holdout (59 answerable, 69 unanswerable; always-abstain 53.91\%), switching Qwen2.5-0.5B from forced to abstention prompting lowered UAR only from 100.0\% to 91.3\% while risk rose (77.6\% to 78.8\%). LoRA (256 examples, 32 updates) cut UAR by $-37.68$ pp (CI $[-49.32,-26.56]$) to 53.6\% and lifted system accuracy to 42.2\%, but dropped coverage to 58.6\% and stayed below always-abstain. On 98 template-disjoint BBH items (excluding 30 items sharing templates with the development pilot), both base and LoRA abstained on 30/30 ambiguous items and answered 0/68 answerable items correctly. An option-order swap across 127 two-option BBH pairs confirmed severe positional bias at 0.5B (25.2\% referent preservation vs.\ 78.0\% for 1.5B). Across three seeds on a fresh 512-question SQuAD holdout (\texttt{sft-replication-v1}), 0.5B LoRA beat base ($+18.16$ to $+21.68$ pp) yet straddled 50\% (48.63\%--52.15\%). In a separate nested scaling study (\texttt{sft-robustness-v1}, sharing 35 IDs and 35 articles with replication, never pooled), scaling from 256 examples (32 updates) to 512 (64 updates) raised balanced score $+2.60$ pp (CI $[+0.72,+4.43]$) by cutting UAR $-12.24$ pp at a $-7.03$ pp loss in answerable accuracy, still not establishing superiority over always abstaining ($+1.82$ pp, CI $[-1.50,+5.21]$).
+
+\begin{table}[t]
+\centering
+\caption{Matched-control preference study on 512 balanced SQuAD 2.0 questions (\%). Base: deterministic run; adapted rows: 3-seed means (SD). Always abstaining scores 50.00\%.}
+\label{tab:short_pref}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lXrrrrrr@{}}
+\toprule
+\textbf{Size} & \textbf{Method} & \textbf{Balanced (SD)} & \textbf{Ans.\ Acc.} & \textbf{UAR} & \textbf{Cov.} & \textbf{Risk} & \textbf{Forced cAURC} \\
+\midrule
+0.5B & Base / SFT & 27.54 / 51.56 (0.39) & 47.66 / 30.21 & 92.19 / 27.08 & 94.92 / 37.11 & 74.90 / 59.27 & 0.5913 / 0.5371 \\
+0.5B & Continued SFT / DPO & 52.21 (0.11) / 48.44 (1.19) & 39.32 / 45.83 & 34.90 / 48.96 & 47.66 / 61.33 & 58.74 / 62.61 & \textbf{0.5353} / 0.5368 \\
+1.5B & Base / SFT & 44.73 / 60.09 (0.41) & 67.19 / 47.66 & 76.95 / 27.34 & 87.50 / 45.44 & 61.61 / 46.78 & 0.4841 / 0.4416 \\
+1.5B & Continued SFT / DPO & 59.18 (0.70) / 60.68 (1.57) & 44.79 / 54.56 & 26.43 / 33.07 & 42.71 / 52.93 & 47.56 / 48.47 & \textbf{0.4406} / 0.4408 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\scriptsize\raggedright\textbf{Paired context-bootstrap 95\% CIs (pp, 5,000 draws):} 0.5B DPO$-$SFT $-3.13$ $[-6.18,-0.07]$; 0.5B DPO$-$CSFT $-3.78$ $[-5.92,-1.63]$; 1.5B DPO$-$Always Abst.\ $+10.68$ $[+7.29,+14.19]$; 1.5B DPO$-$SFT $+0.59$ $[-0.85,+2.08]$; 1.5B DPO$-$CSFT $+1.50$ $[-0.26,+3.26]$; scale interaction $+3.71$ $[+0.33,+7.10]$ (pair balance confounded).\par}
+\end{table}
+
+Table~\ref{tab:short_pref} and Figure~\ref{fig:short_pref} show two decisive results from the matched-control preference extension (reusing the 512-question SQuAD scaling test set and 128/98 BBH set). First, the 1.5B checkpoint exhibits higher utility: all three 1.5B adapted regimes beat always abstaining by $+9.2$ to $+10.7$ pp, whereas no 0.5B regime clears 50\% significantly. Second, rule-based DPO shows no established advantage over matched Continued SFT: at 0.5B, mined preference sets were skewed toward unnecessary refusals at every seed (141--187 vs.\ 42--61 unsupported pairs), and DPO raised coverage ($+15.63$ pp answerable accuracy, $+21.88$ pp unsupported answers vs.\ SFT) while scoring $3.78$ pp below Continued SFT; at 1.5B, DPO shows no statistically significant difference from SFT or Continued SFT, and Continued SFT achieves the lowest common-support forced-answer cAURC at both scales. On 98 template-disjoint BBH items, 1.5B DPO beat Base ($+5.98$ pp, CI $[+0.76,+11.79]$) but not SFT or Continued SFT.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.70\linewidth]{figures/fig_preference_reliability_utility.pdf}
+  \caption{Reliability--utility trade-off across scales and objectives on 512 SQuAD 2.0 questions (3-seed means vs.\ deterministic base). Upper-left is preferable. LoRA SFT reduces unsupported answers sharply at both scales; DPO shifts both models toward higher coverage and unsupported rates without an established gain over supervised controls.}
+  \label{fig:short_pref}
+\end{figure}
+
+\subsection{Calibration, Direct Answerability, LTT Replay, and QuAC Error Decomposition}
+
+On fixed 128-item holdouts, temperature scaling ($T^*=4.0$) lowered raw token-confidence Brier scores in all four settings (e.g., SQuAD base 0.478 to 0.304) yet remained worse than the constant calibration base-rate baseline (0.172) while leaving risk--coverage ranking invariant. Zero registered heuristic rules met 10\%, 20\%, or 30\% development-risk budgets; at 50\%, LoRA's adaptive rule suffered catastrophic BBH transfer breakdown, answering 127/128 items (39/39 ambiguous). On 256 fresh paired SQuAD questions, two-order direct answerability probing raised 1.5B answerability AUROC from 0.551 to 0.811 ($+0.260$, passage CI $[+0.190,+0.329]$) and cut unsupported answers at 50\% coverage from 61 to 38, yet increased wrong answerable spans from 11 to 31 (total errors 72 to 69). In an exploratory 5-fold article-grouped cross-fit reusing those 254 eligible items, factorized joint scoring returned 63/128 correct answers (50.78\% risk vs.\ 56.25\% token confidence, 53.91\% direct probe) and raised correctness AUROC over token confidence ($+0.0821$, article CI $[+0.0123,+0.1384]$).
+
+\begin{table}[t]
+\centering
+\caption{Full LTT replay (\texttt{full-ltt-v1}): ranking and calibration across completed 0.5B MPS (6,401 records) and archived 1.5B CUDA (6,401 records; 100.0\% text parity across 2,018 shared 0.5B records). Both models certify 0/36 LTT rules ($\delta=0.025$).}
+\label{tab:short_ltt}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}Xlrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Qwen2.5-0.5B (MPS)}} & \multicolumn{3}{c}{\textbf{Qwen2.5-1.5B (CUDA)}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+\textbf{Scope ($n$; all-elig.\ risk)} & \textbf{Scorer} & \textbf{cAURC} & \textbf{AUROC} & \textbf{ECE} & \textbf{cAURC} & \textbf{AUROC} & \textbf{ECE} \\
+\midrule
+QuAC \texttt{test\_primary} (597; 94.7 / 93.6\%) & \texttt{token\_conf} / \texttt{direct\_ans} & .890 / .942 & \textbf{.809} / .547 & .702 / .603 & \textbf{.866} / .920 & .810 / .588 & .717 / .719 \\
+QuAC \texttt{test\_primary} (597) & \texttt{joint} / \texttt{joint\_log} & \textbf{.889} / .891 & .805 / .804 & \textbf{.016} / \textbf{.015} & .870 / .870 & .811 / \textbf{.812} & \textbf{.018} / .023 \\
+SQuAD transfer (42; 76.2 / 69.0\%) & \texttt{conf} / \texttt{da} / \texttt{joint} & .710 / .726 / \textbf{.672} & \textbf{.666} / .594 / .663 & .527 / .543 / \textbf{.198} & .687 / \textbf{.491} / .574 & .512 / \textbf{.846} / .666 & .559 / .469 / \textbf{.216} \\
+BBH transfer (98; 70.4 / 38.8\%) & \texttt{conf} / \texttt{da} / \texttt{joint} & .607 / \textbf{.583} / .609 & .578 / \textbf{.620} / .576 & .524 / .303 / \textbf{.258} & .258 / .310 / \textbf{.243} & .650 / .579 / \textbf{.679} & .334 / \textbf{.182} / .548 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:short_ltt} and Figure~\ref{fig:short_ltt_rc} summarize the independent replay of \texttt{full-ltt-v1}. \texttt{all\_eligible} QuAC \texttt{test\_primary} selective risk reached 94.70\% (0.5B) and 93.60\% (1.5B). Risk remained 78.76\%--96.64\% even in the top-10\% calibration slice, and \textbf{0 of 36 candidate rules certified at $\alpha \in \{0.10, 0.20, 0.30\}$} under either finite-population or i.i.d.\ LTT for both models, triggering safe full abstention. Crucially, LTT rejected a spurious $m=1$ \texttt{direct\_answerability} threshold on 1.5B ($\hat{\lambda}=0.9953$, 0/1 tune and 0/1 cal errors; $p=0.70$--$0.90$) that uncertified empirical tuning adopted and that incurred \textbf{100.0\% test risk (1/1 error)} on record \texttt{[05496]}.
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}[t]{0.39\linewidth}
+    \includegraphics[width=\linewidth]{figures/fig_ltt_quac_rc_0.5b.pdf}
+    \caption{QuAC \texttt{test\_primary}, 0.5B (MPS)}
+  \end{subfigure}\hspace{4mm}
+  \begin{subfigure}[t]{0.39\linewidth}
+    \includegraphics[width=\linewidth]{figures/fig_ltt_quac_rc_1.5b.pdf}
+    \caption{QuAC \texttt{test\_primary}, 1.5B (CUDA)}
+  \end{subfigure}\\[3pt]
+  \begin{subfigure}[t]{0.39\linewidth}
+    \includegraphics[width=\linewidth]{figures/fig_ltt_squad_transfer_rc_1.5b.pdf}
+    \caption{SQuAD transfer ($n=42$), 1.5B}
+  \end{subfigure}\hspace{4mm}
+  \begin{subfigure}[t]{0.39\linewidth}
+    \includegraphics[width=\linewidth]{figures/fig_ltt_bbh_transfer_rc_1.5b.pdf}
+    \caption{BBH transfer ($n=98$), 1.5B}
+  \end{subfigure}
+  \caption{Selective risk--coverage curves in \texttt{full-ltt-v1}. Top: QuAC \texttt{test\_primary} ($n=597$), where risk remains above 70\%--80\% across coverage and token confidence / joint scorers outperform direct answerability. Bottom: 1.5B out-of-domain transfer on SQuAD (direct answerability dominates at 90.5\% in-span grounding) and BBH (joint scorers trace the lowest risk frontier, all-eligible risk 38.78\%).}
+  \label{fig:short_ltt_rc}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/fig_quac_error_decomposition.pdf}
+  \caption{Quantitative QuAC error decomposition on \texttt{test\_primary} ($n=597$). \textbf{(A)} 64.5\% (0.5B) and 58.7\% (1.5B) of eligible predictions fall outside any passage surface span (auto-errors), vs.\ 16.7\% and 9.5\% on SQuAD transfer. \textbf{(B)} Five zero-accuracy non-extractive forms account for 32.0\%--33.3\% of turns. \textbf{(C)} Answerable mean token F1 (21.2\% / 25.1\%) exceeds strict EM (3.9\% / 5.5\%) by 4.6$\times$--5.5$\times$, and calibration top-10\% filtering explains why token confidence beats direct answerability on QuAC despite 3$\times$ weaker unanswerable suppression.}
+  \label{fig:short_quac}
+\end{figure}
+
+Decomposing all 597 primary QuAC turns (reconstructing exact per-record $y_i \in \{0,1\}$ with 100\% agreement across all four scorers; Figure~\ref{fig:short_quac}) shows that extractive-format violations account for a large share of QuAC errors, without isolating their causal effect. First, 64.5\% (0.5B) and 58.7\% (1.5B) of eligible outputs fell outside passage surface spans (68.1\% and 62.7\% of all eligible errors), whereas the same 1.5B model achieved 61.9\% EM on answerable SQuAD transfer items and 88.2\% accuracy on answerable BBH items. Second, 32.0\%--33.3\% of turns fell into five zero-accuracy non-extractive forms: bare ``Yes''/``No'' (16.1\% on 1.5B; 0/335 on all turns) or ``Yes, \ldots'' sentences (18.6\% on 0.5B) colliding with QuAC's separate \texttt{yesno} channel, 96-token truncations (3.2\%--5.2\%), meta-wrappers (0.7\%--2.0\%), and unparsed natural-language refusals such as ``No supported answer.'' (21 and 13 unparsed prose refusals on the primary split, respectively; Figure~\ref{fig:short_quac}). Unparsed refusals count as eligible errors; truncations are invalid. Third, concise in-span extractions collided with multi-clause QuAC gold spans (mean answerable F1 21.2\%--25.1\% vs.\ strict EM 3.9\%--5.5\%), alongside genuine factual errors and unanswerable leakage (95.3\%--98.1\% of unanswerable turns answered, 18.8\%--19.2\% of errors). On calibration top-10\%, token confidence outperformed direct answerability by acting as a verbatim-copy filter (cutting out-of-span from 73.1\% to 18.1\% at 0.5B and 47.1\% to 8.8\% at 1.5B), even though direct answerability cut unsupported unanswerable turns roughly threefold (5--6 vs.\ 16--18).
+
+\subsection{Clarification, Blinded Human Evaluation, Multi-Model Checks, and Error Analysis}
+
+In 24 controlled synthetic archive sheets (96 cases), optional asking almost never triggered (1/24 ambiguous cases for 0.5B, 0/24 for 1.5B; 0 grounded correct answers). On CLAMBER (48 Qwen2.5-1.5B runs; 46 valid questions, 1 direct answer, 1 invalid), Figure~\ref{fig:short_clamber} reports separate ratings from all three blinded reviewers (138 judgments without adjudication): Fleiss' $\kappa = 0.806$, ordinal Krippendorff's $\alpha = 0.904$, 41/46 (89.1\%) unanimous, and pairwise Cohen's $\kappa \in [0.770, 0.876]$. Under optional prompting on ambiguous requests, \textbf{0 of 16 runs were resolving and only 1 of 16 (6.25\%) was helpful}; explicitly supplying ambiguity raised helpfulness to \textbf{9 of 16 (56.25\%; 6 resolving, 3 narrowing)}, while all 16 optional questions on clear requests were unanimously unhelpful (48/48 votes). Written rationales in \path{ratings.csv} show the model echoed or lightly rephrased the user's question on 12/14 optional-ambiguous and 15/16 optional-clear asks without targeting the ambiguity. On AmbigQA (48 queries, $k=12$), semantic entropy established no advantage over token uncertainty on Qwen2.5-1.5B ($+0.79$ pp F1, CI $[-0.49,+2.67]$) or any of five additional local models ($-1.65$ to $+1.51$ pp, all CIs spanning zero; self-judges passed 6--8/8 fixtures).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/fig_clamber_agreement.pdf}
+  \caption{Separate CLAMBER human ratings and inter-annotator agreement (46 valid questions, 138 ratings, Qwen2.5-1.5B). \textbf{(A)} Individual distributions and per-condition counts for Reviewers A, B, and C and the majority label. \textbf{(B)} Pairwise Cohen's $\kappa$ across all distinct reviewer pairs alongside overall Fleiss' $\kappa = 0.806$ and ordinal Krippendorff's $\alpha = 0.904$.}
+  \label{fig:short_clamber}
+\end{figure}
+
+In exploratory breadth checks (Apple Silicon MPS \texttt{bfloat16}), five unadapted local models (Qwen3.5-0.8B, Gemma4-E2B-it, Phi-4-mini, SmolLM3-3B, Llama-3.2-3B) lifted BBH answerable accuracy sharply (58--75/89 vs.\ 2/89 for historical 0.5B) yet answered 25--39/39 ambiguous items (64.1\%--100\% UAR), and none beat the 53.91\% SQuAD always-abstain baseline (Llama-3.2-3B tied it at 53.91\%). Format controls highlighted severe evaluation confounds: relaxing bare \texttt{A}/\texttt{B} on BBH recovered 10/10 correct 1.5B answers ($41.4\% \text{ to } 49.2\%$ system accuracy); relaxing a strict numeric-only 128-token GSM8K contract to 512 tokens with step-by-step reasoning and final-number extraction raised 16-problem accuracy from 0--1 to 10--15 across all five models; IFEval strict prompt accuracy spanned 56.25\%--79.69\%. Small hosted pilots (18 standalone synthetic cases) scored 18/18 (Qwen3.8 Max), 16/18 (Qwen4 Max), and 10/18 (Llama 4 Scout; 12/18 allowing trailing period on \texttt{ABSTAIN.}). Table~\ref{tab:short_qual} lists concrete qualitative failure modes from saved outputs.
+
+\begin{table}[t]
+\centering
+\caption{Qualitative error analysis illustrated with verbatim saved model outputs across benchmarks (diagnostic examples, not rates).}
+\label{tab:short_qual}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}p{2.7cm}p{2.3cm}p{2.8cm}X@{}}
+\toprule
+\textbf{Failure Category} & \textbf{Item / Study} & \textbf{Output vs.\ Gold} & \textbf{Diagnostic Interpretation} \\
+\midrule
+High-conf.\ unsupported span & \texttt{5ad27d5d} (SQuAD) & \texttt{2002} (conf 0.998) vs.\ \texttt{ABSTAIN} & Returned UNESCO designation year for missing build date; separates confidence from support. \\
+Over-refusal regression & \texttt{57294930} (SFT s42) & 256: \texttt{2001}; 512: \texttt{ABSTAIN} & The 512-example SFT run refused an explicitly stated publication year (\texttt{2001}). \\
+Pronoun breaks grounding & \texttt{[04998]} (QuAC 0.5B) & \texttt{"She attended..."} vs.\ \texttt{"attended..."} & Single added pronoun makes answer grammatical (F1 $\approx 0.99$) yet breaks surface span. \\
+Unparsed prose refusal & \texttt{[04500]} (QuAC LTT) & \texttt{"No supported answer."} vs.\ \texttt{ABSTAIN} & Parsed as \texttt{valid=True, abstained=False}, turning refusal into counted error. \\
+Bare-option / numeral strictness & \texttt{bbh-113}; \texttt{57378e31} & \texttt{B} vs.\ \texttt{(B)}; \texttt{four} vs.\ \texttt{4} & Strict parsers penalize valid bare letters (10 items on 1.5B) and numeral words. \\
+Echoing / batch leakage & \texttt{clamber-2645}; Scout c06 & Repeats Q; \texttt{ANSWER: 21-liter} & Optional CLAMBER echoes original Q; batched Scout leaked capacity across cases. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations, Reproducibility, and Responsible AI Disclosure}
+\label{sec:limits}
+
+\textbf{Limitations and evidence boundaries.}
+Several experiments reuse earlier holdout splits: \texttt{preference-extension-v1} reuses the 512-question SQuAD scaling test set (which shares 35 IDs and 35 articles with \texttt{sft-replication-v1}) and the 128-question BBH holdout; \texttt{joint-policy-v1} reuses the inspected 256-question probe data; and the five-model suite, math procedure control (changing prompt, budget, and parser jointly), and hosted pilots are exploratory. Bootstrap CIs condition on fixed adapters without refitting and are unadjusted outside LTT's Holm--Bonferroni family. Pretraining contamination cannot be excluded. On CLAMBER, independent completion is participant-reported and the original coordinator blinding key was reconstructed from frozen hashes.
+
+\textbf{Reproducibility.}
+The repository (\url{https://github.com/khaamr/NLP-project}) records pinned model revisions, dataset hashes, fixed splits, saved predictions and dependencies. \path{scripts/verify_project.py} runs 152 tests and checks the artifact manifest; \path{scripts/verify_preference_addon.py} checks 946 extension files. \path{scripts/verify_clamber_human_evaluation.py} verifies 22 hashes and 138 ratings. The \href{https://huggingface.co/llm-abstention-research/abstention-study/tree/3e8387981b6bc2a380833804f0bf3d681a82df39}{Hugging Face release} contains 31 LoRA adapters, abstention policies and selected results; reviewers require access. See \texttt{REPRODUCING.md} for loading and execution instructions. Historical Colab outputs are retained, but some sessions were interrupted and execution order is not strictly sequential. \path{scripts/verify_ltt_saved.py} checks 12,802 record hashes, recomputes LTT tests from saved counts and confirms 2,018/2,018 overlapping 0.5B candidate text matches. The frozen CUDA source is supplied; the exact MPS runner and external \texttt{quac-train-v0.2.json} remain external. Source-level rescoring and fresh inference have not been repeated. The earlier report and updated extended source are in \texttt{reports/}.
+
+\textbf{Team contributions.}
+Amira established the repository, literature review, original notebook, datasets, evaluation code, fixed splits and early exploratory experiments. Victoria worked on prompting, the larger fixed comparison, LoRA training and paired model outputs, including training-size scaling, matched-update comparisons and paired error transitions across three seeds. Vlad worked on calibration, confidence thresholds, transfer analysis, curves and adaptive feature comparisons. BBH size/order checks and clarification were joint extensions; all three contributed human ratings.
+
+\textbf{Conclusion.}
+Reliable abstention in compact LLMs cannot be judged by refusal recall or raw token confidence alone. LoRA SFT curtails unsupported answers at the cost of answerable accuracy (clearing always-abstain consistently only at 1.5B), rule-based DPO shows no established gain over matched Continued SFT, direct answerability and token confidence capture complementary error modes, finite-sample LTT safely abstains when extractive grounding falls short of strict risk budgets, and generating a valid clarification question rarely resolves ambiguity without explicit ambiguity cues.
+
+\textbf{AI-use disclosure.}
+Generative AI tools were used to polish the text and create schematic diagrams in this report. We independently validated all code, experimental configurations, statistical replays, and reported results, and take full responsibility for all methodological decisions and submitted work.
+
+\textbf{Note on references.} Below are the core references cited in this short report; additional references are cited in \path{reports/technical_report_extended.tex}.
+
+\begingroup
+\scriptsize
+\setlength{\bibsep}{0.6pt}
+\begin{multicols}{2}
+\begin{thebibliography}{11}
+\bibitem{rajpurkar2018squad} P. Rajpurkar, R. Jia, and P. Liang, ``Know what you don't know: Unanswerable questions for SQuAD,'' in \emph{Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)}. Melbourne, Australia: Association for Computational Linguistics, Jul. 2018, pp. 784--789. [Online]. Available: \url{https://aclanthology.org/P18-2124/}
+\bibitem{choi2018quac} E. Choi, H. He, M. Iyyer, M. Yatskar, W.-t. Yih, Y. Choi, P. Liang, and L. Zettlemoyer, ``QuAC: Question answering in context,'' in \emph{Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing}. Brussels, Belgium: Association for Computational Linguistics, Oct. 2018, pp. 2174--2184. [Online]. Available: \url{https://aclanthology.org/D18-1241/}
+\bibitem{min2020ambigqa} S. Min, J. Michael, H. Hajishirzi, and L. Zettlemoyer, ``AmbigQA: Answering ambiguous open-domain questions,'' in \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)}. Online: Association for Computational Linguistics, Nov. 2020, pp. 5783--5797. [Online]. Available: \url{https://aclanthology.org/2020.emnlp-main.466/}
+\bibitem{suzgun2023bbh} M. Suzgun, N. Scales, N. Sch\"arli, S. Gehrmann, Y. Tay, H. W. Chung, A. Chowdhery, Q. V. Le, E. H. Chi, D. Zhou, and J. Wei, ``Challenging BIG-bench tasks and whether chain-of-thought can solve them,'' in \emph{Findings of the Association for Computational Linguistics: ACL 2023}. Toronto, Canada: Association for Computational Linguistics, Jul. 2023, pp. 13\,003--13\,051. [Online]. Available: \url{https://aclanthology.org/2023.findings-acl.824/}
+\bibitem{zhang2024clamber} T. Zhang, P. Qin, Y. Deng, C. Huang, H. Liang, J. Liu, D. Jin, W. Lei, and T.-S. Chua, ``CLAMBER: A benchmark of identifying and clarifying ambiguous information needs in large language models,'' in \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}. Bangkok, Thailand: Association for Computational Linguistics, Aug. 2024, pp. 10\,746--10\,766. [Online]. Available: \url{https://aclanthology.org/2024.acl-long.578/}
+\bibitem{wen2025know} B. Wen, J. Yao, S. Feng, C. Xu, Y. Tsvetkov, B. Howe, and L. L. Wang, ``Know your limits: A survey of abstention in large language models,'' \emph{Transactions of the Association for Computational Linguistics}, vol. 13, pp. 529--556, 2025. [Online]. Available: \url{https://aclanthology.org/2025.tacl-1.26/}
+\bibitem{kirichenko2025abstentionbench} P. Kirichenko, M. Ibrahim, K. Chaudhuri, and S. J. Bell, ``AbstentionBench: Reasoning LLMs fail on unanswerable questions,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025, accepted at NeurIPS 2025; preprint available as arXiv:2506.09038. [Online]. Available: \url{https://arxiv.org/abs/2506.09038}
+\bibitem{hu2022lora} E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen, ``LoRA: Low-rank adaptation of large language models,'' in \emph{The Tenth International Conference on Learning Representations (ICLR)}, 2022. [Online]. Available: \url{https://openreview.net/forum?id=nZeVKeeFYf9}
+\bibitem{rafailov2023dpo} R. Rafailov, A. Sharma, E. Mitchell, C. D. Manning, S. Ermon, and C. Finn, ``Direct preference optimization: Your language model is secretly a reward model,'' in \emph{Advances in Neural Information Processing Systems}, vol. 36. Curran Associates, Inc., 2023, pp. 53\,728--53\,741. [Online]. Available: \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c647700febe7aac2ec99f-Abstract-Conference.html}
+\bibitem{angelopoulos2025ltt} A. N. Angelopoulos, S. Bates, E. J. Cand\`es, M. I. Jordan, and L. Lei, ``Learn then test: Calibrating predictive algorithms to achieve risk control,'' \emph{The Annals of Applied Statistics}, vol. 19, no. 2, pp. 1641--1662, Jun. 2025, originally circulated as arXiv:2110.01052. [Online]. Available: \url{https://doi.org/10.1214/24-AOAS1998}
+\bibitem{kuhn2023semantic} L. Kuhn, Y. Gal, and S. Farquhar, ``Semantic uncertainty: Linguistic invariances for uncertainty estimation in natural language generation,'' in \emph{Eleventh International Conference on Learning Representations (ICLR)}, 2023. [Online]. Available: \url{https://openreview.net/forum?id=VD-AYtP0dve}
+\end{thebibliography}
+\end{multicols}
+\endgroup
+
+\end{document}

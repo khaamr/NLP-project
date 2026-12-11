@@ -21,7 +21,9 @@ Our experiments ask when a model should answer, abstain or request missing infor
 | [QuAC/LTT summary](full_ltt_results.md) | Did any candidate obtain a risk-control certificate? |
 | [Full LTT saved outputs](../results/runs/full-ltt-v1/README.md) | Where are the completed 0.5B MPS run and the separate CUDA archive, and which integrity checks passed? |
 
-The [literature review](literature_review.pdf) contains six pages and nine numerical references; its [LaTeX source](literature_review/main.tex) is included. Methods and experimental results are in the notebooks and reports. The [slides](project5_defense.pptx) cover the original findings; the [technical report](technical_report.pdf) consolidates the later experiments and human evaluation.
+The [final short technical report](short_technical_report.pdf) summarizes the completed experiments in five pages. Its [LaTeX source](short_technical_report.tex) includes the eleven references from the previous short PDF; the eight vector figures in `figures/` were recovered from that PDF without redrawing. To compile, run `pdflatex short_technical_report.tex` twice from `reports/`.
+
+The [literature review](literature_review.pdf) contains six pages and nine numerical references; its [LaTeX source](literature_review/main.tex) is included. Methods and experimental results are in the notebooks and reports. The [slides](project5_defense.pptx) cover the original findings.
 
 ## Team contributions
 
