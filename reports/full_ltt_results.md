@@ -26,4 +26,14 @@ No candidate received a certificate under either registered calibration procedur
 
 These are recorded descriptive rankings on each model's eligible support. Different eligibility and device environments limit direct checkpoint comparisons. Neither a low Brier score nor an improvement in ranking establishes a risk-control guarantee.
 
-[Original saved runs](../results/runs/full-ltt-v1/README.md). The CUDA source snapshot is retained separately and matches the registered code hashes; the exact MPS runner is not included. These checks establish record integrity, not statistical replay or model inference. This extension is not part of the consolidated five-page report.
+[Original saved runs](../results/runs/full-ltt-v1/README.md). The [frozen CUDA source snapshot](../reproducibility/full-ltt-v1-cuda-source.zip) matches the registered code and prior-source hashes; the exact MPS runner is not included. See the [reproduction guide](../REPRODUCING.md#quacltt) for source-level replay instructions. The original import checks established record integrity, not statistical replay or model inference. This extension is not part of the consolidated five-page report.
+
+## Verify saved records and calibration tests
+
+From the repository root, with the analysis environment installed:
+
+```sh
+python scripts/verify_ltt_saved.py
+```
+
+The verifier checks both 6,401-record manifests and their registered IDs, recalculates the finite-population and binomial p-values and Holm adjustments for all 36 rules per model from stored calibration counts, checks the empty-policy fallback, and compares the 2,018 overlapping 0.5B candidate texts. It does not reconstruct the calibration counts from the original source passages, refit scorers, or rerun inference.
