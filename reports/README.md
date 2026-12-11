@@ -27,6 +27,6 @@ The [literature review](literature_review.pdf) contains six pages and nine numer
 
 ## Team contributions
 
-Amira established the repository, literature review, original notebook, datasets, evaluation code, fixed splits and early exploratory experiments. Victoria worked on prompting, the larger fixed comparison, LoRA training and paired model outputs, including the Colab nested training-size study, matched-update comparison and paired error transitions across three seeds. Vlad worked on calibration, confidence thresholds, transfer analysis, curves and adaptive feature comparisons. The BBH size/order checks and clarification study were joint extensions. This preserves the project's original three-person division of work.
+Amira contributed to the literature review, repository development, dataset preparation, evaluation methodology, fixed splits, and initial experiments. Victoria contributed to prompting, LoRA fine-tuning, training-size and matched-budget comparisons, preference optimization, and model release preparation. Vladislav contributed to uncertainty estimation, calibration, adaptive abstention policies, risk–coverage analysis, and cross-benchmark transfer evaluation. All three authors contributed to the BBH and clarification studies and human evaluation.
 
 [Original version](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/reports/README.md)

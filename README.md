@@ -5,6 +5,7 @@
   <a href="requirements-multimodel.txt"><img src="assets/readme/pytorch-badge.svg" alt="PyTorch: model environment requirements" width="119" height="36"></a>
   <a href="#models-and-how-we-used-them"><img src="assets/readme/hugging-face-badge.svg" alt="Hugging Face: model links" width="155" height="36"></a>
   <a href="planning/multimodel_v1.json"><img src="assets/readme/models-badge.svg" alt="Models: pinned checkpoint manifest" width="115" height="36"></a>
+  <a href="https://huggingface.co/llm-abstention-research/abstention-study"><img src="assets/readme/trained-adapters-badge.svg" alt="Trained adapters and abstention policies on Hugging Face" width="166" height="36"></a>
 </p>
 
 # When should a language model answer, abstain or ask?
