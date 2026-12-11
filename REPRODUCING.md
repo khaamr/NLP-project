@@ -59,3 +59,9 @@ This export contains `NLP-preference-extension-audited-v1/` at its root. It diff
 ## QuAC/LTT
 
 The [supplementary summary](reports/full_ltt_results.md) and [saved runs](results/runs/full-ltt-v1/README.md) describe the two completed runs. The CUDA source snapshot is available separately from the team; the exact MPS runner is not in this checkout. These runs are not presented as fully reproducible inference from the current tree.
+
+## Notebook execution records
+
+The notebooks in `notebooks/` have different roles. `abstention_assignment.ipynb`, `policy_diagnostics.ipynb` and `sft_robustness.ipynb` retain saved outputs. `preference_extension.ipynb` is the registered GPU launch template, not an executed result notebook. Its default configuration is a 1.5B seed-42 pilot; set `PILOT_ONLY = False` and `RUN_SMALL_MODEL = True` for the complete two-model, three-seed comparison, following the original source and run-directory instructions in [the preference reproduction guide](reports/preference_extension_reproduction.md).
+
+The original [preference Colab record](results/runs/preference-extension-v1/colab_execution.ipynb) and [SFT Colab record](results/runs/sft-robustness-v1/colab_execution.ipynb) preserve their original code and saved outputs. The preference record contains outputs from multiple sessions, missing execution counts, and a failed attempt to rerun joint-policy analysis into an existing output directory. The SFT record contains nonsequential execution counts. These historical records depend on their original source snapshots and Colab paths; they are not claimed to run top to bottom from the current checkout. The registered training scripts and instructions above remain the entry points for new GPU runs. Saved-result verification is separate from fresh model inference and retraining.
