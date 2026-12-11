@@ -15,6 +15,8 @@
 
 We started with a simple question: can a small language model recognise when it lacks enough information to answer? We compared prompting, LoRA and confidence-based abstention on SQuAD 2.0 and BBH Disambiguation, then tested clarification, five additional local models and a hosted pilot. The useful part of this work was learning to separate a correct answer, a sensible decision to answer, and a response that merely follows the required format.
 
+Our main questions are how prompting, confidence-based abstention and LoRA affect unsupported answers, calibration and coverage, and whether combining uncertainty and answerability improves abstention decisions. BBH Disambiguation is a component of AbstentionBench; we use fixed subsets of the original BBH data and our own scoring, not the full benchmark.
+
 <div align="center">
 
 ## <img src="assets/readme/section-line-left.svg" alt="" width="15%" align="absmiddle"> What we found <img src="assets/readme/section-line-right.svg" alt="" width="15%" align="absmiddle">
@@ -26,6 +28,8 @@ LoRA reduced definitive answers on unanswerable SQuAD questions from 91.3% to 53
 The [LoRA replication](reports/sft_replication_results.md) checks training randomness at 256 examples. Our [training-size extension](reports/sft_robustness_results.md) instead compares distinct examples and repeated epochs at matched update budgets. On its partially overlapping 512-question sample, the 512-example configuration reduced unsupported answers by 12.24 points but lost 7.03 points of answerable accuracy relative to 256 examples. Superiority over always abstaining was not established.
 
 Confidence in an answer was a different signal from whether a question could be answered. On fresh paired SQuAD questions, directly asking Qwen2.5-1.5B about answerability improved AUROC from 0.551 to 0.811 over token confidence. That improvement did not clearly transfer to our small BBH sample. [Confidence](reports/confidence_adaptive_results.md) and [answerability](reports/answerability_probe_results.md)
+
+The later preference study compares SFT, continued SFT and DPO for both Qwen2.5 checkpoints across three seeds. On the reused 512-question SQuAD set, their balanced scores are 60.09%, 59.18% and 60.68% for 1.5B, and 51.56%, 52.21% and 48.44% for 0.5B. DPO does not establish an advantage over the supervised controls. [Preference study](reports/preference_extension_results.md) and [joint policy](reports/joint_policy_results.md)
 
 Clarification was harder than producing a question. Three human reviewers completed all 46 valid CLAMBER questions. Their majority labels found no resolving optional clarification on ambiguous requests; helpful clarifications increased from 1/16 optional outputs to 9/16 when the prompt supplied ambiguity information and instructed clarification. This descriptive comparison does not isolate autonomous ambiguity detection. On AmbigQA, our equal-budget comparisons did not establish an advantage for semantic entropy. [Human evaluation](reports/clamber_human_evaluation.md) and [clarification results](reports/public_clarification_results.md)
 
@@ -41,8 +45,8 @@ On 18 standalone synthetic cases, the hosted pilot scored 18/18 for Qwen3.8 Max 
 
 | Model | Use in our project |
 |---|---|
-| [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | Original prompting, LoRA, confidence and clarification experiments |
-| [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | Size and option-order checks, answerability and public clarification |
+| [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | Original prompting, LoRA, confidence and clarification experiments; preference study |
+| [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | Size and option-order checks, answerability and public clarification; preference study |
 | [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Five-model evaluation suite |
 | [Gemma4-E2B-it](https://huggingface.co/google/gemma-4-E2B-it) | Five-model evaluation suite |
 | [Phi-4-mini-instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) | Five-model evaluation suite |
@@ -52,7 +56,7 @@ On 18 standalone synthetic cases, the hosted pilot scored 18/18 for Qwen3.8 Max 
 | [Qwen4 Max (hosted)](reports/hosted_batch_results.md) | Hosted pilot: 12 batched and 18 standalone cases |
 | [Llama 4 Scout](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct) | Hosted pilot: 12 batched and 18 standalone cases |
 
-We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples; only the original 0.5B model received LoRA training, including the nested training-size comparison.
+We loaded pinned checkpoints locally with Transformers and their supplied chat templates. The five-model suite ran one model at a time on this Mac using MPS and bfloat16, without fine-tuning or quantization. Exact revisions are in the [model manifest](planning/multimodel_v1.json). This is an exploratory comparison of small samples. The original LoRA and nested training-size experiments used 0.5B; the later preference study used both Qwen2.5 checkpoints.
 
 <div align="center">
 
@@ -75,3 +79,5 @@ python3.12 -m venv .venv
 ```
 
 [Reproduction guide](REPRODUCING.md) covers saved-score replay and local inference. [Verification](PROOF_CHECK.md) records what was checked and what remains open.
+
+[Submission guide](SUBMISSION.md) lists the main deliverables. The [QuAC/LTT extension](reports/full_ltt_results.md) is a supplementary saved-result study; no candidate obtained a risk-control certificate.

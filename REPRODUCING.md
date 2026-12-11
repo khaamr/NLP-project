@@ -37,3 +37,25 @@ Use a separate Python 3.12 environment with [requirements-multimodel.txt](requir
 Follow the [original generation commands](https://github.com/khaamr/NLP-project/blob/58e5f91aab776db715e2faa29f681340a543717f/README.md#compare-newer-models-and-other-families) in a separate checkout of the registered revision. Use new run directories. For date-dependent prompts, use `scripts/run_frozen_chat.py`; the [template note](planning/chat_template_execution_note.md) explains why. The original LoRA workflow and exploratory CPU run are also recorded in that README. Do not overwrite historical exports or select retries by answer quality.
 
 The full training-data audit additionally needs the original SQuAD training file, which is absent from the current cache. `scripts/verify_project.py --data-dir data` requires that file. Historical checks are distinguished in [PROOF_CHECK.md](PROOF_CHECK.md).
+
+## Preference study
+
+From the repository root, with the project environment activated:
+
+```sh
+python -m pip install -r requirements-preference-analysis.txt
+python scripts/verify_preference_addon.py
+python scripts/plot_preference_extension.py --output ../preference-figures
+```
+
+Use a new directory for the plots. For the complete saved-record replay, obtain the original team export `NLP-preference-results-both-models-v1.zip` (the external archive with all 18 adapters) from the team. It is not bundled with the repository. Extract it outside Git and run:
+
+```sh
+python scripts/audit_preference_release.py --run-dir /path/to/NLP-preference-extension-audited-v1 --output /path/to/new-audit-directory
+```
+
+This export contains `NLP-preference-extension-audited-v1/` at its root. It differs from the project-shaped archive used by `verify_preference_addon.py --archive` in the original reproduction guide. The replay checks the stored predictions, labels, training artifacts and statistical summaries. It does not independently rescore the original dataset or rerun inference. The original [training instructions](reports/preference_extension_reproduction.md) and [registered protocol](planning/preference_extension_v1.md) describe the GPU workflow. Keep external archives and weights outside Git.
+
+## QuAC/LTT
+
+The [supplementary summary](reports/full_ltt_results.md) and [saved runs](results/runs/full-ltt-v1/README.md) describe the two completed runs. The CUDA source snapshot is available separately from the team; the exact MPS runner is not in this checkout. These runs are not presented as fully reproducible inference from the current tree.
