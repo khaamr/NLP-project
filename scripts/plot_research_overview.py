@@ -25,7 +25,7 @@ NAMES = ['Base','SFT','Continued SFT','DPO']
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'text.color':INK,'axes.labelcolor':INK,'xtick.color':INK,'ytick.color':INK,'axes.edgecolor':GREY,'axes.spines.top':False,'axes.spines.right':False,'figure.facecolor':'white','axes.facecolor':'white','svg.fonttype':'path','svg.hashsalt':'research-overview-v1','savefig.facecolor':'white'})
 
 def load(root):
-    # Rebuild paired counts from all six saved SFT prediction files, not selected examples.
+    #rebuild paired counts from all six saved sft prediction files, not selected examples.
     def outcome(r):
         if not r['valid']: return 'Invalid output'
         if r['abstained']: return 'Justified abstention' if r['should_abstain'] else 'Unnecessary abstention'
@@ -40,7 +40,7 @@ def load(root):
     saved = pd.read_csv(root/SFT/'transition_counts.csv',index_col=0).loc[LABELS,LABELS].to_numpy()
     np.testing.assert_array_equal(mat,saved)
     assert mat.sum()==1536
-    # Cross-check plotted means against per-seed metrics and both original model summaries.
+    #cross-check plotted means against per-seed metrics and both original model summaries.
     agg = pd.read_csv(root/SIZE/'aggregate.csv'); per = pd.read_csv(root/SIZE/'per_seed.csv')
     trade=[]; contrasts=[]
     for size in ('0.5b','1.5b'):
@@ -57,7 +57,7 @@ def load(root):
             v=c['dpo_minus_'+ref]; assert v['defined_resamples']==5000
             np.testing.assert_allclose(v['point'],sub.loc['dpo','balanced_score_mean']-sub.loc[ref,'balanced_score_mean'],atol=1e-12,rtol=0)
             contrasts.append(dict(model=size,reference=ref,**{k:100*v[k] for k in ('point','lower','upper')}))
-    # Recompute the fixed-coverage ranking using the original stable tie rule.
+    #recompute the fixed-coverage ranking using the original stable tie rule.
     frame=pd.read_csv(root/JOINT/'cross_fitted_scores.csv'); eligible=frame[frame.eligible]; assert len(frame)==256 and len(eligible)==254 and frame.id.is_unique
     summary=pd.read_csv(root/JOINT/'ranking_summary.csv').set_index('method')
     errors=[]
@@ -80,7 +80,7 @@ def foot(fig,s): fig.text(.055,.035,s,fontsize=9,color=BLUE,va='bottom')
 def transitions(mat,out):
     fig=plt.figure(figsize=(10.5,6.6)); header(fig,'More caution, fewer correct answers','SQuAD · Qwen2.5-0.5B · 1,536 matched question–seed pairs')
     ax=fig.add_axes([.055,.17,.89,.64]); ax.set_xlim(0,1); ax.set_ylim(0,1); ax.axis('off')
-    # Outcome order is shared on both sides; no dropped or inflated small flows.
+    #outcome order is shared on both sides; no dropped or inflated small flows.
     order=[0,1,3,2,4,5]; labels=['Correct answer','Incorrect answer','Unnecessary abst.','Unsupported answer','Justified abst.','Invalid output']; colors=[TEAL,RASP,AQUA,RASP,TEAL,GREY]
     m=mat[np.ix_(order,order)]; sums=[m.sum(1),m.sum(0)]; gap=.025; scale=(.91-gap*5)/m.sum()
     def starts(counts): return .96-np.r_[0,np.cumsum(counts[:-1]*scale+gap)]
@@ -111,7 +111,7 @@ def landscape(trade,out):
     for ax,size in zip(axes,('0.5b','1.5b')):
         r=[p for p in trade if p['model']==size]; ax.set_title('Qwen2.5-'+size.upper(),loc='left',weight='bold',pad=10)
         ax.set(xlim=(0,100),ylim=(0,100),xlabel='Unsupported answer rate'); ax.xaxis.set_major_locator(MultipleLocator(20)); ax.yaxis.set_major_locator(MultipleLocator(20)); ax.xaxis.set_major_formatter(PercentFormatter(100)); ax.yaxis.set_major_formatter(PercentFormatter(100)); ax.grid(alpha=.18); ax.set_axisbelow(True)
-        # Both continuation branches originate at SFT; neither is a sequential continuation of the other.
+        #both continuation branches originate at sft; neither is a sequential continuation of the other.
         for i,j in [(0,1),(1,2),(1,3)]:
             a,b=r[i],r[j]; ax.annotate('',xy=(b['unsupported_pct'],b['accuracy_pct']),xytext=(a['unsupported_pct'],a['accuracy_pct']),arrowprops={'arrowstyle':'->','color':GREY,'lw':1.2,'shrinkA':7,'shrinkB':7})
         for i,p in enumerate(r):
